@@ -9,7 +9,7 @@ This document clarifies the separation of concerns between application-layer val
 ### Application Layer Validators (FluentValidation)
 - **Purpose**: Validate command/query inputs (format, required fields, application policies)
 - **Location**: `ApiKeyService.Application/Commands/*/Validators/`
-- **When**: Execute before domain layer is invoked (via MediatR pipeline)
+- **When**: Execute before domain layer is invoked (the handler calls its validator in its first line)
 - **Focus**: Input validation, format validation, application-level policies
 
 ### Domain Layer Validation

@@ -1,4 +1,4 @@
-
+﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
@@ -10,8 +10,6 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.Infrastructure", "Datum.Shared.Infrastructure\Datum.Shared.Infrastructure.csproj", "{7E5C10CD-9558-4787-A6AE-61DFF6872E60}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.Api", "Datum.Shared.Api\Datum.Shared.Api.csproj", "{F434D97F-B84A-4C58-9F1A-434EBFB3E93F}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.Behaviors", "Datum.Shared.Behaviors\Datum.Shared.Behaviors.csproj", "{5CD58A89-E85C-47C3-B727-6FD646EC2425}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.KeyVault", "Datum.Shared.KeyVault\Datum.Shared.KeyVault.csproj", "{6F9F63E0-3728-4AA1-B402-0B6C25B53644}"
 EndProject
@@ -39,10 +37,6 @@ Global
 		{F434D97F-B84A-4C58-9F1A-434EBFB3E93F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F434D97F-B84A-4C58-9F1A-434EBFB3E93F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F434D97F-B84A-4C58-9F1A-434EBFB3E93F}.Release|Any CPU.Build.0 = Release|Any CPU
-		{5CD58A89-E85C-47C3-B727-6FD646EC2425}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{5CD58A89-E85C-47C3-B727-6FD646EC2425}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{5CD58A89-E85C-47C3-B727-6FD646EC2425}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{5CD58A89-E85C-47C3-B727-6FD646EC2425}.Release|Any CPU.Build.0 = Release|Any CPU
 		{6F9F63E0-3728-4AA1-B402-0B6C25B53644}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{6F9F63E0-3728-4AA1-B402-0B6C25B53644}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6F9F63E0-3728-4AA1-B402-0B6C25B53644}.Release|Any CPU.ActiveCfg = Release|Any CPU

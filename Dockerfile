@@ -13,7 +13,6 @@ WORKDIR /src
 
 # Copy solution and project files for restore
 COPY ["Microservices/Shared/Datum.Shared.Api/Datum.Shared.Api.csproj", "Microservices/Shared/Datum.Shared.Api/"]
-COPY ["Microservices/Shared/Datum.Shared.Behaviors/Datum.Shared.Behaviors.csproj", "Microservices/Shared/Datum.Shared.Behaviors/"]
 COPY ["Microservices/Shared/Datum.Shared.KeyVault/Datum.Shared.KeyVault.csproj", "Microservices/Shared/Datum.Shared.KeyVault/"]
 COPY ["Microservices/Shared/Datum.Shared.Domain/Datum.Shared.Domain.csproj", "Microservices/Shared/Datum.Shared.Domain/"]
 COPY ["Microservices/Shared/Datum.Shared.Infrastructure/Datum.Shared.Infrastructure.csproj", "Microservices/Shared/Datum.Shared.Infrastructure/"]
@@ -22,7 +21,6 @@ COPY ["Microservices/Shared/Datum.Shared.Caching/Datum.Shared.Caching.csproj", "
 
 # Restore shared projects
 RUN dotnet restore "Microservices/Shared/Datum.Shared.Api/Datum.Shared.Api.csproj"
-RUN dotnet restore "Microservices/Shared/Datum.Shared.Behaviors/Datum.Shared.Behaviors.csproj"
 RUN dotnet restore "Microservices/Shared/Datum.Shared.KeyVault/Datum.Shared.KeyVault.csproj"
 RUN dotnet restore "Microservices/Shared/Datum.Shared.Domain/Datum.Shared.Domain.csproj"
 RUN dotnet restore "Microservices/Shared/Datum.Shared.Infrastructure/Datum.Shared.Infrastructure.csproj"

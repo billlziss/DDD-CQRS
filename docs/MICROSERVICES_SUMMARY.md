@@ -598,13 +598,6 @@ Nothing specific - service is stable and production-ready.
 **Features:**
 - Pagination models
 
-### Datum.Shared.Behaviors
-
-**Features:**
-- Validation behavior (FluentValidation)
-- Logging behavior
-- Shared behavior registration
-
 ### Datum.Shared.Domain
 
 **Features:**
@@ -642,7 +635,7 @@ Nothing specific - service is stable and production-ready.
 1. **Microservices Foundation**
    - 5 microservices created (AuthService, PropertyService, ContentService, DocumentService, ApiKeyService)
    - Clean Architecture with DDD + CQRS patterns
-   - MediatR for CQRS implementation
+   - Command and query handler classes, injected directly into the controllers
    - FluentValidation for input validation
 
 2. **Authentication & Authorization**
@@ -766,7 +759,7 @@ Nothing specific - service is stable and production-ready.
 
 ## 📝 Notes
 
-- **MediatR**: All services use standard open-source MediatR (Version 14.0.0), not LuckyPennySoftware version
+- **Handlers**: Controllers take their handler classes in the constructor and call `HandleAsync`, which is `virtual` so that tests can mock it.  A handler that has a validator calls it in its first line.  No service uses MediatR
 - **Key Vault**: All services use `datum-keyvault-staging` for development and staging
 - **Database**: All services share the same `datum_api` database (target: database-per-service)
 - **Migrations**: Database migrations are managed by `datum_api`, not by microservices
