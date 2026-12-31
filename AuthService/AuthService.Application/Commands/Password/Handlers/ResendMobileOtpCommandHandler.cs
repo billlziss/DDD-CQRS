@@ -11,8 +11,6 @@ namespace AuthService.Application.Commands.Password.Handlers;
 public class ResendMobileOtpCommandHandler : IRequestHandler<ResendMobileOtpCommand, PasswordResponse>
 {
     private readonly IUserRepository _userRepository;
-    private readonly IUserVerificationRepository _userVerificationRepository;
-    private readonly IUserContactMappingRepository _userContactMappingRepository;
     private readonly IOtpRepository _otpRepository;
     private readonly IUserAddressDetailsRepository _userAddressDetailsRepository;
     private readonly ITenantResolutionService _tenantResolutionService;
@@ -21,8 +19,6 @@ public class ResendMobileOtpCommandHandler : IRequestHandler<ResendMobileOtpComm
 
     public ResendMobileOtpCommandHandler(
         IUserRepository userRepository,
-        IUserVerificationRepository userVerificationRepository,
-        IUserContactMappingRepository userContactMappingRepository,
         IOtpRepository otpRepository,
         IUserAddressDetailsRepository userAddressDetailsRepository,
         ITenantResolutionService tenantResolutionService,
@@ -30,8 +26,6 @@ public class ResendMobileOtpCommandHandler : IRequestHandler<ResendMobileOtpComm
         ILogger<ResendMobileOtpCommandHandler> logger)
     {
         _userRepository = userRepository;
-        _userVerificationRepository = userVerificationRepository;
-        _userContactMappingRepository = userContactMappingRepository;
         _otpRepository = otpRepository;
         _userAddressDetailsRepository = userAddressDetailsRepository;
         _tenantResolutionService = tenantResolutionService;
@@ -59,33 +53,13 @@ public class ResendMobileOtpCommandHandler : IRequestHandler<ResendMobileOtpComm
             };
         }
 
-        var verification = await _userVerificationRepository.GetByUserIdAsync(request.UserId, ct);
-        var contactMapping = await _userContactMappingRepository.GetLatestByUserIdAsync(request.UserId, ct);
-        var contactStatus = contactMapping?.Status; // 1=Active,2=Locked,3=Deleted
+        var address = await _userAddressDetailsRepository.GetByUserIdAsync(request.UserId, ct);
 
-        // Legacy behavior:
-        // If user already active OR email already verified -> don't apply temporary lock logic
-        var flag = true;
-        if (contactStatus == 1 || (verification?.IsEmailVerified ?? false))
+        // The code signs the user in, so only that user may choose a new number to send it to.
+        if (request.SignedInUserId != request.UserId && !IsSameNumber(address?.MobilePhone, request.MobilePhone))
         {
-            flag = false;
-        }
-
-        if (flag)
-        {
-            var attempts = await _otpRepository.GetUserMobileOtpAsync(request.UserId, ct);
-            if (attempts != null && attempts.VerificationAttempts >= 3)
-            {
-                return new PasswordResponse
-                {
-                    Status = "failed",
-                    Message = "Your account is temporarily locked.",
-                    Errors = Array.Empty<string>(),
-                    Data = Array.Empty<string>(),
-                    Account = 1,
-                    IsDesabled = true
-                };
-            }
+            _logger.LogWarning("Mobile OTP refused for user {UserId}: number not on file and caller not signed in as that user", request.UserId);
+            return PasswordResponse.Fail("Sign in to use a new mobile number.", 403);
         }
 
         var now = DateTime.UtcNow;
@@ -95,7 +69,7 @@ public class ResendMobileOtpCommandHandler : IRequestHandler<ResendMobileOtpComm
         if (existingOtp != null)
         {
             var validUntil = (existingOtp.OtpLastSent ?? now).AddHours(1);
-            if (flag && existingOtp.OtpTries >= 3 && now < validUntil)
+            if (MobileOtpRules.IsLocked(existingOtp, now) || (existingOtp.OtpTries >= 3 && now < validUntil))
             {
                 return new PasswordResponse
                 {
@@ -111,7 +85,7 @@ public class ResendMobileOtpCommandHandler : IRequestHandler<ResendMobileOtpComm
             otpTries = existingOtp.OtpTries >= 3 ? 1 : existingOtp.OtpTries + 1;
         }
 
-        var otp = Generate6DigitOtp();
+        var otp = MobileOtpRules.NewCode();
 
         var siteName = "Datum";
         if (user.ConfigurationId.HasValue)
@@ -153,8 +127,7 @@ public class ResendMobileOtpCommandHandler : IRequestHandler<ResendMobileOtpComm
         await _otpRepository.AddUserMobileOtpHistoryAsync(history, ct);
 
         // Update user mobile phone in UserAddressDetails (legacy behavior)
-        var address = await _userAddressDetailsRepository.GetByUserIdAsync(request.UserId, ct)
-            ?? new UserAddressDetails { UserId = request.UserId };
+        address ??= new UserAddressDetails { UserId = request.UserId };
         address.MobilePhone = request.MobilePhone;
         await _userAddressDetailsRepository.UpsertAsync(address, ct);
 
@@ -168,8 +141,13 @@ public class ResendMobileOtpCommandHandler : IRequestHandler<ResendMobileOtpComm
         };
     }
 
-    private static string Generate6DigitOtp()
-        => Random.Shared.Next(100000, 999999).ToString("D6");
+    private static bool IsSameNumber(string? onFile, string requested)
+    {
+        var expected = Digits(onFile);
+        return expected.Length > 0 && expected == Digits(requested);
+    }
+
+    private static string Digits(string? number) => new((number ?? string.Empty).Where(char.IsAsciiDigit).ToArray());
 }
 
 

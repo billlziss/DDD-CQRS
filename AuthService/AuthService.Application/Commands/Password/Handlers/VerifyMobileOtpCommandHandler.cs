@@ -60,6 +60,19 @@ public class VerifyMobileOtpCommandHandler : IRequestHandler<VerifyMobileOtpComm
         var verification = await _userVerificationRepository.GetOrCreateAsync(request.UserId, user.ConfigurationId, ct);
         var contactMapping = await _userContactMappingRepository.GetLatestByUserIdAsync(request.UserId, ct);
 
+        if (MobileOtpRules.IsLocked(otpRecord, DateTime.UtcNow))
+        {
+            return new PasswordResponse
+            {
+                Status = "failed",
+                Message = "Your account is temporarily locked.",
+                Errors = Array.Empty<string>(),
+                Data = Array.Empty<string>(),
+                Account = 1,
+                IsDesabled = true
+            };
+        }
+
         // If wrong OTP, increment attempts and lock after 3 (legacy behavior)
         var otpTrimmed = request.Otp.Trim();
         if (!string.Equals(otpRecord.Otp, otpTrimmed, StringComparison.Ordinal))
@@ -113,6 +126,11 @@ public class VerifyMobileOtpCommandHandler : IRequestHandler<VerifyMobileOtpComm
             };
         }
 
+        // Clear the code so that it signs the user in only once
+        otpRecord.Otp = string.Empty;
+        otpRecord.UpdatedDate = DateTime.UtcNow;
+        await _otpRepository.UpsertUserMobileOtpAsync(otpRecord, ct);
+
         // Mark verified and activate mapping
         verification.IsMobileVerified = true;
         verification.MobileVerificationDatetime = DateTime.UtcNow;
@@ -143,7 +161,7 @@ public class VerifyMobileOtpCommandHandler : IRequestHandler<VerifyMobileOtpComm
             // Match legacy response shape while including refresh token for new clients
             Data = new
             {
-                user,
+                user = new { user.Id, user.Email, user.FirstName, user.LastName },
                 access_token = tokens.AccessToken,
                 refresh_token = tokens.RefreshToken,
                 token_type = tokens.TokenType,

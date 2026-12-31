@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using AuthService.Application.Models.Password;
 using AuthService.Application.Services;
 using AuthService.Domain.Entities;
@@ -54,6 +55,11 @@ public class ResendEmailOtpCommandHandler : IRequestHandler<ResendEmailOtpComman
                 Data = Array.Empty<string>(),
                 Account = 0
             };
+        }
+
+        if (!string.Equals(user.Email, request.Email.Trim(), StringComparison.OrdinalIgnoreCase))
+        {
+            return PasswordResponse.Fail("The email doesn't match this user.", 422);
         }
 
         var verification = await _userVerificationRepository.GetByUserIdAsync(request.UserId, ct);
@@ -143,7 +149,7 @@ public class ResendEmailOtpCommandHandler : IRequestHandler<ResendEmailOtpComman
     }
 
     private static string Generate6DigitOtp()
-        => Random.Shared.Next(100000, 999999).ToString("D6");
+        => RandomNumberGenerator.GetInt32(100000, 1000000).ToString();
 }
 
 

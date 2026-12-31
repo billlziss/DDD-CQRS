@@ -88,20 +88,17 @@ public class LoginCommandHandler : IRequestHandler<LoginCommand, AuthResult<Logi
             }
         }
 
-        if (!request.IsSocialLogin)
+        var passwordResult = await _passwordService.VerifyPasswordAsync(user, request.Password, cancellationToken);
+        if (!passwordResult.IsValid)
         {
-            var passwordResult = await _passwordService.VerifyPasswordAsync(user, request.Password, cancellationToken);
-            if (!passwordResult.IsValid)
-            {
-                _logger.LogWarning("Invalid password for user: {Email}", request.Email);
-                return AuthResult<LoginResponseModel>.Unauthorized(AuthConstants.InvalidCredentialsError);
-            }
+            _logger.LogWarning("Invalid password for user: {Email}", request.Email);
+            return AuthResult<LoginResponseModel>.Unauthorized(AuthConstants.InvalidCredentialsError);
+        }
 
-            // Handle password migration if needed (done separately from authentication)
-            if (passwordResult.RequiresMigration && !string.IsNullOrEmpty(passwordResult.MigratedHash))
-            {
-                await _passwordService.MigratePasswordAsync(user, passwordResult.MigratedHash, cancellationToken);
-            }
+        // Handle password migration if needed (done separately from authentication)
+        if (passwordResult.RequiresMigration && !string.IsNullOrEmpty(passwordResult.MigratedHash))
+        {
+            await _passwordService.MigratePasswordAsync(user, passwordResult.MigratedHash, cancellationToken);
         }
 
         var roles = await _userRepository.GetRolesAsync(user, cancellationToken);
