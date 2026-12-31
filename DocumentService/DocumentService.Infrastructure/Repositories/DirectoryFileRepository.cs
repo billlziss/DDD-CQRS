@@ -39,9 +39,13 @@ public class DirectoryFileRepository : IDirectoryFileRepository
 
     public async Task<IEnumerable<DirectoryFile>> GetByIdsAsync(IEnumerable<int> ids, CancellationToken ct = default)
     {
-        var idList = ids.ToList();
+        // EF cannot turn x.Id.Value into SQL, so compare whole IDs. DirectoryFileId.From rejects values below 1.
+        var idList = ids.Where(id => id > 0).Select(DirectoryFileId.From).ToList();
+        if (!idList.Any())
+            return Enumerable.Empty<DirectoryFile>();
+
         return await _context.DirectoryFiles
-            .Where(x => idList.Contains(x.Id.Value) && x.EntityStatusId == 1)
+            .Where(x => idList.Contains(x.Id) && x.EntityStatusId == 1)
             .ToListAsync(ct);
     }
 

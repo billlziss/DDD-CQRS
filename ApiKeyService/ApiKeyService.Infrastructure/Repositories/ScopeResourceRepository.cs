@@ -18,7 +18,7 @@ public class ScopeResourceRepository : IScopeResourceRepository
     public async Task<ScopeResource?> GetByIdAsync(ScopeResourceId id, CancellationToken ct = default)
     {
         return await _context.ScopeResources
-            .FirstOrDefaultAsync(x => x.Id.Value == id.Value, ct);
+            .FirstOrDefaultAsync(x => x.Id == id, ct);
     }
 
     public async Task<ScopeResource?> GetByCodeAsync(string code, CancellationToken ct = default)

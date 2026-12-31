@@ -353,12 +353,13 @@ public class PropertyRepository : IPropertyRepository
 
     public async Task<IEnumerable<Property>> GetByIdsAsync(IEnumerable<int> ids, CancellationToken ct = default)
     {
-        var idList = ids.ToList();
+        // EF cannot turn x.Id.Value into SQL, so compare whole IDs. PropertyId.From rejects values below 1.
+        var idList = ids.Where(id => id > 0).Select(PropertyId.From).ToList();
         if (!idList.Any())
             return Enumerable.Empty<Property>();
 
         return await _context.Properties
-            .Where(x => idList.Contains(x.Id.Value))
+            .Where(x => idList.Contains(x.Id))
             .ToListAsync(ct);
     }
 }
