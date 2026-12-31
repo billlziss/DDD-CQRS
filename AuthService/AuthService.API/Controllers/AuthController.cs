@@ -329,180 +329,64 @@ public class AuthController : DatumControllerBase
     /// </summary>
     [HttpGet("find/{token}")]
     [AllowAnonymous]
-    public async Task<IActionResult> FindByToken(string token, CancellationToken ct)
-    {
-        // TODO: Implement find by token query
-        // This would query PasswordReset table for the token and return if valid
-        _logger.LogInformation("Find by token requested: Token={Token}", token);
-
-        // Placeholder response
-        return Ok(new
-        {
-            status = "success",
-            message = "Token has been verified successfully!",
-            errors = new string[] { },
-            data = new { }
-        });
-    }
+    public IActionResult FindByToken(string token) =>
+        ApiNotImplemented("Finding a user by password reset token is not available yet.");
 
     /// <summary>
     /// Change email address (datum_child_api: POST /v1/change-email).
     /// </summary>
     [HttpPost("change-email")]
     [Authorize]
-    public async Task<IActionResult> ChangeEmail([FromBody] ChangeEmailRequestModel request, CancellationToken ct)
-    {
-        // TODO: Implement change email command
-        _logger.LogInformation("Change email requested: UserId={UserId}, Email={Email}", request.UserId, request.Email);
-
-        return Ok(new
-        {
-            status = "success",
-            message = "Your email address has been changed successfully",
-            errors = new string[] { },
-            data = new { }
-        });
-    }
+    public IActionResult ChangeEmail([FromBody] ChangeEmailRequestModel request) =>
+        ApiNotImplemented("Changing the email address is not available yet.");
 
     /// <summary>
     /// Verify email token (datum_child_api: POST /v1/find-verification).
     /// </summary>
     [HttpPost("find-verification")]
     [AllowAnonymous]
-    public async Task<IActionResult> FindVerification([FromBody] FindVerificationRequestModel request, CancellationToken ct)
-    {
-        // TODO: Implement find verification query
-        // This would verify the email verification token and mark user as verified
-        _logger.LogInformation("Find verification requested: Token={Token}", request.Token);
-
-        return Ok(new
-        {
-            status = "success",
-            message = new string[] { },
-            errors = new string[] { },
-            data = new { }
-        });
-    }
+    public IActionResult FindVerification([FromBody] FindVerificationRequestModel request) =>
+        ApiNotImplemented("Email verification links are not available yet.  Use verify-email-otp.");
 
     /// <summary>
     /// Resend email verification link (datum_child_api: POST /v1/resend-email-verification).
     /// </summary>
     [HttpPost("resend-email-verification")]
     [AllowAnonymous]
-    public async Task<IActionResult> ResendEmailVerification([FromBody] ResendEmailVerificationRequestModel request, CancellationToken ct)
-    {
-        // TODO: Implement resend email verification command
-        // This would generate a new verification token and send email
-        _logger.LogInformation("Resend email verification requested: UserId={UserId}", request.UserId);
-
-        return Ok(new
-        {
-            status = "success",
-            message = new string[] { },
-            errors = new string[] { },
-            data = new { }
-        });
-    }
+    public IActionResult ResendEmailVerification([FromBody] ResendEmailVerificationRequestModel request) =>
+        ApiNotImplemented("Email verification links are not available yet.  Use resend-email-otp.");
 
     /// <summary>
     /// Check email token validity (datum_child_api: POST /v1/check-email-token).
     /// </summary>
     [HttpPost("check-email-token")]
     [AllowAnonymous]
-    public async Task<IActionResult> CheckEmailToken([FromBody] CheckEmailTokenRequestModel request, CancellationToken ct)
-    {
-        // TODO: Implement check email token query
-        // This would check if the email verification token is valid and not expired
-        _logger.LogInformation("Check email token requested: Token={Token}", request.Token);
-
-        return Ok(new
-        {
-            status = "success",
-            isVerifiedUser = "no",
-            data = new { }
-        });
-    }
+    public IActionResult CheckEmailToken([FromBody] CheckEmailTokenRequestModel request) =>
+        ApiNotImplemented("Email verification links are not available yet.  Use verify-email-otp.");
 
     /// <summary>
     /// User agreement acceptance (datum_child_api: POST /v1/user-agreement).
-    /// Generates and returns a PDF of the user agreement.
     /// </summary>
     [HttpPost("user-agreement")]
     [Authorize]
-    public async Task<IActionResult> UserAgreement([FromBody] UserAgreementRequestModel request, CancellationToken ct)
-    {
-        // TODO: Implement user agreement command
-        // This would generate a PDF of the user agreement and return it
-        _logger.LogInformation("User agreement requested: UserId={UserId}", request.UserId);
-
-        return Ok(new
-        {
-            status = "success",
-            message = new string[] { },
-            errors = new string[] { },
-            data = new { }
-        });
-    }
+    public IActionResult UserAgreement([FromBody] UserAgreementRequestModel request) =>
+        ApiNotImplemented("The user agreement document is not available yet.");
 
     /// <summary>
     /// Update user profile (datum_child_api: POST /v1/profile).
     /// </summary>
     [HttpPost("profile")]
     [Authorize]
-    public async Task<IActionResult> UpdateProfile([FromBody] UpdateProfileRequestModel request, CancellationToken ct)
-    {
-        // TODO: Implement update profile command
-        // This would update user's profile information including address, acquisition criteria, etc.
-        _logger.LogInformation("Update profile requested: Step={Step}", request.Step);
-
-        return Ok(new
-        {
-            status = "success",
-            message = new string[] { },
-            errors = new string[] { },
-            data = new { }
-        });
-    }
-
-    /// <summary>
-    /// Login user by ID (datum_child_api: POST /v1/user-login-id).
-    /// </summary>
-    [HttpPost("user-login-id")]
-    [AllowAnonymous]
-    public async Task<IActionResult> UserLoginById([FromBody] UserLoginByIdRequestModel request, CancellationToken ct)
-    {
-        // TODO: Implement user login by ID command
-        // This would authenticate a user by their ID and return tokens
-        _logger.LogInformation("User login by ID requested: Id={Id}", request.Id);
-
-        return Ok(new
-        {
-            status = "success",
-            message = new string[] { },
-            errors = new string[] { },
-            data = new { }
-        });
-    }
+    public IActionResult UpdateProfile([FromBody] UpdateProfileRequestModel request) =>
+        ApiNotImplemented("Updating the profile is not available yet.");
 
     /// <summary>
     /// Check mobile number validity (datum_child_api: POST /v1/check-mobile-valid).
     /// </summary>
     [HttpPost("check-mobile-valid")]
     [AllowAnonymous]
-    public async Task<IActionResult> CheckMobileValid([FromBody] CheckMobileValidRequestModel request, CancellationToken ct)
-    {
-        // TODO: Implement mobile number validation
-        // This would use Twilio or similar service to validate the mobile number
-        _logger.LogInformation("Check mobile valid requested: CellPhone={CellPhone}", request.CellPhone);
-
-        return Ok(new
-        {
-            status = "success",
-            message = "",
-            errors = new string[] { },
-            data = new { }
-        });
-    }
+    public IActionResult CheckMobileValid([FromBody] CheckMobileValidRequestModel request) =>
+        ApiNotImplemented("Checking a mobile number is not available yet.");
 
     /// <summary>
     /// Send inquiry email (datum_child_api: POST /v1/inquiry-email).
@@ -510,20 +394,8 @@ public class AuthController : DatumControllerBase
     /// </summary>
     [HttpPost("inquiry-email")]
     [Authorize]
-    public async Task<IActionResult> InquiryEmail([FromBody] InquiryEmailRequestModel request, CancellationToken ct)
-    {
-        // TODO: Implement inquiry email command
-        // This would send an email to admin about user's inquiry for advanced subscription
-        _logger.LogInformation("Inquiry email requested: UserId={Id}", request.Id);
-
-        return Ok(new
-        {
-            status = "success",
-            message = "",
-            errors = new string[] { },
-            data = new { }
-        });
-    }
+    public IActionResult InquiryEmail([FromBody] InquiryEmailRequestModel request) =>
+        ApiNotImplemented("Sending an inquiry is not available yet.");
 
     #endregion
 }

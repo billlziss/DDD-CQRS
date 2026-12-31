@@ -227,22 +227,16 @@ public class DocumentVaultController : DatumControllerBase
             return Unauthorized(new { error = "User ID not found in token" });
         }
 
-        // TODO: Implement actual security role access check
-        // This would check WpOsdUserPropertiesRelationship table for DocumentRole and access status
-        _logger.LogInformation(
-            "Security role access check: UserId={UserId}, PropertyId={PropertyId}, Type={Type}",
-            userId,
-            request.PropertyId,
-            request.Type);
-
-        // For now, return basic access check
-        // Actual implementation would query the database for user's relationship with property
-        var hasAccess = false;
-
-        if (request.Type == "Offering Memorandum" || request.Type == "Due Diligence")
+        var result = await _mediator.Send(new CheckDocumentTypeAccessQuery
         {
-            // TODO: Query database to check actual access
-            hasAccess = false; // Placeholder
+            UserId = userId.Value,
+            PropertyId = request.PropertyId,
+            Type = request.Type
+        }, ct);
+
+        if (!result.IsSuccess)
+        {
+            return ToApiResponse(result);
         }
 
         return Ok(new
@@ -251,7 +245,7 @@ public class DocumentVaultController : DatumControllerBase
             message = new string[] { },
             errors = new string[] { },
             data = new { },
-            access = hasAccess
+            access = result.Value
         });
     }
 
@@ -327,11 +321,12 @@ public class DocumentVaultController : DatumControllerBase
             });
         }
 
-        // TODO: Implement Azure blob storage deletion
-        // This would require Azure.Storage.Blobs package and configuration
-        _logger.LogInformation("Zip file removal requested: BlobPath={BlobPath}", blobPath);
+        var result = await _mediator.Send(new RemoveZipFileCommand { BlobPath = blobPath }, ct);
+        if (!result.IsSuccess)
+        {
+            return ToApiResponse(result);
+        }
 
-        // For now, return success (actual implementation would delete from Azure)
         return Ok(new
         {
             status = "success",

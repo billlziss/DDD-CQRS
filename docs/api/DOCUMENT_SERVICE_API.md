@@ -179,7 +179,7 @@ Authorization: Bearer {{jwtToken}}
 
 ### 1.9 CA Property Tracking
 
-Track when a user accesses a property's confidential agreement.
+Track when a user accesses a property's confidential agreement.  Not available yet:  returns 501 Not Implemented.
 
 **Postman Example**:
 ```
@@ -208,7 +208,7 @@ Authorization: Bearer {{jwtToken}}
 
 ### 1.11 Create CA Sign Blob Storage
 
-Create missing CA signed documents in blob storage (Admin only).
+Create missing CA signed documents in blob storage (Admin only).  Not available yet:  returns 501 Not Implemented.
 
 **Postman Example**:
 ```
@@ -324,7 +324,7 @@ Authorization: Bearer {{jwtToken}}
 
 ### 2.7 Check Security Role Access
 
-Check if user has access to OM or Due Diligence documents based on their role.
+Check if user has access to OM or Due Diligence documents.  `type` is `Offering Memorandum`, which needs a signed NDA, or `Due Diligence`, which also needs approval.  The answer is in `access`; any other `type` returns 400.
 
 **Postman Example**:
 ```
@@ -342,7 +342,7 @@ Authorization: Bearer {{jwtToken}}
 
 ### 2.8 Remove Zip File
 
-Remove zip file from Azure blob storage.
+Remove a temporary zip file made by `generate-zip-with-documents` from Azure blob storage.  Any other path returns 400, and a file that no longer exists returns 404.
 
 **Postman Example**:
 ```

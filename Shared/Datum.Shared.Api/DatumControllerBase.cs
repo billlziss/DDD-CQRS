@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Datum.Shared.Api;
@@ -126,6 +127,17 @@ public abstract class DatumControllerBase : ControllerBase
     protected IActionResult ApiValidationError(string message, List<ApiError> errors)
     {
         return BadRequest(ApiResponse.Error(message, errors));
+    }
+
+    /// <summary>
+    /// Returns HTTP 501 for an endpoint whose behavior does not exist yet, so that callers never mistake it for success
+    /// </summary>
+    protected IActionResult ApiNotImplemented(string message)
+    {
+        return StatusCode(StatusCodes.Status501NotImplemented, ApiResponse.Error(message, new List<ApiError>
+        {
+            new ApiError(null, "NotImplemented", message)
+        }));
     }
 
     private IActionResult ToApiErrorResponse<T>(string? error, ResultErrorType? errorType)
