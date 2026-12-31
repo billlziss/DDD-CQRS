@@ -1,9 +1,11 @@
-﻿using CompanyEnrichment.API.Commands;
+﻿using CompanyEnrichment.API.Authorization;
+using CompanyEnrichment.API.Commands;
 using CompanyEnrichment.API.Common;
 using CompanyEnrichment.API.Models;
 using CompanyEnrichment.API.Queries;
 using CompanyEnrichment.Domain.Enums;
 using CompanyEnrichment.Domain.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MediatR;
 
@@ -12,6 +14,9 @@ namespace CompanyEnrichment.API.Controllers
     [ApiController]
     [Route("api/[controller]")]
     [Produces("application/json")]
+    [Authorize]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public sealed class CompaniesController : ControllerBase
     {
         private readonly IMediator _mediator;
@@ -19,6 +24,7 @@ namespace CompanyEnrichment.API.Controllers
         public CompaniesController(IMediator mediator) => _mediator = mediator;
 
         [HttpGet("{id:guid}")]
+        [Authorize(Policy = CompanyPolicies.Read)]
         [ProducesResponseType(typeof(CompanyModel), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetById(Guid id, CancellationToken ct)
@@ -28,6 +34,7 @@ namespace CompanyEnrichment.API.Controllers
         }
 
         [HttpGet("by-domain/{domain}")]
+        [Authorize(Policy = CompanyPolicies.Read)]
         [ProducesResponseType(typeof(CompanyModel), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetByDomain(string domain, CancellationToken ct)
@@ -37,6 +44,7 @@ namespace CompanyEnrichment.API.Controllers
         }
 
         [HttpGet]
+        [Authorize(Policy = CompanyPolicies.Read)]
         [ProducesResponseType(typeof(PagedResult<CompanySummaryModel>), StatusCodes.Status200OK)]
         public async Task<IActionResult> Search(
             [FromQuery] string? search, [FromQuery] string? industry,
@@ -49,6 +57,7 @@ namespace CompanyEnrichment.API.Controllers
         }
 
         [HttpPost]
+        [Authorize(Policy = CompanyPolicies.Write)]
         [ProducesResponseType(typeof(CompanyModel), StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status409Conflict)]
@@ -70,6 +79,7 @@ namespace CompanyEnrichment.API.Controllers
         }
 
         [HttpPost("{id:guid}/enrich")]
+        [Authorize(Policy = CompanyPolicies.Write)]
         [ProducesResponseType(typeof(EnrichmentResultModel), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> Enrich(Guid id, CancellationToken ct)
@@ -79,6 +89,7 @@ namespace CompanyEnrichment.API.Controllers
         }
 
         [HttpPost("{id:guid}/refresh")]
+        [Authorize(Policy = CompanyPolicies.Write)]
         [ProducesResponseType(typeof(EnrichmentResultModel), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status409Conflict)]
@@ -95,6 +106,7 @@ namespace CompanyEnrichment.API.Controllers
         }
 
         [HttpPost("bulk-enrich")]
+        [Authorize(Policy = CompanyPolicies.Write)]
         [ProducesResponseType(typeof(BulkEnrichResultModel), StatusCodes.Status200OK)]
         public async Task<IActionResult> BulkEnrich([FromBody] BulkEnrichRequest request, CancellationToken ct)
         {
