@@ -7,7 +7,8 @@ public sealed record ResendMobileOtpCommand(
     int UserId,
     string MobilePhone,
     string? UserIp,
-    string? UserAgent) : IRequest<PasswordResponse>;
+    string? UserAgent,
+    int? SignedInUserId = null) : IRequest<PasswordResponse>;
 
 
 

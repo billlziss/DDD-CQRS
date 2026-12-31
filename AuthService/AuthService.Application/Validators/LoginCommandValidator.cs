@@ -18,9 +18,11 @@ public class LoginCommandValidator : AbstractValidator<LoginCommand>
             .MaximumLength(256).WithMessage("Email must not exceed 256 characters");
 
         RuleFor(x => x.Password)
-            .NotEmpty().WithMessage("Password is required")
-            .When(x => !x.IsSocialLogin)
-            .WithMessage("Password is required for non-social login");
+            .NotEmpty().WithMessage("Password is required");
+
+        // Nothing here checks a social provider's token, so the flag proves nothing about the caller.
+        RuleFor(x => x.IsSocialLogin)
+            .Equal(false).WithMessage("Social sign-in is not supported");
 
         // Use domain value object validation (defense in depth - domain layer also validates)
         RuleFor(x => x.ApiContext)

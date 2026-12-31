@@ -70,10 +70,11 @@ Content-Type: application/json
   "password": "SecurePassword123!",
   "fingerprint": "device-fingerprint-hash",
   "apiContext": "parent",
-  "configurationId": 1,
-  "isSocialLogin": false
+  "configurationId": 1
 }
 ```
+
+The password is always checked.  Sending `"isSocialLogin": true` returns 400, because the service cannot check a social provider's token yet.
 
 ---
 
@@ -348,6 +349,8 @@ Authorization: Bearer {{jwtToken}}
 
 Resend mobile OTP for verification.
 
+Without a sign-in, the code goes only to the mobile number already on file for the user.  To set the first number or change it, send the user's own `Authorization: Bearer <jwt-token>`; otherwise the response is 403.  A newly registered user signs in with their password first.
+
 **Postman Example**:
 ```
 POST {{baseUrl}}/api/v1/resend-mobile-otp
@@ -365,7 +368,9 @@ Content-Type: application/json
 
 ### 4.2 Verify Mobile OTP
 
-Verify mobile OTP code.
+Verify mobile OTP code.  A code works once, for 2 minutes.  Three wrong guesses lock the user's codes for an hour.
+
+`data.user` holds only `Id`, `Email`, `FirstName` and `LastName`.
 
 **Postman Example**:
 ```
@@ -405,7 +410,7 @@ Content-Type: application/json
 
 ### 4.4 Verify Email OTP
 
-Verify email OTP code.
+Verify email OTP code.  `email` must be the user's own address, otherwise the response is 422.  The same applies to 4.3.
 
 **Postman Example**:
 ```
