@@ -28,6 +28,7 @@ public class SearchPropertiesQueryHandler : IRequestHandler<SearchPropertiesQuer
     public async Task<Result<PagedResult<PropertyResponseModel>>> Handle(SearchPropertiesQuery request, CancellationToken ct)
     {
         var filter = request.ToFilter();
+        filter.AgentId = request.AgentId;
         filter.UserId = request.UserId;
         filter.PageNumber = request.PageNumber;
         filter.PageSize = request.PageSize;

@@ -272,21 +272,21 @@ public class PropertyController : DatumControllerBase
     public async Task<IActionResult> GetMyPropertyList([FromBody] GetMyPropertyListRequestModel? request, CancellationToken ct)
     {
         // Get user ID from claims
-        var userIdClaim = User.FindFirst("sub")?.Value ?? User.FindFirst("userId")?.Value;
-        if (string.IsNullOrEmpty(userIdClaim))
+        var userId = GetUserIdFromClaims();
+        if (userId == null)
         {
-            return BadRequest("User ID not found in token");
+            return Unauthorized(new { error = "User ID not found in token" });
         }
 
-        var userId = int.Parse(userIdClaim);
         var query = new SearchPropertiesQuery
         {
+            AgentId = userId,
+            UserId = userId,
             ConfigurationId = request?.ConfigurationId,
             PageNumber = request?.PageNumber ?? 1,
             PageSize = request?.PageSize ?? 20
         };
 
-        // TODO: Filter by user's properties (agent listings, etc.)
         var result = await _mediator.Send(query, ct);
         return ToApiResponse(result);
     }

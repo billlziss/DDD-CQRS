@@ -231,6 +231,10 @@ public class PropertyRepository : IPropertyRepository
         if (filter.IsFeatured.HasValue)
             propertiesQuery = propertiesQuery.Where(x => x.FeaturedHome == (filter.IsFeatured.Value ? 1 : 0));
 
+        if (filter.AgentId.HasValue)
+            propertiesQuery = propertiesQuery.Where(x => _context.PropertyAgents.Any(a =>
+                a.PropertyId == x.Id && a.AgentId == filter.AgentId.Value && a.EntityStatusId == 1));
+
         // Keyword search on property name/title
         if (!string.IsNullOrWhiteSpace(filter.Keyword))
         {
