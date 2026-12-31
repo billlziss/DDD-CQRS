@@ -1,7 +1,6 @@
 ﻿using CompanyEnrichment.Domain.Enums;
 using CompanyEnrichment.Domain.Interfaces;
 using CompanyEnrichment.API.Models;
-using MediatR;
 
 namespace CompanyEnrichment.API.Queries;
 
@@ -11,4 +10,4 @@ public record SearchCompaniesQuery(
     EnrichmentStatus? Status,
     int? MinEnrichmentScore,
     int Page = 1,
-    int PageSize = 20) : IRequest<PagedResult<CompanySummary>>;
+    int PageSize = 20);

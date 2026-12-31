@@ -9,7 +9,6 @@ using CompanyEnrichment.API.Models;
 using CompanyEnrichment.API.Queries;
 using ZissCorp.Shared.Gateway.Authentication;
 using FluentAssertions;
-using MediatR;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
@@ -41,18 +40,23 @@ public class CompaniesAccessTests : IAsyncLifetime
 
     public async Task InitializeAsync()
     {
-        var mediator = new Mock<IMediator>();
-        mediator.Setup(m => m.Send(It.IsAny<GetCompanyByIdQuery>(), It.IsAny<CancellationToken>()))
+        var getCompanyByIdQuery = HandlerMock.Of<GetCompanyByIdQueryHandler>();
+        getCompanyByIdQuery.Setup(h => h.HandleAsync(It.IsAny<GetCompanyByIdQuery>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(Result<CompanyModel>.Failure("none", ResultErrorType.NotFound));
-        mediator.Setup(m => m.Send(It.IsAny<GetCompanyByDomainQuery>(), It.IsAny<CancellationToken>()))
+        var getCompanyByDomainQuery = HandlerMock.Of<GetCompanyByDomainQueryHandler>();
+        getCompanyByDomainQuery.Setup(h => h.HandleAsync(It.IsAny<GetCompanyByDomainQuery>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(Result<CompanyModel>.Failure("none", ResultErrorType.NotFound));
-        mediator.Setup(m => m.Send(It.IsAny<CreateCompanyCommand>(), It.IsAny<CancellationToken>()))
+        var createCompanyCommand = HandlerMock.Of<CreateCompanyCommandHandler>();
+        createCompanyCommand.Setup(h => h.HandleAsync(It.IsAny<CreateCompanyCommand>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(Result<CompanyModel>.Failure("exists", ResultErrorType.Conflict));
-        mediator.Setup(m => m.Send(It.IsAny<EnrichCompanyCommand>(), It.IsAny<CancellationToken>()))
+        var enrichCompanyCommand = HandlerMock.Of<EnrichCompanyCommandHandler>();
+        enrichCompanyCommand.Setup(h => h.HandleAsync(It.IsAny<EnrichCompanyCommand>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(Result<EnrichmentResultModel>.Failure("none", ResultErrorType.NotFound));
-        mediator.Setup(m => m.Send(It.IsAny<RefreshEnrichmentCommand>(), It.IsAny<CancellationToken>()))
+        var refreshEnrichmentCommand = HandlerMock.Of<RefreshEnrichmentCommandHandler>();
+        refreshEnrichmentCommand.Setup(h => h.HandleAsync(It.IsAny<RefreshEnrichmentCommand>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(Result<EnrichmentResultModel>.Failure("none", ResultErrorType.NotFound));
-        mediator.Setup(m => m.Send(It.IsAny<BulkEnrichCommand>(), It.IsAny<CancellationToken>()))
+        var bulkEnrichCommand = HandlerMock.Of<BulkEnrichCommandHandler>();
+        bulkEnrichCommand.Setup(h => h.HandleAsync(It.IsAny<BulkEnrichCommand>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(Result<BulkEnrichResultModel>.Failure("none", ResultErrorType.NotFound));
 
         var builder = WebApplication.CreateBuilder();
@@ -66,7 +70,13 @@ public class CompaniesAccessTests : IAsyncLifetime
         builder.Services.AddHttpClient(nameof(JwtBearerAuthenticationHandler))
             .ConfigurePrimaryHttpMessageHandler(() => new RoleAsTokenAuthService());
         builder.Services.AddSingleton<IApiKeyValidator, ScopeAsKeyValidator>();
-        builder.Services.AddSingleton(mediator.Object);
+        builder.Services.AddSingleton(getCompanyByIdQuery.Object);
+        builder.Services.AddSingleton(getCompanyByDomainQuery.Object);
+        builder.Services.AddSingleton(createCompanyCommand.Object);
+        builder.Services.AddSingleton(enrichCompanyCommand.Object);
+        builder.Services.AddSingleton(refreshEnrichmentCommand.Object);
+        builder.Services.AddSingleton(bulkEnrichCommand.Object);
+        builder.Services.AddSingleton(HandlerMock.Of<SearchCompaniesQueryHandler>().Object);
         builder.Services.AddControllers().AddApplicationPart(typeof(CompaniesController).Assembly);
 
         _app = builder.Build();

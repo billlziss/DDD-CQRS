@@ -1,9 +1,8 @@
 ﻿using CompanyEnrichment.API.Common;
 using CompanyEnrichment.API.Models;
 using FluentValidation;
-using MediatR;
 
 namespace CompanyEnrichment.API.Commands;
 
 public record CreateCompanyCommand(
-    string Name, string? Domain, bool EnrichImmediately = true) : IRequest<Result<CompanyModel>>;
+    string Name, string? Domain, bool EnrichImmediately = true);

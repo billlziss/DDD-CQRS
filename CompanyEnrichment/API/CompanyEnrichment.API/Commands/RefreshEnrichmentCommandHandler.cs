@@ -3,11 +3,10 @@ using CompanyEnrichment.API.Models;
 using CompanyEnrichment.Domain.Enums;
 using CompanyEnrichment.Domain.Interfaces;
 using CompanyEnrichment.Domain.ValueObjects;
-using MediatR;
 
 namespace CompanyEnrichment.API.Commands;
 
-public class RefreshEnrichmentCommandHandler : IRequestHandler<RefreshEnrichmentCommand, Result<EnrichmentResultModel>>
+public class RefreshEnrichmentCommandHandler
 {
     private readonly ICompanyRepository _repository;
     private readonly IEnrichmentOrchestrator _enrichmentOrchestrator;
@@ -18,7 +17,7 @@ public class RefreshEnrichmentCommandHandler : IRequestHandler<RefreshEnrichment
         _enrichmentOrchestrator = enrichmentOrchestrator;
     }
 
-    public async Task<Result<EnrichmentResultModel>> Handle(RefreshEnrichmentCommand request, CancellationToken ct)
+    public virtual async Task<Result<EnrichmentResultModel>> HandleAsync(RefreshEnrichmentCommand request, CancellationToken ct)
     {
         var company = await _repository.GetByIdAsync(CompanyId.From(request.CompanyId), ct);
 

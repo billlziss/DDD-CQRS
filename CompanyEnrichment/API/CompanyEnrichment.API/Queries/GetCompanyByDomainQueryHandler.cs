@@ -2,17 +2,16 @@
 using CompanyEnrichment.API.Models;
 using CompanyEnrichment.Domain.Interfaces;
 using CompanyEnrichment.Domain.ValueObjects;
-using MediatR;
 
 namespace CompanyEnrichment.API.Queries;
 
-public class GetCompanyByDomainQueryHandler : IRequestHandler<GetCompanyByDomainQuery, Result<CompanyModel>>
+public class GetCompanyByDomainQueryHandler
 {
     private readonly ICompanyRepository _repository;
 
     public GetCompanyByDomainQueryHandler(ICompanyRepository repository) => _repository = repository;
 
-    public async Task<Result<CompanyModel>> Handle(GetCompanyByDomainQuery request, CancellationToken ct)
+    public virtual async Task<Result<CompanyModel>> HandleAsync(GetCompanyByDomainQuery request, CancellationToken ct)
     {
         var domain = CompanyDomain.From(request.Domain);
         var company = await _repository.GetByDomainAsync(domain, ct);

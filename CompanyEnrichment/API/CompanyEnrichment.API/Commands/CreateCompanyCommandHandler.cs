@@ -3,29 +3,34 @@ using CompanyEnrichment.API.Models;
 using CompanyEnrichment.Domain.DomainObjects;
 using CompanyEnrichment.Domain.Interfaces;
 using CompanyEnrichment.Domain.ValueObjects;
-using MediatR;
+using FluentValidation;
 using Microsoft.Extensions.Logging;
 
 namespace CompanyEnrichment.API.Commands;
 
-public class CreateCompanyCommandHandler : IRequestHandler<CreateCompanyCommand, Result<CompanyModel>>
+public class CreateCompanyCommandHandler
 {
+    private readonly IValidator<CreateCompanyCommand> _validator;
     private readonly ICompanyRepository _repository;
     private readonly IEnrichmentOrchestrator _enrichmentOrchestrator;
     private readonly ILogger<CreateCompanyCommandHandler> _logger;
 
     public CreateCompanyCommandHandler(
+        IValidator<CreateCompanyCommand> validator,
         ICompanyRepository repository,
         IEnrichmentOrchestrator enrichmentOrchestrator,
         ILogger<CreateCompanyCommandHandler> logger)
     {
+        _validator = validator;
         _repository = repository;
         _enrichmentOrchestrator = enrichmentOrchestrator;
         _logger = logger;
     }
 
-    public virtual async Task<Result<CompanyModel>> Handle(CreateCompanyCommand request, CancellationToken ct)
+    public virtual async Task<Result<CompanyModel>> HandleAsync(CreateCompanyCommand request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         if (!string.IsNullOrWhiteSpace(request.Domain))
         {
             var domain = CompanyDomain.From(request.Domain);

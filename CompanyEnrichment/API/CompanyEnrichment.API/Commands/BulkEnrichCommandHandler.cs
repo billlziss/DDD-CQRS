@@ -2,23 +2,27 @@ using CompanyEnrichment.API.Common;
 using CompanyEnrichment.API.Models;
 using CompanyEnrichment.Domain.Interfaces;
 using CompanyEnrichment.Domain.ValueObjects;
-using MediatR;
+using FluentValidation;
 
 namespace CompanyEnrichment.API.Commands;
 
-public class BulkEnrichCommandHandler : IRequestHandler<BulkEnrichCommand, Result<BulkEnrichResultModel>>
+public class BulkEnrichCommandHandler
 {
+    private readonly IValidator<BulkEnrichCommand> _validator;
     private readonly ICompanyRepository _repository;
     private readonly IEnrichmentOrchestrator _enrichmentOrchestrator;
 
-    public BulkEnrichCommandHandler(ICompanyRepository repository, IEnrichmentOrchestrator enrichmentOrchestrator)
+    public BulkEnrichCommandHandler(IValidator<BulkEnrichCommand> validator, ICompanyRepository repository, IEnrichmentOrchestrator enrichmentOrchestrator)
     {
+        _validator = validator;
         _repository = repository;
         _enrichmentOrchestrator = enrichmentOrchestrator;
     }
 
-    public async Task<Result<BulkEnrichResultModel>> Handle(BulkEnrichCommand request, CancellationToken ct)
+    public virtual async Task<Result<BulkEnrichResultModel>> HandleAsync(BulkEnrichCommand request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         var requestedIds = request.CompanyIds.Distinct().ToList();
         var companyIds = requestedIds.Where(id => id != Guid.Empty).Select(CompanyId.From).ToList();
         var companies = (await _repository.GetByIdsAsync(companyIds, ct)).ToDictionary(c => c.Id.Value);

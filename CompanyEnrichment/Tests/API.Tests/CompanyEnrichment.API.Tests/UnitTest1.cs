@@ -21,6 +21,7 @@ public class CreateCompanyCommandHandlerTests
         _enrichmentOrchestratorMock = new Mock<IEnrichmentOrchestrator>();
 
         _handler = new CreateCompanyCommandHandler(
+            new CreateCompanyCommandValidator(),
             _repositoryMock.Object,
             _enrichmentOrchestratorMock.Object,
             Mock.Of<ILogger<CreateCompanyCommandHandler>>());
@@ -40,7 +41,7 @@ public class CreateCompanyCommandHandlerTests
             .ReturnsAsync(1);
 
         // Act
-        var result = await _handler.Handle(command, CancellationToken.None);
+        var result = await _handler.HandleAsync(command, CancellationToken.None);
 
         // Assert
         result.IsSuccess.Should().BeTrue();
@@ -60,7 +61,7 @@ public class CreateCompanyCommandHandlerTests
             .ReturnsAsync(true);
 
         // Act
-        var result = await _handler.Handle(command, CancellationToken.None);
+        var result = await _handler.HandleAsync(command, CancellationToken.None);
 
         // Assert
         result.IsSuccess.Should().BeFalse();
@@ -85,7 +86,7 @@ public class CreateCompanyCommandHandlerTests
             .ReturnsAsync(1);
 
         // Act
-        var result = await _handler.Handle(command, CancellationToken.None);
+        var result = await _handler.HandleAsync(command, CancellationToken.None);
 
         // Assert
         result.IsSuccess.Should().BeTrue();
@@ -110,7 +111,7 @@ public class CreateCompanyCommandHandlerTests
             .ReturnsAsync(true);
 
         // Act
-        var result = await _handler.Handle(command, CancellationToken.None);
+        var result = await _handler.HandleAsync(command, CancellationToken.None);
 
         // Assert
         result.IsSuccess.Should().BeTrue();
@@ -131,7 +132,7 @@ public class CreateCompanyCommandHandlerTests
             .ReturnsAsync(1);
 
         // Act
-        var result = await _handler.Handle(command, CancellationToken.None);
+        var result = await _handler.HandleAsync(command, CancellationToken.None);
 
         // Assert
         result.IsSuccess.Should().BeTrue();
