@@ -102,6 +102,17 @@ public class PasswordResetTests
     }
 
     [Fact]
+    public async Task Resend_DoesNotReturnTheEmailAddress()
+    {
+        var first = await ResendAsync();
+        var second = await ResendAsync();
+
+        first.Status.Should().Be("success");
+        second.Status.Should().Be("success");
+        JsonSerializer.Serialize(new[] { first, second }).Should().NotContain(Email);
+    }
+
+    [Fact]
     public async Task Lock_EndsAfter30Minutes()
     {
         await ForgotAsync();
