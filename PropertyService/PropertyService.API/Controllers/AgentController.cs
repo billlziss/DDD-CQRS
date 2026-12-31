@@ -1,6 +1,5 @@
 using PropertyService.Application.Queries.Agent;
 using Datum.Shared.Api;
-using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,12 +13,20 @@ namespace PropertyService.API.Controllers;
 [Route("api/v1/agents")]
 public class AgentController : DatumControllerBase
 {
-    private readonly IMediator _mediator;
+    private readonly GetAgentsQueryHandler _getAgents;
+    private readonly GetAgentByUsernameQueryHandler _getAgentByUsername;
+    private readonly GetAgentsChildSiteQueryHandler _getAgentsChildSite;
     private readonly ILogger<AgentController> _logger;
 
-    public AgentController(IMediator mediator, ILogger<AgentController> logger)
+    public AgentController(
+        GetAgentsQueryHandler getAgents,
+        GetAgentByUsernameQueryHandler getAgentByUsername,
+        GetAgentsChildSiteQueryHandler getAgentsChildSite,
+        ILogger<AgentController> logger)
     {
-        _mediator = mediator;
+        _getAgents = getAgents;
+        _getAgentByUsername = getAgentByUsername;
+        _getAgentsChildSite = getAgentsChildSite;
         _logger = logger;
     }
 
@@ -42,7 +49,7 @@ public class AgentController : DatumControllerBase
             OrderAZRetail = orderAZRetail
         };
 
-        var result = await _mediator.Send(query, ct);
+        var result = await _getAgents.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
 
@@ -70,7 +77,7 @@ public class AgentController : DatumControllerBase
             ConfigurationId = configurationId
         };
 
-        var result = await _mediator.Send(query, ct);
+        var result = await _getAgentByUsername.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
 
@@ -95,7 +102,7 @@ public class AgentController : DatumControllerBase
             RikiSuperAdmin = rikiSuperAdmin?.ToLower() == "yes"
         };
 
-        var result = await _mediator.Send(query, ct);
+        var result = await _getAgentsChildSite.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
 }

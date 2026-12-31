@@ -2,7 +2,6 @@ using Datum.Shared.Api;
 using FluentValidation;
 using PropertyService.Domain.Interfaces;
 using PropertyService.Domain.ValueObjects;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace PropertyService.Application.Commands.Property;
@@ -10,7 +9,7 @@ namespace PropertyService.Application.Commands.Property;
 /// <summary>
 /// Command to delete (soft delete) a property.
 /// </summary>
-public class DeletePropertyCommand : IRequest<Result<bool>>
+public class DeletePropertyCommand
 {
     public int PropertyId { get; set; }
 }
@@ -29,21 +28,26 @@ public class DeletePropertyCommandValidator : AbstractValidator<DeletePropertyCo
 /// <summary>
 /// Handler for deleting a property.
 /// </summary>
-public class DeletePropertyCommandHandler : IRequestHandler<DeletePropertyCommand, Result<bool>>
+public class DeletePropertyCommandHandler
 {
+    private readonly IValidator<DeletePropertyCommand> _validator;
     private readonly IPropertyRepository _propertyRepository;
     private readonly ILogger<DeletePropertyCommandHandler> _logger;
 
     public DeletePropertyCommandHandler(
+        IValidator<DeletePropertyCommand> validator,
         IPropertyRepository propertyRepository,
         ILogger<DeletePropertyCommandHandler> logger)
     {
+        _validator = validator;
         _propertyRepository = propertyRepository;
         _logger = logger;
     }
 
-    public async Task<Result<bool>> Handle(DeletePropertyCommand request, CancellationToken ct)
+    public virtual async Task<Result<bool>> HandleAsync(DeletePropertyCommand request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         var propertyId = PropertyId.From(request.PropertyId);
         var property = await _propertyRepository.GetByIdAsync(propertyId, ct);
 

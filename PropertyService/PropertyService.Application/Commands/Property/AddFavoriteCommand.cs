@@ -1,13 +1,12 @@
 using Datum.Shared.Api;
 using FluentValidation;
-using MediatR;
 
 namespace PropertyService.Application.Commands.Property;
 
 /// <summary>
 /// Command to add/toggle a property favorite.
 /// </summary>
-public class AddFavoriteCommand : IRequest<Result<bool>>
+public class AddFavoriteCommand
 {
     public int PropertyId { get; set; }
     public int UserId { get; set; }

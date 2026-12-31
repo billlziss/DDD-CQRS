@@ -2,7 +2,7 @@ using Datum.Shared.Api;
 using PropertyService.Domain.Entities;
 using PropertyService.Domain.Interfaces;
 using PropertyService.Domain.ValueObjects;
-using MediatR;
+using FluentValidation;
 using Microsoft.Extensions.Logging;
 
 namespace PropertyService.Application.Commands.Property;
@@ -11,24 +11,29 @@ namespace PropertyService.Application.Commands.Property;
 /// Handler for adding/toggling a property favorite.
 /// Implements toggle behavior: if already favorited, unfavorite; if not, favorite.
 /// </summary>
-public class AddFavoriteCommandHandler : IRequestHandler<AddFavoriteCommand, Result<bool>>
+public class AddFavoriteCommandHandler
 {
+    private readonly IValidator<AddFavoriteCommand> _validator;
     private readonly IPropertyRepository _propertyRepository;
     private readonly IFavoritePropertyRepository _favoriteRepository;
     private readonly ILogger<AddFavoriteCommandHandler> _logger;
 
     public AddFavoriteCommandHandler(
+        IValidator<AddFavoriteCommand> validator,
         IPropertyRepository propertyRepository,
         IFavoritePropertyRepository favoriteRepository,
         ILogger<AddFavoriteCommandHandler> logger)
     {
+        _validator = validator;
         _propertyRepository = propertyRepository;
         _favoriteRepository = favoriteRepository;
         _logger = logger;
     }
 
-    public async Task<Result<bool>> Handle(AddFavoriteCommand request, CancellationToken ct)
+    public virtual async Task<Result<bool>> HandleAsync(AddFavoriteCommand request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         var propertyId = PropertyId.From(request.PropertyId);
         var property = await _propertyRepository.GetByIdAsync(propertyId, ct);
 

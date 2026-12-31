@@ -1,6 +1,5 @@
 using Datum.Shared.Api;
 using PropertyService.Application.Models;
-using MediatR;
 using FluentValidation;
 
 namespace PropertyService.Application.Commands.Property;
@@ -8,7 +7,7 @@ namespace PropertyService.Application.Commands.Property;
 /// <summary>
 /// Command to create a new property.
 /// </summary>
-public class CreatePropertyCommand : IRequest<Result<PropertyResponseModel>>
+public class CreatePropertyCommand
 {
     public string Name { get; set; } = string.Empty;
     public string? Title { get; set; }

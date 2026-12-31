@@ -1,7 +1,7 @@
 using PropertyService.Application.Models.UserAccess;
 using PropertyService.Domain.Interfaces;
 using Datum.Shared.Api;
-using MediatR;
+using FluentValidation;
 using Microsoft.Extensions.Logging;
 
 namespace PropertyService.Application.Queries.UserAccess;
@@ -10,24 +10,29 @@ namespace PropertyService.Application.Queries.UserAccess;
 /// Handler for CheckUserPageAccessQuery.
 /// Implements the logic from UserAccessController.checkUserPageAccessData.
 /// </summary>
-public class CheckUserPageAccessQueryHandler : IRequestHandler<CheckUserPageAccessQuery, Result<UserPageAccessResponse>>
+public class CheckUserPageAccessQueryHandler
 {
+    private readonly IValidator<CheckUserPageAccessQuery> _validator;
     private readonly IListingPageAccessRepository _listingPageAccessRepository;
     private readonly IUserNotificationRepository _userNotificationRepository;
     private readonly ILogger<CheckUserPageAccessQueryHandler> _logger;
 
     public CheckUserPageAccessQueryHandler(
+        IValidator<CheckUserPageAccessQuery> validator,
         IListingPageAccessRepository listingPageAccessRepository,
         IUserNotificationRepository userNotificationRepository,
         ILogger<CheckUserPageAccessQueryHandler> logger)
     {
+        _validator = validator;
         _listingPageAccessRepository = listingPageAccessRepository;
         _userNotificationRepository = userNotificationRepository;
         _logger = logger;
     }
 
-    public async Task<Result<UserPageAccessResponse>> Handle(CheckUserPageAccessQuery request, CancellationToken ct)
+    public virtual async Task<Result<UserPageAccessResponse>> HandleAsync(CheckUserPageAccessQuery request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         // If user is not logged in
         if (!request.UserId.HasValue)
         {

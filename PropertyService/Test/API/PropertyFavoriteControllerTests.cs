@@ -3,7 +3,6 @@ using System.Security.Claims;
 using Datum.Shared.Api;
 using Datum.Shared.Application;
 using FluentAssertions;
-using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -20,15 +19,17 @@ namespace PropertyService.Test.API;
 public class PropertyFavoriteControllerTests
 {
     private const int SignedInUser = 7;
-    private readonly Mock<IMediator> _mediator = new();
+    private readonly Mock<AddFavoriteCommandHandler> _addFavorite = HandlerMock.Of<AddFavoriteCommandHandler>();
+    private readonly Mock<RemoveFavoriteCommandHandler> _removeFavorite = HandlerMock.Of<RemoveFavoriteCommandHandler>();
+    private readonly Mock<GetFavoritePropertiesQueryHandler> _getFavorites = HandlerMock.Of<GetFavoritePropertiesQueryHandler>();
     private readonly PropertyFavoriteController _controller;
 
     public PropertyFavoriteControllerTests()
     {
-        _mediator.Setup(m => m.Send(It.IsAny<AddFavoriteCommand>(), It.IsAny<CancellationToken>())).ReturnsAsync(Result<bool>.Success(true));
-        _mediator.Setup(m => m.Send(It.IsAny<GetFavoritePropertiesQuery>(), It.IsAny<CancellationToken>()))
+        _addFavorite.Setup(m => m.HandleAsync(It.IsAny<AddFavoriteCommand>(), It.IsAny<CancellationToken>())).ReturnsAsync(Result<bool>.Success(true));
+        _getFavorites.Setup(m => m.HandleAsync(It.IsAny<GetFavoritePropertiesQuery>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(Result<PagedResult<PropertyResponseModel>>.Success(new PagedResult<PropertyResponseModel>(new List<PropertyResponseModel>(), 0, 1, 20)));
-        _controller = new PropertyFavoriteController(_mediator.Object, NullLogger<PropertyFavoriteController>.Instance)
+        _controller = new PropertyFavoriteController(_addFavorite.Object, _removeFavorite.Object, _getFavorites.Object, NullLogger<PropertyFavoriteController>.Instance)
         {
             ControllerContext = new ControllerContext
             {
@@ -48,8 +49,8 @@ public class PropertyFavoriteControllerTests
         await _controller.Favorite(new FavoriteRequestModel { PropertyId = 1, UserId = userId }, CancellationToken.None);
         await _controller.GetFavorites(new GetFavoritePropertyRequestModel { UserId = userId });
 
-        _mediator.Verify(m => m.Send(It.Is<AddFavoriteCommand>(c => c.UserId == SignedInUser), It.IsAny<CancellationToken>()));
-        _mediator.Verify(m => m.Send(It.Is<GetFavoritePropertiesQuery>(q => q.UserId == SignedInUser), It.IsAny<CancellationToken>()));
+        _addFavorite.Verify(m => m.HandleAsync(It.Is<AddFavoriteCommand>(c => c.UserId == SignedInUser), It.IsAny<CancellationToken>()));
+        _getFavorites.Verify(m => m.HandleAsync(It.Is<GetFavoritePropertiesQuery>(q => q.UserId == SignedInUser), It.IsAny<CancellationToken>()));
     }
 
     [Fact]
@@ -60,7 +61,9 @@ public class PropertyFavoriteControllerTests
 
         change.Should().BeOfType<ObjectResult>().Which.StatusCode.Should().Be(403);
         read.Should().BeOfType<ObjectResult>().Which.StatusCode.Should().Be(403);
-        _mediator.VerifyNoOtherCalls();
+        _addFavorite.VerifyNoOtherCalls();
+        _removeFavorite.VerifyNoOtherCalls();
+        _getFavorites.VerifyNoOtherCalls();
     }
 
     [Theory]

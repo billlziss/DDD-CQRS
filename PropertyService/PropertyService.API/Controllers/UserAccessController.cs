@@ -1,7 +1,6 @@
 using PropertyService.Application.Models.UserAccess;
 using PropertyService.Application.Queries.UserAccess;
 using Datum.Shared.Api;
-using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -16,12 +15,14 @@ namespace PropertyService.API.Controllers;
 [Route("api/v1/user-access")]
 public class UserAccessController : DatumControllerBase
 {
-    private readonly IMediator _mediator;
+    private readonly CheckUserPageAccessQueryHandler _checkUserPageAccess;
     private readonly ILogger<UserAccessController> _logger;
 
-    public UserAccessController(IMediator mediator, ILogger<UserAccessController> logger)
+    public UserAccessController(
+        CheckUserPageAccessQueryHandler checkUserPageAccess,
+        ILogger<UserAccessController> logger)
     {
-        _mediator = mediator;
+        _checkUserPageAccess = checkUserPageAccess;
         _logger = logger;
     }
 
@@ -74,7 +75,7 @@ public class UserAccessController : DatumControllerBase
             IsRequest = request.IsRequest
         };
 
-        var result = await _mediator.Send(query, ct);
+        var result = await _checkUserPageAccess.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
 

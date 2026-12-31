@@ -1,6 +1,5 @@
 using Datum.Shared.Api;
 using FluentValidation;
-using MediatR;
 using PropertyService.Application.Models;
 
 namespace PropertyService.Application.Queries.Property;
@@ -9,7 +8,7 @@ namespace PropertyService.Application.Queries.Property;
 /// Query to get property highlights for a property.
 /// Matches datum_child_api: POST /v1/Highlights
 /// </summary>
-public class GetPropertyHighlightsQuery : IRequest<Result<List<PropertyHighlightResponseModel>>>
+public class GetPropertyHighlightsQuery
 {
     public int PropertyId { get; set; }
     public int? PropertyType { get; set; } // 1 for Lease, 2 for Sale (optional)

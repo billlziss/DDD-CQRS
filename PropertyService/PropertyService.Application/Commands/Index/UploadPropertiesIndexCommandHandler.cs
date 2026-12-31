@@ -1,11 +1,10 @@
 using Datum.Shared.Api;
-using MediatR;
 using Microsoft.Extensions.Logging;
 using PropertyService.Domain.Interfaces;
 
 namespace PropertyService.Application.Commands.Index;
 
-public class UploadPropertiesIndexCommandHandler : IRequestHandler<UploadPropertiesIndexCommand, Result<IndexUploadResult>>
+public class UploadPropertiesIndexCommandHandler
 {
     private readonly IAzureSearchIndexService _indexService;
     private readonly ILogger<UploadPropertiesIndexCommandHandler> _logger;
@@ -18,7 +17,7 @@ public class UploadPropertiesIndexCommandHandler : IRequestHandler<UploadPropert
         _logger = logger;
     }
 
-    public async Task<Result<IndexUploadResult>> Handle(UploadPropertiesIndexCommand request, CancellationToken ct)
+    public virtual async Task<Result<IndexUploadResult>> HandleAsync(UploadPropertiesIndexCommand request, CancellationToken ct)
     {
         _logger.LogInformation("Starting property index upload for configuration {ConfigurationId}", request.ConfigurationId);
 

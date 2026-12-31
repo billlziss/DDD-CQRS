@@ -3,7 +3,7 @@ using PropertyService.Application.Models;
 using PropertyService.Application.Queries.Property;
 using PropertyService.Domain.Interfaces;
 using PropertyService.Domain.ValueObjects;
-using MediatR;
+using FluentValidation;
 using Microsoft.Extensions.Logging;
 
 namespace PropertyService.Application.Queries.Property;
@@ -12,21 +12,26 @@ namespace PropertyService.Application.Queries.Property;
 /// Handler for getting a property preview.
 /// Uses the same logic as GetPropertyQuery but can be extended for preview-specific data.
 /// </summary>
-public class GetPropertyPreviewQueryHandler : IRequestHandler<GetPropertyPreviewQuery, Result<PropertyResponseModel>>
+public class GetPropertyPreviewQueryHandler
 {
+    private readonly IValidator<GetPropertyPreviewQuery> _validator;
     private readonly IPropertyRepository _propertyRepository;
     private readonly ILogger<GetPropertyPreviewQueryHandler> _logger;
 
     public GetPropertyPreviewQueryHandler(
+        IValidator<GetPropertyPreviewQuery> validator,
         IPropertyRepository propertyRepository,
         ILogger<GetPropertyPreviewQueryHandler> logger)
     {
+        _validator = validator;
         _propertyRepository = propertyRepository;
         _logger = logger;
     }
 
-    public async Task<Result<PropertyResponseModel>> Handle(GetPropertyPreviewQuery request, CancellationToken ct)
+    public virtual async Task<Result<PropertyResponseModel>> HandleAsync(GetPropertyPreviewQuery request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         Domain.Entities.Property? property = null;
 
         if (request.PropertyId.HasValue)

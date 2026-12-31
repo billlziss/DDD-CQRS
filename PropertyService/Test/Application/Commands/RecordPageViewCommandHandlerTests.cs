@@ -21,6 +21,7 @@ public class RecordPageViewCommandHandlerTests
         _pageViewRepositoryMock = new Mock<IPropertyPageViewRepository>();
 
         _handler = new RecordPageViewCommandHandler(
+            new RecordPageViewCommandValidator(),
             _propertyRepositoryMock.Object,
             _pageViewRepositoryMock.Object,
             Mock.Of<ILogger<RecordPageViewCommandHandler>>());
@@ -37,7 +38,7 @@ public class RecordPageViewCommandHandlerTests
             .ReturnsAsync((Property?)null);
 
         // Act
-        var result = await _handler.Handle(command, CancellationToken.None);
+        var result = await _handler.HandleAsync(command, CancellationToken.None);
 
         // Assert
         result.IsSuccess.Should().BeFalse();
@@ -67,7 +68,7 @@ public class RecordPageViewCommandHandlerTests
             .Returns(Task.CompletedTask);
 
         // Act
-        var result = await _handler.Handle(command, CancellationToken.None);
+        var result = await _handler.HandleAsync(command, CancellationToken.None);
 
         // Assert
         result.IsSuccess.Should().BeTrue();
@@ -105,7 +106,7 @@ public class RecordPageViewCommandHandlerTests
             .Returns(Task.CompletedTask);
 
         // Act
-        var result = await _handler.Handle(command, CancellationToken.None);
+        var result = await _handler.HandleAsync(command, CancellationToken.None);
 
         // Assert
         result.IsSuccess.Should().BeTrue();

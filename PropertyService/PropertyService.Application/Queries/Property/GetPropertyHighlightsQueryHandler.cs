@@ -1,7 +1,7 @@
 using Datum.Shared.Api;
 using PropertyService.Domain.Interfaces;
 using PropertyService.Domain.ValueObjects;
-using MediatR;
+using FluentValidation;
 using Microsoft.Extensions.Logging;
 
 namespace PropertyService.Application.Queries.Property;
@@ -10,24 +10,29 @@ namespace PropertyService.Application.Queries.Property;
 /// Handler for getting property highlights.
 /// Returns the highlights configuration for a property.
 /// </summary>
-public class GetPropertyHighlightsQueryHandler : IRequestHandler<GetPropertyHighlightsQuery, Result<List<PropertyHighlightResponseModel>>>
+public class GetPropertyHighlightsQueryHandler
 {
+    private readonly IValidator<GetPropertyHighlightsQuery> _validator;
     private readonly IPropertyHighlightsRepository _highlightsRepository;
     private readonly IPropertyRepository _propertyRepository;
     private readonly ILogger<GetPropertyHighlightsQueryHandler> _logger;
 
     public GetPropertyHighlightsQueryHandler(
+        IValidator<GetPropertyHighlightsQuery> validator,
         IPropertyHighlightsRepository highlightsRepository,
         IPropertyRepository propertyRepository,
         ILogger<GetPropertyHighlightsQueryHandler> logger)
     {
+        _validator = validator;
         _highlightsRepository = highlightsRepository;
         _propertyRepository = propertyRepository;
         _logger = logger;
     }
 
-    public async Task<Result<List<PropertyHighlightResponseModel>>> Handle(GetPropertyHighlightsQuery request, CancellationToken ct)
+    public virtual async Task<Result<List<PropertyHighlightResponseModel>>> HandleAsync(GetPropertyHighlightsQuery request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         // Optimize: Check property existence and get highlights in parallel to avoid N+1
         var propertyId = PropertyId.From(request.PropertyId);
         var propertyTask = _propertyRepository.GetByIdAsync(propertyId, ct);

@@ -23,7 +23,6 @@
     <ProjectReference Include="..\PropertyService.Application\PropertyService.Application.csproj" />
     <ProjectReference Include="..\PropertyService.Infrastructure\PropertyService.Infrastructure.csproj" />
     <ProjectReference Include="..\..\Shared\Datum.Shared.Api\Datum.Shared.Api.csproj" />
-    <ProjectReference Include="..\..\Shared\Datum.Shared.Behaviors\Datum.Shared.Behaviors.csproj" />
     <ProjectReference Include="..\..\Shared\Datum.Shared.KeyVault\Datum.Shared.KeyVault.csproj" />
   </ItemGroup>
 

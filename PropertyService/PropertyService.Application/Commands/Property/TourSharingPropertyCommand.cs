@@ -4,7 +4,6 @@ using PropertyService.Domain.Interfaces;
 using PropertyService.Domain.Services;
 using PropertyService.Domain.ValueObjects;
 using FluentValidation;
-using MediatR;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 
@@ -14,7 +13,7 @@ namespace PropertyService.Application.Commands.Property;
 /// Command to share a property tour request with agents.
 /// datum_child_api: POST /v1/tour-sharing
 /// </summary>
-public class TourSharingPropertyCommand : IRequest<Result<TourSharingPropertyResponse>>
+public class TourSharingPropertyCommand
 {
     public int PropertyId { get; set; }
     public string Message { get; set; } = string.Empty;
@@ -39,8 +38,9 @@ public class TourSharingPropertyCommandValidator : AbstractValidator<TourSharing
     }
 }
 
-public class TourSharingPropertyCommandHandler : IRequestHandler<TourSharingPropertyCommand, Result<TourSharingPropertyResponse>>
+public class TourSharingPropertyCommandHandler
 {
+    private readonly IValidator<TourSharingPropertyCommand> _validator;
     private readonly IPropertyRepository _propertyRepository;
     private readonly IPropertyAgentRepository _propertyAgentRepository;
     private readonly IAgentRepository _agentRepository;
@@ -50,6 +50,7 @@ public class TourSharingPropertyCommandHandler : IRequestHandler<TourSharingProp
     private readonly ILogger<TourSharingPropertyCommandHandler> _logger;
 
     public TourSharingPropertyCommandHandler(
+        IValidator<TourSharingPropertyCommand> validator,
         IPropertyRepository propertyRepository,
         IPropertyAgentRepository propertyAgentRepository,
         IAgentRepository agentRepository,
@@ -58,6 +59,7 @@ public class TourSharingPropertyCommandHandler : IRequestHandler<TourSharingProp
         IConfiguration configuration,
         ILogger<TourSharingPropertyCommandHandler> logger)
     {
+        _validator = validator;
         _propertyRepository = propertyRepository;
         _propertyAgentRepository = propertyAgentRepository;
         _agentRepository = agentRepository;
@@ -67,8 +69,10 @@ public class TourSharingPropertyCommandHandler : IRequestHandler<TourSharingProp
         _logger = logger;
     }
 
-    public async Task<Result<TourSharingPropertyResponse>> Handle(TourSharingPropertyCommand request, CancellationToken ct)
+    public virtual async Task<Result<TourSharingPropertyResponse>> HandleAsync(TourSharingPropertyCommand request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         try
         {
             // Get property

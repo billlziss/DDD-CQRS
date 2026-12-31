@@ -3,7 +3,6 @@ using FluentValidation;
 using PropertyService.Application.Models;
 using PropertyService.Domain.Interfaces;
 using PropertyService.Domain.ValueObjects;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace PropertyService.Application.Commands.Property;
@@ -11,7 +10,7 @@ namespace PropertyService.Application.Commands.Property;
 /// <summary>
 /// Command to update an existing property.
 /// </summary>
-public class UpdatePropertyCommand : IRequest<Result<PropertyResponseModel>>
+public class UpdatePropertyCommand
 {
     public int PropertyId { get; set; }
     public string? Title { get; set; }
@@ -35,21 +34,26 @@ public class UpdatePropertyCommandValidator : AbstractValidator<UpdatePropertyCo
 /// <summary>
 /// Handler for updating a property.
 /// </summary>
-public class UpdatePropertyCommandHandler : IRequestHandler<UpdatePropertyCommand, Result<PropertyResponseModel>>
+public class UpdatePropertyCommandHandler
 {
+    private readonly IValidator<UpdatePropertyCommand> _validator;
     private readonly IPropertyRepository _propertyRepository;
     private readonly ILogger<UpdatePropertyCommandHandler> _logger;
 
     public UpdatePropertyCommandHandler(
+        IValidator<UpdatePropertyCommand> validator,
         IPropertyRepository propertyRepository,
         ILogger<UpdatePropertyCommandHandler> logger)
     {
+        _validator = validator;
         _propertyRepository = propertyRepository;
         _logger = logger;
     }
 
-    public async Task<Result<PropertyResponseModel>> Handle(UpdatePropertyCommand request, CancellationToken ct)
+    public virtual async Task<Result<PropertyResponseModel>> HandleAsync(UpdatePropertyCommand request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         var propertyId = PropertyId.From(request.PropertyId);
         var property = await _propertyRepository.GetByIdAsync(propertyId, ct);
 

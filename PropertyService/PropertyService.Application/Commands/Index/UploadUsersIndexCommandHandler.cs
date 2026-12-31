@@ -1,11 +1,10 @@
 using Datum.Shared.Api;
-using MediatR;
 using Microsoft.Extensions.Logging;
 using PropertyService.Domain.Interfaces;
 
 namespace PropertyService.Application.Commands.Index;
 
-public class UploadUsersIndexCommandHandler : IRequestHandler<UploadUsersIndexCommand, Result<IndexUploadResult>>
+public class UploadUsersIndexCommandHandler
 {
     private readonly IAzureSearchIndexService _indexService;
     private readonly ILogger<UploadUsersIndexCommandHandler> _logger;
@@ -18,7 +17,7 @@ public class UploadUsersIndexCommandHandler : IRequestHandler<UploadUsersIndexCo
         _logger = logger;
     }
 
-    public async Task<Result<IndexUploadResult>> Handle(UploadUsersIndexCommand request, CancellationToken ct)
+    public virtual async Task<Result<IndexUploadResult>> HandleAsync(UploadUsersIndexCommand request, CancellationToken ct)
     {
         _logger.LogInformation("Starting user index upload for configuration {ConfigurationId}", request.ConfigurationId);
 

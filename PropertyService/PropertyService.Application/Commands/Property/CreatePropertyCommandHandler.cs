@@ -2,7 +2,7 @@ using Datum.Shared.Api;
 using PropertyService.Application.Models;
 using PropertyService.Domain.Entities;
 using PropertyService.Domain.Interfaces;
-using MediatR;
+using FluentValidation;
 using Microsoft.Extensions.Logging;
 
 namespace PropertyService.Application.Commands.Property;
@@ -10,21 +10,26 @@ namespace PropertyService.Application.Commands.Property;
 /// <summary>
 /// Handler for creating a new property.
 /// </summary>
-public class CreatePropertyCommandHandler : IRequestHandler<CreatePropertyCommand, Result<PropertyResponseModel>>
+public class CreatePropertyCommandHandler
 {
+    private readonly IValidator<CreatePropertyCommand> _validator;
     private readonly IPropertyRepository _propertyRepository;
     private readonly ILogger<CreatePropertyCommandHandler> _logger;
 
     public CreatePropertyCommandHandler(
+        IValidator<CreatePropertyCommand> validator,
         IPropertyRepository propertyRepository,
         ILogger<CreatePropertyCommandHandler> logger)
     {
+        _validator = validator;
         _propertyRepository = propertyRepository;
         _logger = logger;
     }
 
-    public async Task<Result<PropertyResponseModel>> Handle(CreatePropertyCommand request, CancellationToken ct)
+    public virtual async Task<Result<PropertyResponseModel>> HandleAsync(CreatePropertyCommand request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         var property = Domain.Entities.Property.Create(
             request.Name,
             request.CreatedBy,

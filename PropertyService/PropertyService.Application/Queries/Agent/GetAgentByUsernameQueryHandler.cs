@@ -1,7 +1,7 @@
 using PropertyService.Application.Models;
 using PropertyService.Domain.Interfaces;
 using Datum.Shared.Api;
-using MediatR;
+using FluentValidation;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 
@@ -10,24 +10,29 @@ namespace PropertyService.Application.Queries.Agent;
 /// <summary>
 /// Handler for GetAgentByUsernameQuery.
 /// </summary>
-public class GetAgentByUsernameQueryHandler : IRequestHandler<GetAgentByUsernameQuery, Result<AgentResponseModel>>
+public class GetAgentByUsernameQueryHandler
 {
+    private readonly IValidator<GetAgentByUsernameQuery> _validator;
     private readonly IAgentRepository _agentRepository;
     private readonly IConfiguration _configuration;
     private readonly ILogger<GetAgentByUsernameQueryHandler> _logger;
 
     public GetAgentByUsernameQueryHandler(
+        IValidator<GetAgentByUsernameQuery> validator,
         IAgentRepository agentRepository,
         IConfiguration configuration,
         ILogger<GetAgentByUsernameQueryHandler> logger)
     {
+        _validator = validator;
         _agentRepository = agentRepository;
         _configuration = configuration;
         _logger = logger;
     }
 
-    public async Task<Result<AgentResponseModel>> Handle(GetAgentByUsernameQuery request, CancellationToken ct)
+    public virtual async Task<Result<AgentResponseModel>> HandleAsync(GetAgentByUsernameQuery request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         var azureStorageCdnUrl = _configuration["AzureStorage:CdnUrl"] ?? "https://datumdoc.azureedge.net";
         var profilePicturePath = _configuration["AzureStorage:UserProfilePictureLgContainer"] ?? "datumfilecontainer/user/lg";
         var placeholderImage = "https://datumdoc.azureedge.net/datumfilecontainer/placeholders/agent-placeholder.png";
