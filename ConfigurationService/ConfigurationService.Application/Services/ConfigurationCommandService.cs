@@ -53,7 +53,7 @@ public class ConfigurationCommandService : IConfigurationCommandService
         }
 
         configuration.UpdateActiveDate();
-        await _configurationRepository.UpdateAsync(configuration, ct);
+        await _configurationRepository.SaveActiveDateAsync(configuration, ct);
 
         _logger.LogInformation("Configuration activated: ConfigurationId={ConfigurationId}", configuration.Id.Value);
 
@@ -107,7 +107,7 @@ public class ConfigurationCommandService : IConfigurationCommandService
                 if (configuration.ActiveDate < DateTime.UtcNow.Subtract(ActiveDateUpdateThreshold))
                 {
                     configuration.UpdateActiveDate();
-                    await _configurationRepository.UpdateAsync(configuration, ct);
+                    await _configurationRepository.SaveActiveDateAsync(configuration, ct);
 
                     _cache.Remove(ConfigurationCacheKeys.ByCombo(configuration.ActivationKey, configuration.SiteUrl));
                     _cache.Remove(ConfigurationCacheKeys.ByActivationKey(configuration.ActivationKey));

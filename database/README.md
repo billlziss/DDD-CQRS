@@ -11,6 +11,8 @@ One SQL Server, six databases.  Every table has one owner, and only the owner wr
 | ApiKey | 5 | `api_key_service` | |
 | Enrichment | 1 | `company_enrichment_service` | |
 
+There is one exception:  `configuration_service` may also update `ActiveDate` and `UpdatedDate` in `Configurations`, to record when a site was last active.
+
 The names in the last two columns are SQL logins.  Each login can open its own database only.
 
 ## Create everything

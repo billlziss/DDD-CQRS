@@ -178,77 +178,15 @@ GET {{baseUrl}}/api/v1/configuration/1
 
 ---
 
-### 2.3 Validate Tenant
+### 2.3 Validate, Activate, Add Page and Check Key
 
-Validate tenant credentials (activation key + site URL). Returns true if valid, false otherwise.
+ConfigurationService serves these.  See [CONFIGURATION_SERVICE_TESTING.md](../testing/CONFIGURATION_SERVICE_TESTING.md).
 
-**Postman Example**:
-```
-POST {{baseUrl}}/api/v1/configuration/validate
-Content-Type: application/json
-
-{
-  "activationKey": "ABC123XYZ456",
-  "siteUrl": "https://example.com"
-}
-```
-
----
-
-### 2.4 Activate Configuration
-
-Activate a configuration by updating its ActiveDate. Corresponds to the active_plugin endpoint from datum_child_api.
-
-**Postman Example**:
-```
-POST {{baseUrl}}/api/v1/activate
-Content-Type: application/json
-site_url: https://example.com
-
-{
-  "activationKey": "ABC123XYZ456",
-  "siteUrl": "https://example.com"
-}
-```
-
----
-
-### 2.5 Add Page
-
-Add page to plugin (updates ActiveDate). Corresponds to datum_child_api: POST /v1/add_page.
-
-**Postman Example**:
-```
-POST {{baseUrl}}/api/v1/add_page
-Content-Type: application/json
-
-{
-  "activationKey": "ABC123XYZ456",
-  "siteUrl": "https://example.com"
-}
-```
-
----
-
-### 2.6 Check Activation Key
-
-Check if an activation key is valid. Corresponds to the check-plugin-key endpoint from datum_child_api. Validates by activation key + site URL if both are provided, otherwise by activation key only.
-
-**Postman Example**:
-```
-GET {{baseUrl}}/api/v1/check-key?activation_key=ABC123XYZ456&site_url=https://example.com
-```
-
----
-
-### 2.7 Configuration Health Check
-
-Health check endpoint for configuration service.
-
-**Postman Example**:
-```
-GET {{baseUrl}}/api/v1/configuration/health
-```
+| Old endpoint | ConfigurationService endpoint |
+|---|---|
+| `POST /v1/active_plugin` | `POST /api/v1/configurations/activation` |
+| `POST /v1/add_page` | `POST /api/v1/pages` |
+| `check-plugin-key` | `GET /api/v1/configurations/check-key` |
 
 ---
 

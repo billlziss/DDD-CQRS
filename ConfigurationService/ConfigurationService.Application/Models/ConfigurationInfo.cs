@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace ConfigurationService.Application.Models;
 
 /// <summary>
@@ -22,12 +24,19 @@ public class ConfigurationInfo
 }
 
 /// <summary>
+/// The part of a configuration that any tenant may read.
+/// </summary>
+public record ConfigurationSummary(int ConfigurationId, string SiteName, string SiteUrl);
+
+/// <summary>
 /// Request model for tenant resolution by activation key and site URL.
 /// </summary>
 public class TenantResolutionRequest
 {
-    public string ActivationKey { get; set; } = string.Empty;
-    public string SiteUrl { get; set; } = string.Empty;
+    [StringLength(TenantCredentialLimits.MaxLength)]
+    public string? ActivationKey { get; set; }
+    [StringLength(TenantCredentialLimits.MaxLength)]
+    public string? SiteUrl { get; set; }
 }
 
 /// <summary>
