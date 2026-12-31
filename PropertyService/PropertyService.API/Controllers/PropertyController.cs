@@ -295,8 +295,7 @@ public class PropertyController : DatumControllerBase
     /// Get property highlights (datum_child_api: POST /v1/Highlights).
     /// Returns the highlights configuration for a property.
     /// </summary>
-    [HttpPost("highlights")]
-    [HttpPost("Highlights")] // Legacy route for compatibility
+    [HttpPost("highlights")] // Routing ignores case, so this also serves the legacy /Highlights URL
     [AllowAnonymous]
     public async Task<IActionResult> GetPropertyHighlights([FromBody] GetPropertyHighlightsRequestModel request, CancellationToken ct)
     {
