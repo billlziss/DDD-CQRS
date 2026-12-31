@@ -50,6 +50,15 @@ IF NOT EXISTS (SELECT 1 FROM InvestorType) INSERT INTO InvestorType (Type, Activ
 IF NOT EXISTS (SELECT 1 FROM BrokerType) INSERT INTO BrokerType (Type, Active, IsAdminType) VALUES (N'Listing Broker', 1, 0), (N'Tenant Rep', 1, 0);
 IF NOT EXISTS (SELECT 1 FROM ExchangeStatus) INSERT INTO ExchangeStatus (ExchangeStatusName, Code, Active) VALUES (N'Not in an exchange', N'NONE', 1), (N'In a 1031 exchange', N'1031', 1);
 IF NOT EXISTS (SELECT 1 FROM SpaceNeeds) INSERT INTO SpaceNeeds (Name, [order], Active) VALUES (N'Under 5,000 SF', 1, 1), (N'5,000 SF or more', 2, 1);
+IF NOT EXISTS (SELECT 1 FROM AcquisitionCriteriaType) AND NOT EXISTS (SELECT 1 FROM AcquisitionCriteriaSubType)
+BEGIN
+    SET IDENTITY_INSERT AcquisitionCriteriaType ON;
+    INSERT INTO AcquisitionCriteriaType (Id, Name, Status) VALUES (1, N'Retail', 1), (2, N'Industrial', 1), (3, N'Multifamily', 1), (4, N'Office', 1);
+    SET IDENTITY_INSERT AcquisitionCriteriaType OFF;
+    SET IDENTITY_INSERT AcquisitionCriteriaSubType ON;
+    INSERT INTO AcquisitionCriteriaSubType (Id, Name, AcquisitionTypeId, Status) VALUES (1, N'Distribution', 2, 1), (2, N'Business park', 4, 1), (3, N'Medical office', 4, 1);
+    SET IDENTITY_INSERT AcquisitionCriteriaSubType OFF;
+END
 IF NOT EXISTS (SELECT 1 FROM LeaseCategory) INSERT INTO LeaseCategory (Name) VALUES (N'Direct'), (N'Sublease');
 IF NOT EXISTS (SELECT 1 FROM LeaseListingType) INSERT INTO LeaseListingType (Description, Active) VALUES (N'Triple net', 1), (N'Full service', 1);
 IF NOT EXISTS (SELECT 1 FROM RateTimePeriod) INSERT INTO RateTimePeriod (Description, SortOrder, Active) VALUES (N'Per month', 1, 1), (N'Per year', 2, 1);
@@ -100,6 +109,18 @@ BEGIN
     INSERT INTO PropertyListingSetting (PropertyId, PrivacyLevelId) SELECT Id, 1 FROM @p;
     COMMIT;
 END
+GO
+IF NOT EXISTS (SELECT 1 FROM PropertyPhysicalDetails)
+    INSERT INTO PropertyPhysicalDetails (PropertyId, SqFeet, LotSize, YearBuilt, CreatedBy, CreatedDate)
+    SELECT p.Id, v.SqFeet, v.Acres, v.YearBuilt, 1, GETUTCDATE()
+    FROM (VALUES (1, 40000, 1.2, 1998), (2, 200000, 14.5, 2019), (3, 152985, 6.0, 2008), (4, 108000, 9.3, 1987), (5, 27465, 2.1, 2015)) v (Id, SqFeet, Acres, YearBuilt)
+    JOIN Property p ON p.Id = v.Id AND p.HashId = CONCAT('demo-', v.Id);
+-- Types match the sample AcquisitionCriteriaType and AcquisitionCriteriaSubType rows in the Content database
+IF NOT EXISTS (SELECT 1 FROM PropertyAcquisitionCriteria)
+    INSERT INTO PropertyAcquisitionCriteria (PropertyId, AcquisitionCriteriaTypeId, AcquisitionCriteriaSubTypeId)
+    SELECT p.Id, v.TypeId, v.SubTypeId
+    FROM (VALUES (1, 1, NULL), (2, 2, 1), (3, 3, NULL), (4, 4, 2), (5, 4, 3)) v (Id, TypeId, SubTypeId)
+    JOIN Property p ON p.Id = v.Id AND p.HashId = CONCAT('demo-', v.Id);
 GO
 
 USE [Document];

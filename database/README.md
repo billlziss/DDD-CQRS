@@ -6,7 +6,7 @@ One SQL Server, six databases.  Every table has one owner, and only the owner wr
 |---|---|---|---|
 | Identity | 17 | `auth_service` | `user_directory_service`, `configuration_service` |
 | Content | 30 | `content_service` | `static_data_service` |
-| Property | 17 | `property_service` | |
+| Property | 19 | `property_service` | |
 | Document | 7 | `document_service` | |
 | ApiKey | 5 | `api_key_service` | |
 | Enrichment | 1 | `company_enrichment_service` | |
@@ -45,7 +45,7 @@ To use SSMS instead, open `01-create-databases.sql` and press F5.  That creates 
 
 ## Where the tables come from
 
-Each owning service has two migrations in its `Migrations` folder:
+Each owning service has these two migrations in its `Migrations` folder:
 
 - `InitialCreate` is exactly what EF Core reads from the C# entity configurations, including 16 foreign keys.
 - `AddInferredForeignKeys` is written by hand.  It adds what the code implies but the EF model doesn't state.
@@ -56,12 +56,17 @@ What the second one adds:
 - `UserWatermark` and the trigger `trg_Users_To_UserWatermark`, which UserDirectoryService reads and AuthService names.  `UserWatermark` also has a cascading foreign key to `Users`.
 - `PropertyPressRelease` and `PressreleaseHistory`, which PropertyService uses through raw SQL.  Their column sizes are a guess, and each has a foreign key to `Property`.
 
+PropertyService also has `AddPropertySearchTables`, for the search filters:
+
+- `PropertyPhysicalDetails` comes from the C# class.  Its text and decimal sizes are a guess.
+- `PropertyAcquisitionCriteria` is new.  It records each property's types, because nothing in the code did.
+
 IDs that point to another database, such as `PropertyAgents.AgentId`, have no foreign key, because SQL Server can't enforce one across databases.
 
 ## Mentioned in the code but not created
 
 - The stored procedure `dbo.AIsearchProperty`.  PropertyService calls it to fill Azure Search, but the code doesn't show what it returns.
-- The tables `PropertyImage`, `PropertyPhysicalDetails` and `PropertyTenancy`.  `docs/TABLE_OWNERSHIP.md` lists them, but no C# class describes them.
+- The tables `PropertyImage` and `PropertyTenancy`.  C# classes describe them, but nothing maps the classes to tables or uses them.
 - The `*_Trigger` names in ContentService.  They only tell EF Core how to save rows, and nothing shows what the triggers do.
 
 ## Change a table later

@@ -73,14 +73,9 @@ public interface IPropertyRepository
         CancellationToken ct = default);
     
     /// <summary>
-    /// Gets total count of properties matching filter criteria.
+    /// Gets the number of properties that AdvancedSearchAsync finds for the same filter.
     /// </summary>
-    Task<int> GetTotalByFilterAsync(
-        int? configurationId = null,
-        int? propertyStatusId = null,
-        int? entityStatusId = null,
-        bool? isFeatured = null,
-        CancellationToken ct = default);
+    Task<int> GetTotalByFilterAsync(PropertySearchFilter filter, CancellationToken ct = default);
 
     /// <summary>
     /// Advanced search with all filters from datum_child_api.

@@ -27,71 +27,13 @@ public class SearchPropertiesQueryHandler : IRequestHandler<SearchPropertiesQuer
 
     public async Task<Result<PagedResult<PropertyResponseModel>>> Handle(SearchPropertiesQuery request, CancellationToken ct)
     {
-        var filter = new PropertySearchFilter
-        {
-            // Basic filters
-            ConfigurationId = request.ConfigurationId,
-            PropertyStatusId = request.PropertyStatusId,
-            EntityStatusId = request.EntityStatusId,
-            IsFeatured = request.IsFeatured,
-
-            // Location filters
-            States = request.States,
-            Cities = request.Cities,
-            ZipCode = request.ZipCode,
-            Keyword = request.Keyword ?? request.PropertySearch,
-
-            // Coordinate filters
-            MinLatitude = request.MinLatitude,
-            MaxLatitude = request.MaxLatitude,
-            MinLongitude = request.MinLongitude,
-            MaxLongitude = request.MaxLongitude,
-
-            // Property type filters
-            AcquisitionTypeIds = request.PropertyType ?? request.AcquisitionCriteriaTypes,
-            AcquisitionSubTypeIds = request.PropertyFilter ?? request.AcquisitionCriteriaSubTypes,
-
-            // Price filters
-            MinPrice = request.MinPrice,
-            MaxPrice = request.MaxPrice,
-            MinPricePSF = request.MinPricePSF,
-            MaxPricePSF = request.MaxPricePSF,
-
-            // Size filters
-            MinSqFeet = request.MinSqFeet,
-            MaxSqFeet = request.MaxSqFeet,
-            MinAcres = request.MinAcres ?? request.MinLotSize,
-            MaxAcres = request.MaxAcres ?? request.MaxLotSize,
-
-            // Financial filters
-            MinCapRate = request.MinCapRate,
-            MaxCapRate = request.MaxCapRate,
-            MinNOI = request.MinNOI,
-            MaxNOI = request.MaxNOI,
-            MinWalt = request.MinWalt,
-            MaxWalt = request.MaxWalt,
-            MinOccupancy = request.MinOccupancy,
-            MaxOccupancy = request.MaxOccupancy,
-
-            // Year built filters
-            MinYearBuilt = request.MinYearBuilt,
-            MaxYearBuilt = request.MaxYearBuilt,
-
-            // Days on market filters
-            DayOnMarketFrom = request.DayOnMarketFrom,
-            DayOnMarketTo = request.DayOnMarketTo,
-
-            // User context
-            UserId = request.UserId,
-
-            // Pagination
-            PageNumber = request.PageNumber,
-            PageSize = request.PageSize,
-
-            // Sorting
-            SortColumn = request.SortColumn,
-            SortOrder = request.SortOrder
-        };
+        var filter = request.ToFilter();
+        filter.AgentId = request.AgentId;
+        filter.UserId = request.UserId;
+        filter.PageNumber = request.PageNumber;
+        filter.PageSize = request.PageSize;
+        filter.SortColumn = request.SortColumn;
+        filter.SortOrder = request.SortOrder;
 
         var (results, totalCount) = await _propertyRepository.AdvancedSearchAsync(filter, ct);
 

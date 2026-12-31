@@ -58,10 +58,34 @@ public class SqlServerQueryTests
             MinLatitude = 1, MaxLatitude = 2, MinLongitude = 1, MaxLongitude = 2,
             MinPrice = 1, MaxPrice = 2, MinPricePSF = 1, MaxPricePSF = 2, MinCapRate = 1, MaxCapRate = 2,
             MinNOI = 1, MaxNOI = 2, MinWalt = 1, MaxWalt = 2, MinOccupancy = 1, MaxOccupancy = 2,
+            MinSqFeet = 1, MaxSqFeet = 2, MinAcres = 1, MaxAcres = 2, MinYearBuilt = 1990, MaxYearBuilt = 2000,
+            AcquisitionTypeIds = new() { 1 }, AcquisitionSubTypeIds = new() { 2 }, DayOnMarketFrom = 1, DayOnMarketTo = 30,
             PageNumber = 1, PageSize = 10
         });
 
         _recorder.Commands.Should().HaveCount(2);
+    }
+
+    public static TheoryData<PropertySearchFilter> BuildingTypeAndDateFilters => new()
+    {
+        new() { MinSqFeet = 1 }, new() { MaxSqFeet = 1 }, new() { MinAcres = 1 }, new() { MaxAcres = 1 },
+        new() { MinYearBuilt = 1 }, new() { MaxYearBuilt = 1 }, new() { AcquisitionTypeIds = new() { 1 } },
+        new() { AcquisitionSubTypeIds = new() { 1 } }, new() { DayOnMarketFrom = 1 }, new() { DayOnMarketTo = 1 },
+        new() { DayOnMarketFrom = int.MaxValue }, new() { DayOnMarketTo = int.MaxValue }, new() { DayOnMarketFrom = int.MinValue },
+        new() { AgentId = 1 }
+    };
+
+    [Theory]
+    [MemberData(nameof(BuildingTypeAndDateFilters))]
+    public async Task EachFilter_ShouldReachSqlServer_InBothTheSearchAndTheTotal(PropertySearchFilter filter)
+    {
+        await Search(filter);
+        await new PropertyRepository(_context).GetTotalByFilterAsync(filter, CancellationToken.None);
+
+        // Count, page, total. A search without filters sends no values with its count.
+        _recorder.Commands.Should().HaveCount(3);
+        _recorder.Commands[0].Should().Be(1);
+        _recorder.Commands[2].Should().Be(1);
     }
 
     [Fact]
