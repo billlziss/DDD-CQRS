@@ -1,6 +1,7 @@
 using Datum.Shared.Api;
 using DocumentService.Domain.Interfaces;
 using DocumentService.Domain.Services;
+using FluentValidation;
 using MediatR;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
@@ -15,6 +16,15 @@ public class ValidateAgreementBlobsQuery : IRequest<Result<BlobValidationResult>
 {
     public int PageSize { get; set; } = 100;
     public int Page { get; set; } = 1;
+}
+
+public class ValidateAgreementBlobsQueryValidator : AbstractValidator<ValidateAgreementBlobsQuery>
+{
+    public ValidateAgreementBlobsQueryValidator()
+    {
+        RuleFor(x => x.Page).GreaterThanOrEqualTo(1).WithMessage("Page must be 1 or more");
+        RuleFor(x => x.PageSize).InclusiveBetween(1, 1000).WithMessage("PageSize must be between 1 and 1000");
+    }
 }
 
 public class BlobValidationResult

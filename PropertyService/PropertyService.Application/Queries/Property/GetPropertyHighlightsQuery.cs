@@ -1,4 +1,5 @@
 using Datum.Shared.Api;
+using FluentValidation;
 using MediatR;
 using PropertyService.Application.Models;
 
@@ -12,6 +13,15 @@ public class GetPropertyHighlightsQuery : IRequest<Result<List<PropertyHighlight
 {
     public int PropertyId { get; set; }
     public int? PropertyType { get; set; } // 1 for Lease, 2 for Sale (optional)
+}
+
+public class GetPropertyHighlightsQueryValidator : AbstractValidator<GetPropertyHighlightsQuery>
+{
+    public GetPropertyHighlightsQueryValidator()
+    {
+        RuleFor(x => x.PropertyId).GreaterThan(0).WithMessage("PropertyId must be greater than 0");
+        RuleFor(x => x.PropertyType).InclusiveBetween(1, 2).WithMessage("PropertyType must be 1 (lease) or 2 (sale)");
+    }
 }
 
 /// <summary>

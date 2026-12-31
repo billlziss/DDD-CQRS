@@ -1,6 +1,7 @@
 using Datum.Shared.Api;
 using DocumentService.Domain.Interfaces;
 using DocumentService.Domain.Services;
+using FluentValidation;
 using MediatR;
 using Microsoft.Extensions.Configuration;
 
@@ -14,6 +15,14 @@ public class GetAgreementQuery : IRequest<Result<AgreementDetailsResponse>>
     public int UserId { get; set; }
     public int PropertyId { get; set; }
     public bool IncludePdfUrl { get; set; } = true;
+}
+
+public class GetAgreementQueryValidator : AbstractValidator<GetAgreementQuery>
+{
+    public GetAgreementQueryValidator()
+    {
+        RuleFor(x => x.PropertyId).GreaterThan(0).WithMessage("PropertyId must be greater than 0");
+    }
 }
 
 public class AgreementDetailsResponse

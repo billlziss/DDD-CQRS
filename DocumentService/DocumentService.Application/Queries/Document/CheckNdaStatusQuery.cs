@@ -1,5 +1,6 @@
 using Datum.Shared.Api;
 using DocumentService.Domain.Interfaces;
+using FluentValidation;
 using MediatR;
 
 namespace DocumentService.Application.Queries.Document;
@@ -11,6 +12,14 @@ public class CheckNdaStatusQuery : IRequest<Result<NdaStatusResponse>>
 {
     public int UserId { get; set; }
     public int PropertyId { get; set; }
+}
+
+public class CheckNdaStatusQueryValidator : AbstractValidator<CheckNdaStatusQuery>
+{
+    public CheckNdaStatusQueryValidator()
+    {
+        RuleFor(x => x.PropertyId).GreaterThan(0).WithMessage("PropertyId must be greater than 0");
+    }
 }
 
 public class NdaStatusResponse

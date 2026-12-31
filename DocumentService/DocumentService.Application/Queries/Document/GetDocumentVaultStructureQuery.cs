@@ -3,6 +3,7 @@ using DocumentService.Domain.Entities;
 using DocumentService.Domain.Interfaces;
 using DocumentService.Domain.Services;
 using DocumentService.Domain.ValueObjects;
+using FluentValidation;
 using MediatR;
 
 namespace DocumentService.Application.Queries.Document;
@@ -16,6 +17,14 @@ public class GetDocumentVaultStructureQuery : IRequest<Result<DocumentVaultRespo
     public int UserId { get; set; }
     public int? ConfigurationId { get; set; }
     public bool IncludeFiles { get; set; } = true;
+}
+
+public class GetDocumentVaultStructureQueryValidator : AbstractValidator<GetDocumentVaultStructureQuery>
+{
+    public GetDocumentVaultStructureQueryValidator()
+    {
+        RuleFor(x => x.PropertyId).GreaterThan(0).WithMessage("PropertyId must be greater than 0");
+    }
 }
 
 public class DocumentVaultResponse
