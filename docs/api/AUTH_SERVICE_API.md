@@ -369,9 +369,9 @@ Content-Type: application/json
 
 ---
 
-## 5. Additional Endpoints (Placeholder/TODO)
+## 5. Endpoints Not Available Yet
 
-The following endpoints are defined but return placeholder responses. They are marked as TODO in the codebase:
+The following endpoints exist but return 501 Not Implemented, because nothing behind them does the work yet:
 
 - `GET /api/v1/find/{token}` - Find user by password reset token
 - `POST /api/v1/change-email` - Change email address
@@ -380,11 +380,10 @@ The following endpoints are defined but return placeholder responses. They are m
 - `POST /api/v1/check-email-token` - Check email token validity
 - `POST /api/v1/user-agreement` - User agreement acceptance
 - `POST /api/v1/profile` - Update user profile
-- `POST /api/v1/user-login-id` - Login user by ID
 - `POST /api/v1/check-mobile-valid` - Check mobile number validity
 - `POST /api/v1/inquiry-email` - Send inquiry email
 
-These endpoints currently return placeholder responses and will be implemented in future updates.
+`POST /api/v1/user-login-id` was removed.  Signing in with only a user ID would let anyone sign in as any user.
 
 ---
 

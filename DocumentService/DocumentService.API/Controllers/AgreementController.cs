@@ -316,31 +316,8 @@ public class AgreementController : DatumControllerBase
     /// </summary>
     [HttpPost("ca-property-tracking")]
     [Authorize]
-    public async Task<IActionResult> CaPropertyTracking(
-        [FromBody] CaPropertyTrackingRequest request,
-        CancellationToken ct = default)
-    {
-        var userId = GetUserIdFromClaims();
-        if (userId == null)
-        {
-            return Unauthorized(new { error = "User ID not found in token" });
-        }
-
-        // TODO: Implement CA property tracking
-        // This would insert/update tracking records in NdaTracker or similar table
-        _logger.LogInformation(
-            "CA property tracking: UserId={UserId}, PropertyId={PropertyId}",
-            userId,
-            request.PropertyId);
-
-        return Ok(new
-        {
-            status = "success",
-            message = new string[] { },
-            errors = new string[] { },
-            data = new { }
-        });
-    }
+    public IActionResult CaPropertyTracking([FromBody] CaPropertyTrackingRequest request) =>
+        ApiNotImplemented("Tracking views of a confidentiality agreement is not available yet.");
 
     /// <summary>
     /// Create CA sign blob storage (datum_child_api: GET /v1/create-ca-sign-blobstorage).
@@ -349,32 +326,8 @@ public class AgreementController : DatumControllerBase
     /// </summary>
     [HttpGet("create-ca-sign-blobstorage")]
     [Authorize(Roles = "Admin")]
-    public async Task<IActionResult> CreateCaSignBlobStorage(
-        [FromQuery] List<string>? docIds = null,
-        CancellationToken ct = default)
-    {
-        // TODO: Implement CA sign blob storage creation
-        // This would generate PDFs for missing CA signed documents and upload to blob storage
-        _logger.LogInformation(
-            "Create CA sign blob storage requested: DocIds={Count}",
-            docIds?.Count ?? 0);
-
-        var createdFiles = new List<string>();
-
-        // Placeholder - actual implementation would:
-        // 1. Get list of DocIds (from parameter or query NdaTracker table)
-        // 2. For each DocId, generate the signed CA PDF
-        // 3. Upload to Azure blob storage
-        // 4. Return list of created file URLs
-
-        return Ok(new
-        {
-            status = "success",
-            message = new string[] { },
-            errors = new string[] { },
-            data = createdFiles
-        });
-    }
+    public IActionResult CreateCaSignBlobStorage([FromQuery] List<string>? docIds = null) =>
+        ApiNotImplemented("Recreating missing signed agreements is not available yet.");
 
     #region Health Check
 
