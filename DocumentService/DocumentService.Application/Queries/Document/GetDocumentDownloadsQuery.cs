@@ -1,5 +1,6 @@
 using Datum.Shared.Api;
 using DocumentService.Domain.Interfaces;
+using FluentValidation;
 using MediatR;
 
 namespace DocumentService.Application.Queries.Document;
@@ -16,6 +17,20 @@ public class GetDocumentDownloadsQuery : IRequest<Result<PagedResult<DocumentDow
     public DateTime? ToDate { get; set; }
     public int Page { get; set; } = 1;
     public int PageSize { get; set; } = 20;
+}
+
+public class GetDocumentDownloadsQueryValidator : AbstractValidator<GetDocumentDownloadsQuery>
+{
+    public GetDocumentDownloadsQueryValidator()
+    {
+        RuleFor(x => x.PropertyId).GreaterThan(0).WithMessage("PropertyId must be greater than 0");
+        RuleFor(x => x.UserId).GreaterThan(0).WithMessage("UserId must be greater than 0");
+        RuleFor(x => x.ToDate)
+            .GreaterThanOrEqualTo(x => x.FromDate).When(x => x.FromDate.HasValue && x.ToDate.HasValue)
+            .WithMessage("ToDate must not be before FromDate");
+        RuleFor(x => x.Page).GreaterThanOrEqualTo(1).WithMessage("Page must be 1 or more");
+        RuleFor(x => x.PageSize).InclusiveBetween(1, 100).WithMessage("PageSize must be between 1 and 100");
+    }
 }
 
 public class DocumentDownloadDto

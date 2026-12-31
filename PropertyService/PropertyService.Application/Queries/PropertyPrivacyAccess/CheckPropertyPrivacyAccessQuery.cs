@@ -1,3 +1,4 @@
+using FluentValidation;
 using PropertyService.Application.Models.PropertyPrivacyAccess;
 using Datum.Shared.Api;
 using MediatR;
@@ -17,4 +18,13 @@ public class CheckPropertyPrivacyAccessQuery : IRequest<Result<PropertyPrivacyAc
     public int ConfigurationId { get; set; }
     public bool IsRequest { get; set; }
     public string? UserIp { get; set; }
+}
+
+public class CheckPropertyPrivacyAccessQueryValidator : AbstractValidator<CheckPropertyPrivacyAccessQuery>
+{
+    public CheckPropertyPrivacyAccessQueryValidator()
+    {
+        RuleFor(x => x.PropertyId).GreaterThan(0).WithMessage("PropertyId must be greater than 0");
+        RuleFor(x => x.ConfigurationId).GreaterThan(0).WithMessage("ConfigurationId must be greater than 0");
+    }
 }

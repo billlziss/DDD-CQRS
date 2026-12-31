@@ -1,6 +1,7 @@
 using Datum.Shared.Api;
 using DocumentService.Domain.Interfaces;
 using DocumentService.Domain.ValueObjects;
+using FluentValidation;
 using MediatR;
 
 namespace DocumentService.Application.Queries.Document;
@@ -13,6 +14,15 @@ public class GetUserAccessStatusQuery : IRequest<Result<UserPropertyAccessStatus
     public int UserId { get; set; }
     public int PropertyId { get; set; }
     public int? DirectoryId { get; set; }
+}
+
+public class GetUserAccessStatusQueryValidator : AbstractValidator<GetUserAccessStatusQuery>
+{
+    public GetUserAccessStatusQueryValidator()
+    {
+        RuleFor(x => x.PropertyId).GreaterThan(0).WithMessage("PropertyId must be greater than 0");
+        RuleFor(x => x.DirectoryId).GreaterThan(0).WithMessage("DirectoryId must be greater than 0");
+    }
 }
 
 public class UserPropertyAccessStatus
