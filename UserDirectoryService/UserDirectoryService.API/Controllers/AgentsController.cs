@@ -1,6 +1,7 @@
 using Datum.Shared.Api;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using UserDirectoryService.API.Authorization;
 using UserDirectoryService.Application.Interfaces;
 using UserDirectoryService.Application.Models;
 using ErrorResponse = UserDirectoryService.Application.Models.ErrorResponse;
@@ -9,11 +10,11 @@ namespace UserDirectoryService.API.Controllers;
 
 /// <summary>
 /// Controller for agent directory queries.
-/// All endpoints are anonymous — this service is for internal microservice use only.
+/// For internal microservice use: callers need an API key with read:users, or an admin sign-in.
 /// </summary>
 [ApiController]
 [Route("api/v1/agents")]
-[AllowAnonymous]
+[Authorize(Policy = DirectoryPolicies.Read)]
 public class AgentsController : DatumControllerBase
 {
     private readonly IAgentQueryRepository _repository;
