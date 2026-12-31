@@ -1,5 +1,5 @@
 using Datum.Shared.Api;
-using Datum.Shared.Api.CorrelationId;
+using ZissCorp.Shared.Gateway.CorrelationId;
 using Datum.Shared.Api.Errors;
 using FluentValidation;
 using Microsoft.AspNetCore.Http;

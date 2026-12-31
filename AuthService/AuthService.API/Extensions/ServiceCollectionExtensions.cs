@@ -12,7 +12,8 @@ using AuthService.Infrastructure.Context;
 using AuthService.Infrastructure.Extensions;
 using AuthService.Infrastructure.Repositories;
 using AuthService.Infrastructure.Services;
-using Datum.Shared.Api.CorrelationId;
+using ZissCorp.Shared.Gateway.CorrelationId;
+using ZissCorp.Shared.Gateway.Cors;
 using Datum.Shared.Api.Errors;
 using Datum.Shared.Behaviors;
 using FluentValidation;
@@ -231,31 +232,6 @@ public static class ServiceCollectionExtensions
     }
 
     /// <summary>
-    /// Adds CORS policy for Datum APIs.
-    /// </summary>
-    public static IServiceCollection AddAuthCors(
-        this IServiceCollection services,
-        IConfiguration configuration)
-    {
-        services.AddCors(options =>
-        {
-            options.AddPolicy("AllowDatumApis", policy =>
-            {
-                var allowedOrigins = configuration.GetSection("Cors:AllowedOrigins").Get<string[]>();
-                if (allowedOrigins != null && allowedOrigins.Length > 0)
-                {
-                    policy.WithOrigins(allowedOrigins)
-                        .AllowAnyMethod()
-                        .AllowAnyHeader()
-                        .AllowCredentials();
-                }
-            });
-        });
-
-        return services;
-    }
-
-    /// <summary>
     /// Adds all AuthService API layer services.
     /// </summary>
     public static IServiceCollection AddAuthApiLayer(
@@ -285,7 +261,7 @@ public static class ServiceCollectionExtensions
                 options.JsonSerializerOptions.PropertyNameCaseInsensitive = true;
             });
         services.AddAuthSwagger();
-        services.AddAuthCors(configuration);
+        services.AddGatewayCors(configuration);
 
         return services;
     }

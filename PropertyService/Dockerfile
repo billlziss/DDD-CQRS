@@ -20,6 +20,7 @@ ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
 
 # Copy shared projects first for better layer caching
+COPY ["Shared/ZissCorp.Shared.Gateway/ZissCorp.Shared.Gateway.csproj", "Shared/ZissCorp.Shared.Gateway/"]
 COPY ["Shared/Datum.Shared.Api/Datum.Shared.Api.csproj", "Shared/Datum.Shared.Api/"]
 COPY ["Shared/Datum.Shared.Behaviors/Datum.Shared.Behaviors.csproj", "Shared/Datum.Shared.Behaviors/"]
 COPY ["Shared/Datum.Shared.KeyVault/Datum.Shared.KeyVault.csproj", "Shared/Datum.Shared.KeyVault/"]

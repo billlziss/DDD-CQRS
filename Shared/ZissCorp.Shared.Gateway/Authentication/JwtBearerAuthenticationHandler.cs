@@ -5,7 +5,7 @@ using System.Net.Http.Json;
 using System.Security.Claims;
 using System.Text.Encodings.Web;
 
-namespace Datum.Shared.Api.Authentication;
+namespace ZissCorp.Shared.Gateway.Authentication;
 
 /// <summary>
 /// ASP.NET Core authentication handler for JWT Bearer tokens.

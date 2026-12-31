@@ -3,6 +3,7 @@
   <Project Path="../Shared/Datum.Shared.Behaviors/Datum.Shared.Behaviors.csproj" />
   <Project Path="../Shared/Datum.Shared.Domain/Datum.Shared.Domain.csproj" />
   <Project Path="../Shared/Datum.Shared.KeyVault/Datum.Shared.KeyVault.csproj" />
+  <Project Path="../Shared/ZissCorp.Shared.Gateway/ZissCorp.Shared.Gateway.csproj" />
   <Project Path="StaticDataService.API/StaticDataService.API.csproj" />
   <Project Path="StaticDataService.Application/StaticDataService.Application.csproj" />
   <Project Path="StaticDataService.Domain/StaticDataService.Domain.csproj" />

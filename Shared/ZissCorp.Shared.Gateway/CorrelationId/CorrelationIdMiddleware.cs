@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 using System.Diagnostics;
 
-namespace Datum.Shared.Api.CorrelationId;
+namespace ZissCorp.Shared.Gateway.CorrelationId;
 
 /// <summary>
 /// Vendor-agnostic middleware to capture APIM Correlation ID.

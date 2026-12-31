@@ -1,6 +1,6 @@
 using System.Security.Claims;
 
-namespace Datum.Shared.Api.Authentication;
+namespace ZissCorp.Shared.Gateway.Authentication;
 
 /// <summary>
 /// Who may use an endpoint: an API key holding <paramref name="Scope"/>, or a signed-in user

@@ -4,7 +4,7 @@ using System.Net.Http.Json;
 using AuthService.API.Controllers;
 using AuthService.Application.Models;
 using AuthService.Application.Queries;
-using Datum.Shared.Api.Authentication;
+using ZissCorp.Shared.Gateway.Authentication;
 using FluentAssertions;
 using MediatR;
 using Microsoft.AspNetCore.Builder;
