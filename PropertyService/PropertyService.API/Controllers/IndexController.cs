@@ -1,3 +1,4 @@
+using PropertyService.API.Authorization;
 using PropertyService.Application.Commands.Index;
 using Datum.Shared.Api;
 using Microsoft.AspNetCore.Authorization;
@@ -11,6 +12,7 @@ namespace PropertyService.API.Controllers;
 /// Route: /api/v1/index
 /// </summary>
 [ApiController]
+[Authorize(Policy = PropertyPolicies.WriteSearchIndex)]
 [Route("api/v1/index")]
 public class IndexController : DatumControllerBase
 {
@@ -33,7 +35,6 @@ public class IndexController : DatumControllerBase
     /// Corresponds to PropertyIndexController.upload from datum_child_api.
     /// </summary>
     [HttpPost("properties")]
-    [AllowAnonymous] // Consider adding API key protection in production
     public async Task<IActionResult> UploadPropertiesToIndex(CancellationToken ct)
     {
         var command = new UploadPropertiesIndexCommand();
@@ -58,7 +59,6 @@ public class IndexController : DatumControllerBase
     /// Corresponds to PropertyIndexController.uploadUsers from datum_child_api.
     /// </summary>
     [HttpPost("users")]
-    [AllowAnonymous] // Consider adding API key protection in production
     public async Task<IActionResult> UploadUsersToIndex(CancellationToken ct)
     {
         var command = new UploadUsersIndexCommand();

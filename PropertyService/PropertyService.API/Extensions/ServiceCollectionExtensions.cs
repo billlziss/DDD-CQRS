@@ -11,6 +11,7 @@ using FluentValidation;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.OpenApi.Models;
+using PropertyService.API.Authorization;
 using PropertyService.Application.Commands.Index;
 using PropertyService.Application.Commands.Property;
 using PropertyService.Application.Queries.Agent;
@@ -52,6 +53,15 @@ public static class ServiceCollectionExtensions
         {
             options.AddPolicy("AdminOnly", policy =>
                 policy.RequireRole("Admin"));
+
+            var schemes = new List<string> { JwtBearerAuthenticationOptions.DefaultScheme };
+            if (!string.IsNullOrEmpty(configuration["Microservices:ApiKeyService:BaseUrl"] ?? configuration["ApiKeyService:BaseUrl"]))
+                schemes.Add(ApiKeyAuthenticationOptions.DefaultScheme);
+
+            options.AddPolicy(PropertyPolicies.WriteSearchIndex, policy => policy
+                .AddAuthenticationSchemes(schemes.ToArray())
+                .RequireAuthenticatedUser()
+                .RequireAssertion(context => PropertyPolicies.SearchIndexAccess.IsSatisfiedBy(context.User)));
         });
 
         // Application services
