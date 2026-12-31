@@ -439,6 +439,8 @@ pm.sendRequest({
 
 ## Error Responses
 
+Every error body also includes a `correlationId`.  See [Response Format](./README.md#response-format) for the current error format and status codes.
+
 All endpoints may return these error responses:
 
 ### 400 Bad Request

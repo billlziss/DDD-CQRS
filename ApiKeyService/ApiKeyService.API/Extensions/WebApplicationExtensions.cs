@@ -1,5 +1,6 @@
 using ApiKeyService.API.Middleware;
 using Datum.Shared.Api.CorrelationId;
+using Datum.Shared.Api.Errors;
 
 namespace ApiKeyService.API.Extensions;
 
@@ -15,6 +16,7 @@ public static class WebApplicationExtensions
     {
         // Correlation ID middleware should be early in pipeline (before exception handling, logging, etc.)
         app.UseCorrelationId();
+        app.UseDatumErrorHandling();
         app.UseMiddleware<ExceptionHandlingMiddleware>();
 
         if (app.Environment.IsDevelopment())

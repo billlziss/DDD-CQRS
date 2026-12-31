@@ -1,8 +1,9 @@
 using Datum.Shared.Api;
+using Datum.Shared.Api.CorrelationId;
+using Datum.Shared.Api.Errors;
 using FluentValidation;
 using Microsoft.AspNetCore.Http;
 using System.Net;
-using System.Text.Json;
 
 namespace PropertyService.API.Middleware;
 
@@ -31,15 +32,15 @@ public class ValidationExceptionMiddleware
             _logger.LogWarning("Validation error: {Errors}", string.Join(", ", ex.Errors.Select(e => e.ErrorMessage)));
             
             context.Response.StatusCode = (int)HttpStatusCode.BadRequest;
-            context.Response.ContentType = "application/json";
 
             var response = ApiResponse.Error(
                 "Validation failed",
-                ex.Errors.Select(e => new ApiError(e.PropertyName, "VALIDATION_ERROR", e.ErrorMessage)).ToList()
+                ex.Errors.Select(e => new ApiError(e.PropertyName, ErrorCodes.Validation, e.ErrorMessage)).ToList()
             );
 
-            var json = JsonSerializer.Serialize(response);
-            await context.Response.WriteAsync(json);
+            response.CorrelationId = context.GetCorrelationId();
+
+            await context.Response.WriteAsJsonAsync(response);
         }
     }
 }

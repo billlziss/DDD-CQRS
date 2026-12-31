@@ -3,6 +3,7 @@ using ConfigurationService.Domain.Interfaces;
 using ConfigurationService.Infrastructure.Extensions;
 using ConfigurationService.Infrastructure.Repositories;
 using Datum.Shared.Api.CorrelationId;
+using Datum.Shared.Api.Errors;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.OpenApi.Models;
@@ -85,6 +86,7 @@ public static class ServiceCollectionExtensions
         // Core infrastructure
         services.AddMemoryCache();
         services.AddCorrelationIdTracking();
+        services.AddDatumErrorHandling();
         services.AddConfigurationDbContext(configuration);
 
         // Application services

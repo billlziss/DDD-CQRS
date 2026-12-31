@@ -1,5 +1,6 @@
 using Datum.Shared.Api.Authentication;
 using Datum.Shared.Api.CorrelationId;
+using Datum.Shared.Api.Errors;
 using Microsoft.OpenApi.Models;
 using UserDirectoryService.API.Authorization;
 using UserDirectoryService.Infrastructure.Context;
@@ -16,6 +17,7 @@ public static class ServiceCollectionExtensions
         // Core infrastructure
         services.AddMemoryCache();
         services.AddCorrelationIdTracking();
+        services.AddDatumErrorHandling();
         services.AddUserDirectoryDbContext(configuration);
 
         services.AddHealthChecks()

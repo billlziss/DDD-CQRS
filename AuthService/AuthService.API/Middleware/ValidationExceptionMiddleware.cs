@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Datum.Shared.Api.CorrelationId;
 using FluentValidation;
 
 namespace AuthService.API.Middleware;
@@ -36,7 +37,8 @@ public class ValidationExceptionMiddleware
             var response = new
             {
                 error = "Validation failed",
-                details = errors
+                details = errors,
+                correlationId = context.GetCorrelationId()
             };
 
             var json = JsonSerializer.Serialize(response, new JsonSerializerOptions
