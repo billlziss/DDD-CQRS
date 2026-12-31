@@ -24,11 +24,15 @@ public class TrackDocumentDownloadCommand
 
 public class TrackDocumentDownloadCommandValidator : AbstractValidator<TrackDocumentDownloadCommand>
 {
+    private static readonly string[] DocumentTypes = ["OM", "DD", "Public", "High"];
+
     public TrackDocumentDownloadCommandValidator()
     {
         RuleFor(x => x.PropertyId).GreaterThan(0);
         RuleFor(x => x.UserId).GreaterThan(0);
-        RuleFor(x => x.DocumentType).NotEmpty().MaximumLength(50);
+        RuleFor(x => x.DocumentType)
+            .Must(type => DocumentTypes.Contains(type, StringComparer.OrdinalIgnoreCase))
+            .WithMessage("DocumentType must be OM, DD, Public or High");
     }
 }
 

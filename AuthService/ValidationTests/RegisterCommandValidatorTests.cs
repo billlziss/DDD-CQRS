@@ -23,6 +23,18 @@ public class RegisterCommandValidatorTests
     public void Password_NeedsEightCharacters(string? password, bool expected) =>
         _validator.TestValidate(new RegisterCommand { Email = "user@example.com", Password = password! }).IsValid.Should().Be(expected);
 
+    [Theory]
+    [InlineData(255, 50, 50, true)]
+    [InlineData(256, 50, 50, false)]
+    [InlineData(255, 51, 50, false)]
+    [InlineData(255, 50, 51, false)]
+    public void EmailAndNames_HaveMaximumLengths(int email, int firstName, int lastName, bool expected) =>
+        _validator.TestValidate(new RegisterCommand
+        {
+            Email = "@example.com".PadLeft(email, 'a'), Password = "12345678",
+            FirstName = new string('a', firstName), LastName = new string('a', lastName)
+        }).IsValid.Should().Be(expected);
+
     [Fact]
     public void EmptyCommand_ReportsEveryRequiredField()
     {

@@ -51,4 +51,44 @@ public class PropertyCommandValidatorTests
         new TourSharingPropertyCommandValidator()
             .TestValidate(new TourSharingPropertyCommand { PropertyId = propertyId, Message = message })
             .IsValid.Should().Be(expected);
+
+    [Theory]
+    [InlineData(null, null, true)]
+    [InlineData("", "", true)]
+    [InlineData("Ada", "ada@example.com", true)]
+    [InlineData("Ada", "ada", false)]
+    public void TourRequest_SenderIsOptionalButEmailMustBeAnAddress(string? name, string? email, bool expected) =>
+        new TourSharingPropertyCommandValidator()
+            .TestValidate(new TourSharingPropertyCommand { PropertyId = 1, Message = "Hello", YourName = name, YourEmail = email })
+            .IsValid.Should().Be(expected);
+
+    [Theory]
+    [InlineData(200, 255, true)]
+    [InlineData(201, 255, false)]
+    [InlineData(200, 256, false)]
+    public void TourRequest_LimitsTheSenderLengths(int nameLength, int emailLength, bool expected) =>
+        new TourSharingPropertyCommandValidator()
+            .TestValidate(new TourSharingPropertyCommand
+            {
+                PropertyId = 1, Message = "Hello",
+                YourName = new string('a', nameLength), YourEmail = "@example.com".PadLeft(emailLength, 'a')
+            })
+            .IsValid.Should().Be(expected);
+
+    [Theory]
+    [InlineData(500, 500, true)]
+    [InlineData(501, 500, false)]
+    [InlineData(500, 501, false)]
+    public void CreateAndUpdate_LimitTitleAndMetaDescription(int titleLength, int descriptionLength, bool expected)
+    {
+        var title = new string('a', titleLength);
+        var description = new string('a', descriptionLength);
+
+        new CreatePropertyCommandValidator()
+            .TestValidate(new CreatePropertyCommand { Name = "Tower", CreatedBy = 1, Title = title, MetaDescription = description })
+            .IsValid.Should().Be(expected);
+        new UpdatePropertyCommandValidator()
+            .TestValidate(new UpdatePropertyCommand { PropertyId = 1, Title = title, MetaDescription = description })
+            .IsValid.Should().Be(expected);
+    }
 }
