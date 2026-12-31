@@ -73,6 +73,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IInsightPageAccessRepository, InsightPageAccessRepository>();
         services.AddScoped<IInsightsPageTrackHistoryRepository, InsightsPageTrackHistoryRepository>();
         services.AddTransient<ContentService.Infrastructure.Http.CorrelationIdDelegatingHandler>();
+        services.AddTransient<ContentService.Infrastructure.Http.TenantCredentialsDelegatingHandler>();
         services.AddHttpClient<IAuthServiceConfigurationClient, AuthServiceConfigurationClient>((sp, client) =>
         {
             var config = sp.GetRequiredService<IConfiguration>();
@@ -82,6 +83,7 @@ public static class ServiceCollectionExtensions
             client.Timeout = TimeSpan.FromSeconds(30);
         })
         .AddHttpMessageHandler<ContentService.Infrastructure.Http.CorrelationIdDelegatingHandler>()
+        .AddHttpMessageHandler<ContentService.Infrastructure.Http.TenantCredentialsDelegatingHandler>()
         .AddStandardResilienceHandler();
         services.AddScoped<IStaticDataRepository, StaticDataRepository>();
         services.AddScoped<INewsletterRepository, NewsletterRepository>();
