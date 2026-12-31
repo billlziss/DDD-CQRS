@@ -2,7 +2,7 @@ using MediatR;
 
 namespace ApiKeyService.Application.Commands;
 
-public sealed record DeleteEndpointMappingCommand(
+public record DeleteEndpointMappingCommand(
     int MappingId
 ) : IRequest<Result<Unit>>;
 

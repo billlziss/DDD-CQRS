@@ -8,7 +8,7 @@ namespace ApiKeyService.Application.Commands;
 /// Returns minimal result per CQRS - just new ID and PlaintextKey.
 /// Use GetApiKeyById query for full metadata.
 /// </summary>
-public sealed record RotateApiKeyCommand(
+public record RotateApiKeyCommand(
     int ApiKeyId,
     int UserId,
     string RotatedBy,

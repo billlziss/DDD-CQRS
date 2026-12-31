@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CompanyEnrichment.DataAccess.Tests;
 
-public sealed class TestDatabase : IDisposable
+public class TestDatabase : IDisposable
 {
     private readonly SqliteConnection _connection = new("DataSource=:memory:");
     private readonly DbContextOptions<CompanyEnrichmentDbContext> _options;

@@ -3,7 +3,7 @@ using MediatR;
 
 namespace AuthService.Application.Commands.Password;
 
-public sealed record ResendOneTimePasswordCommand(int UserId) : IRequest<PasswordResponse>;
+public record ResendOneTimePasswordCommand(int UserId) : IRequest<PasswordResponse>;
 
 
 

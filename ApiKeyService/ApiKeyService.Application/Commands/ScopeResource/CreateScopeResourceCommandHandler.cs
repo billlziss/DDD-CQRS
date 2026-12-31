@@ -6,7 +6,7 @@ using Microsoft.Extensions.Logging;
 
 namespace ApiKeyService.Application.Commands.Handlers;
 
-public sealed class CreateScopeResourceCommandHandler : IRequestHandler<CreateScopeResourceCommand, Result<int>>
+public class CreateScopeResourceCommandHandler : IRequestHandler<CreateScopeResourceCommand, Result<int>>
 {
     private readonly IScopeResourceRepository _repository;
     private readonly ISaveChanges _saveChanges;

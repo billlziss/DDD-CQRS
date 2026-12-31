@@ -9,7 +9,7 @@ using Microsoft.Extensions.Logging;
 
 namespace CompanyEnrichment.Infrastructure.Services;
 
-public sealed class EnrichmentOrchestrator : IEnrichmentOrchestrator
+public class EnrichmentOrchestrator : IEnrichmentOrchestrator
 {
     private readonly IEnumerable<IEnrichmentProvider> _providers;
     private readonly ILogger<EnrichmentOrchestrator> _logger;

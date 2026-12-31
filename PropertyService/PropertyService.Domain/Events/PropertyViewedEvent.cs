@@ -5,7 +5,7 @@ namespace PropertyService.Domain.Events;
 /// <summary>
 /// Domain event raised when a property page is viewed.
 /// </summary>
-public sealed record PropertyViewedEvent : IDomainEvent
+public record PropertyViewedEvent : IDomainEvent
 {
     public int PropertyId { get; init; }
     public int? UserId { get; init; }

@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace CompanyEnrichment.DataAccess.Repositories
 {
-    public sealed class CompanyReadRepository : ICompanyReadRepository
+    public class CompanyReadRepository : ICompanyReadRepository
     {
         private readonly CompanyEnrichmentDbContext _context;
 

@@ -8,7 +8,7 @@ namespace ApiKeyService.Application.Commands;
 /// Returns minimal result per CQRS - just ID and PlaintextKey.
 /// Use GetApiKeyById query for full metadata.
 /// </summary>
-public sealed record CreateApiKeyCommand(
+public record CreateApiKeyCommand(
     int UserId,
     string CreatedBy,
     ApiKeyCreateRequestModel Request

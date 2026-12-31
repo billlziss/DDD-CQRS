@@ -5,5 +5,5 @@ using MediatR;
 
 namespace CompanyEnrichment.API.Commands;
 
-public sealed record CreateCompanyCommand(
+public record CreateCompanyCommand(
     string Name, string? Domain, bool EnrichImmediately = true) : IRequest<Result<CompanyModel>>;

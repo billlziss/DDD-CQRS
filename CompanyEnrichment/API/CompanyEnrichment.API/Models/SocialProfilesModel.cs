@@ -1,5 +1,5 @@
 ﻿namespace CompanyEnrichment.API.Models
 {
-    public sealed record SocialProfilesModel(
+    public record SocialProfilesModel(
         string? LinkedIn, string? Twitter, string? Facebook, string? Crunchbase);
 }

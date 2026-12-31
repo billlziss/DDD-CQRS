@@ -6,7 +6,7 @@ namespace AuthService.Application.Models.Auth;
 /// Request model for validating an access token.
 /// This is the DTO that comes from the API layer.
 /// </summary>
-public sealed class ValidateTokenRequestModel
+public class ValidateTokenRequestModel
 {
     [JsonPropertyName("accessToken")]
     public string AccessToken { get; set; } = string.Empty;

@@ -2,7 +2,7 @@ using ApiKeyService.API.Services;
 
 namespace ApiKeyService.API.Middleware;
 
-public sealed class ExceptionHandlingMiddleware
+public class ExceptionHandlingMiddleware
 {
     private readonly RequestDelegate _next;
     private readonly ILogger<ExceptionHandlingMiddleware> _logger;

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace CompanyEnrichment.Domain.Interfaces
 {
-    public sealed record CompanySummary(Guid Id, string Name, string? Domain, 
+    public record CompanySummary(Guid Id, string Name, string? Domain, 
                                             string? Industry, int EnrichmentScore, string Status);
     
 }

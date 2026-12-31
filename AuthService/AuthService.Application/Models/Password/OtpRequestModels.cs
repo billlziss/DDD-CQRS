@@ -1,12 +1,12 @@
 namespace AuthService.Application.Models.Password;
 
-public sealed record ResendMobileOtpRequestModel(
+public record ResendMobileOtpRequestModel(
     int user_id,
     string mobile_phone,
     string? user_ip = null,
     string? user_agent = null);
 
-public sealed record VerifyMobileOtpRequestModel(
+public record VerifyMobileOtpRequestModel(
     int user_id,
     string otp,
     string? user_ip = null,
@@ -14,13 +14,13 @@ public sealed record VerifyMobileOtpRequestModel(
     bool? remember_me = null,
     string? fingerprint = null);
 
-public sealed record ResendEmailOtpRequestModel(
+public record ResendEmailOtpRequestModel(
     int user_id,
     string email,
     string? user_ip = null,
     string? user_agent = null);
 
-public sealed record VerifyEmailOtpRequestModel(
+public record VerifyEmailOtpRequestModel(
     int user_id,
     string email,
     string otp,

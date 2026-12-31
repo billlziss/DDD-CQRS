@@ -7,7 +7,7 @@ namespace DocumentService.Domain.Entities;
 /// Tracks document downloads for audit purposes.
 /// Maps to DocumentVault table.
 /// </summary>
-public sealed class DocumentDownload : Entity<DocumentDownloadId>
+public class DocumentDownload : Entity<DocumentDownloadId>
 {
     public int PropertyId { get; private set; }
     public int UserId { get; private set; }

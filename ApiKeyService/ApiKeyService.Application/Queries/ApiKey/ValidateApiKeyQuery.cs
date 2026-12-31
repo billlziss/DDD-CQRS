@@ -3,7 +3,7 @@ using MediatR;
 
 namespace ApiKeyService.Application.Queries;
 
-public sealed record ValidateApiKeyQuery(
+public record ValidateApiKeyQuery(
     string PlaintextKey
 ) : IRequest<Result<ApiKeyValidationResponseModel>>;
 

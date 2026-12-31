@@ -1,6 +1,6 @@
 namespace Datum.Shared.Api;
 
-public sealed class ErrorResponse
+public class ErrorResponse
 {
     public string Message { get; init; } = string.Empty;
     public string? Type { get; init; }

@@ -2,7 +2,7 @@
 
 namespace CompanyEnrichment.API.Commands;
 
-public sealed class CreateCompanyCommandValidator : AbstractValidator<CreateCompanyCommand>
+public class CreateCompanyCommandValidator : AbstractValidator<CreateCompanyCommand>
 {
     public CreateCompanyCommandValidator()
     {

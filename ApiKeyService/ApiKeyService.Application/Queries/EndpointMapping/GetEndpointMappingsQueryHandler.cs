@@ -4,7 +4,7 @@ using MediatR;
 
 namespace ApiKeyService.Application.Queries.Handlers;
 
-public sealed class GetEndpointMappingsQueryHandler : IRequestHandler<GetEndpointMappingsQuery, Result<List<EndpointMappingResponseModel>>>
+public class GetEndpointMappingsQueryHandler : IRequestHandler<GetEndpointMappingsQuery, Result<List<EndpointMappingResponseModel>>>
 {
     private readonly IEndpointScopeMappingRepository _repository;
 

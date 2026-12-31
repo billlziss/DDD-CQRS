@@ -9,7 +9,7 @@ namespace PropertyService.Domain.Entities;
 /// Represents a property agent relationship.
 /// Links a property to an agent/user.
 /// </summary>
-public sealed class PropertyAgent : Entity<PropertyAgentId>, IAuditable
+public class PropertyAgent : Entity<PropertyAgentId>, IAuditable
 {
     public PropertyId PropertyId { get; private set; }
     public int AgentId { get; private set; } // User ID
@@ -82,7 +82,7 @@ public sealed class PropertyAgent : Entity<PropertyAgentId>, IAuditable
 /// <summary>
 /// Strongly-typed identifier for property agents.
 /// </summary>
-public sealed record PropertyAgentId : StronglyTypedIntId
+public record PropertyAgentId : StronglyTypedIntId
 {
     private PropertyAgentId(int value) : base(value) { }
 

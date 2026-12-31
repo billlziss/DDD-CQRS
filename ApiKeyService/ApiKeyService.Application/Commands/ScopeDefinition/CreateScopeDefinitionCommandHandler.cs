@@ -7,7 +7,7 @@ using Microsoft.Extensions.Logging;
 
 namespace ApiKeyService.Application.Commands.Handlers;
 
-public sealed class CreateScopeDefinitionCommandHandler : IRequestHandler<CreateScopeDefinitionCommand, Result<int>>
+public class CreateScopeDefinitionCommandHandler : IRequestHandler<CreateScopeDefinitionCommand, Result<int>>
 {
     private readonly IScopeDefinitionRepository _scopeRepository;
     private readonly IScopeActionRepository _actionRepository;

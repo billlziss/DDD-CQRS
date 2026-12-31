@@ -3,5 +3,5 @@ using MediatR;
 
 namespace ApiKeyService.Application.Queries;
 
-public sealed record GetEndpointMappingsQuery() : IRequest<Result<List<EndpointMappingResponseModel>>>;
+public record GetEndpointMappingsQuery() : IRequest<Result<List<EndpointMappingResponseModel>>>;
 

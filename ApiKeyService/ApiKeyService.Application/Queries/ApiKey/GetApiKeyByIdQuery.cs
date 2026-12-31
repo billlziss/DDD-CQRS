@@ -3,7 +3,7 @@ using MediatR;
 
 namespace ApiKeyService.Application.Queries;
 
-public sealed record GetApiKeyByIdQuery(
+public record GetApiKeyByIdQuery(
     int ApiKeyId,
     int UserId
 ) : IRequest<Result<ApiKeyMetadataResponseModel>>;

@@ -6,7 +6,7 @@ using MediatR;
 
 namespace CompanyEnrichment.API.Queries
 {
-    public sealed class GetCompanyByIdQueryHandler : IRequestHandler<GetCompanyByIdQuery, Result<CompanyModel>>
+    public class GetCompanyByIdQueryHandler : IRequestHandler<GetCompanyByIdQuery, Result<CompanyModel>>
     {
         private readonly ICompanyRepository _repository;
 

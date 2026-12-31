@@ -7,7 +7,7 @@ namespace ConfigurationService.Domain.ValueObjects;
 /// Strongly-typed identifier for tenant configurations.
 /// Used for multi-tenant support to identify tenant/configuration context.
 /// </summary>
-public sealed record ConfigurationId : StronglyTypedIntId
+public record ConfigurationId : StronglyTypedIntId
 {
     private ConfigurationId(int value) : base(value)
     {

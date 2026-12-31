@@ -244,7 +244,7 @@ return ToResult(await _mediator.Send(query, ct));
 ## 🛠️ Development Guidelines
 
 ### Code Style
-- Use `sealed` classes where inheritance isn't needed
+- Leave classes unsealed so that they can be mocked
 - Prefer `record` types for DTOs and value objects
 - Use XML documentation comments for public APIs
 - Follow C# naming conventions

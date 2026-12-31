@@ -15,7 +15,7 @@ public enum ConfigurationStatusType
 /// <summary>
 /// Value object representing configuration/tenant status.
 /// </summary>
-public sealed class ConfigurationStatus : ValueObject
+public class ConfigurationStatus : ValueObject
 {
     public static readonly ConfigurationStatus Inactive = new(ConfigurationStatusType.Inactive);
     public static readonly ConfigurationStatus Active = new(ConfigurationStatusType.Active);

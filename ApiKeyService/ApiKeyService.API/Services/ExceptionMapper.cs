@@ -8,7 +8,7 @@ using System.Net;
 
 namespace ApiKeyService.API.Services;
 
-public sealed class ExceptionMapper : IExceptionMapper
+public class ExceptionMapper : IExceptionMapper
 {
     private readonly IWebHostEnvironment _environment;
 

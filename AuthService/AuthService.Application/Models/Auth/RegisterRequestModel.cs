@@ -4,7 +4,7 @@ namespace AuthService.Application.Models.Auth;
 /// Request model for user registration.
 /// This is the DTO that comes from the API layer.
 /// </summary>
-public sealed record RegisterRequestModel(
+public record RegisterRequestModel(
     string Email,
     string Password,
     string? FirstName = null,

@@ -8,7 +8,7 @@ namespace DocumentService.Domain.Entities;
 /// Controls OM (Offering Memorandum) access permissions for users.
 /// Maps to DocumentVaultOMAccess table.
 /// </summary>
-public sealed class DocumentOMAccess : Entity<DocumentOMAccessId>, IAuditable
+public class DocumentOMAccess : Entity<DocumentOMAccessId>, IAuditable
 {
     public DirectoryId DirectoryId { get; private set; } = null!;
     public int UserId { get; private set; }

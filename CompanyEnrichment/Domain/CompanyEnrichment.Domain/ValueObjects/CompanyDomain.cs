@@ -7,7 +7,7 @@ using CompanyEnrichment.Domain.Exceptions;
 
 namespace CompanyEnrichment.Domain.ValueObjects
 {
-    public sealed class CompanyDomain : IEquatable<CompanyDomain>
+    public class CompanyDomain : IEquatable<CompanyDomain>
     {
         public string Value { get; }
 

@@ -6,7 +6,7 @@ using MediatR;
 
 namespace CompanyEnrichment.API.Commands;
 
-public sealed class BulkEnrichCommandHandler : IRequestHandler<BulkEnrichCommand, Result<BulkEnrichResultModel>>
+public class BulkEnrichCommandHandler : IRequestHandler<BulkEnrichCommand, Result<BulkEnrichResultModel>>
 {
     private readonly ICompanyRepository _repository;
     private readonly IEnrichmentOrchestrator _enrichmentOrchestrator;

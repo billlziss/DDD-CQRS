@@ -7,7 +7,7 @@ namespace DocumentService.Domain.Entities;
 /// Audit log for OM access changes.
 /// Maps to DocumentVaultOMAccessHistory table.
 /// </summary>
-public sealed class DocumentOMAccessHistory : Entity<DocumentOMAccessHistoryId>
+public class DocumentOMAccessHistory : Entity<DocumentOMAccessHistoryId>
 {
     public DocumentOMAccessId DocumentOMAccessId { get; private set; } = null!;
     public AccessRequestStatus PreviousStatus { get; private set; }

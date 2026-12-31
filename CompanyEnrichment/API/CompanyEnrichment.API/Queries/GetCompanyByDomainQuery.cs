@@ -4,4 +4,4 @@ using MediatR;
 
 namespace CompanyEnrichment.API.Queries;
 
-public sealed record GetCompanyByDomainQuery(string Domain) : IRequest<Result<CompanyModel>>;
+public record GetCompanyByDomainQuery(string Domain) : IRequest<Result<CompanyModel>>;

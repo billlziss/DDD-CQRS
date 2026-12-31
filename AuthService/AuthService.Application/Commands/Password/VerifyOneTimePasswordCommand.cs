@@ -3,7 +3,7 @@ using MediatR;
 
 namespace AuthService.Application.Commands.Password;
 
-public sealed record VerifyOneTimePasswordCommand(int UserId, string OneTimePassword) : IRequest<PasswordResponse>;
+public record VerifyOneTimePasswordCommand(int UserId, string OneTimePassword) : IRequest<PasswordResponse>;
 
 
 

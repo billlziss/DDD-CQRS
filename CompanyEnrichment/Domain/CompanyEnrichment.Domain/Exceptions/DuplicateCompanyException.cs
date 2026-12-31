@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace CompanyEnrichment.Domain.Exceptions
 {
-    public sealed class DuplicateCompanyException : DomainException
+    public class DuplicateCompanyException : DomainException
     {
         public string Domain { get; }
 

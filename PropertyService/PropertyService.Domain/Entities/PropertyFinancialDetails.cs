@@ -9,7 +9,7 @@ namespace PropertyService.Domain.Entities;
 /// Represents financial details for a property.
 /// Each property has one financial details record.
 /// </summary>
-public sealed class PropertyFinancialDetails : Entity<PropertyFinancialDetailsId>, IAuditable
+public class PropertyFinancialDetails : Entity<PropertyFinancialDetailsId>, IAuditable
 {
     public PropertyId PropertyId { get; private set; }
     
@@ -163,7 +163,7 @@ public sealed class PropertyFinancialDetails : Entity<PropertyFinancialDetailsId
 /// <summary>
 /// Strongly-typed identifier for property financial details.
 /// </summary>
-public sealed record PropertyFinancialDetailsId : StronglyTypedIntId
+public record PropertyFinancialDetailsId : StronglyTypedIntId
 {
     private PropertyFinancialDetailsId(int value) : base(value) { }
 

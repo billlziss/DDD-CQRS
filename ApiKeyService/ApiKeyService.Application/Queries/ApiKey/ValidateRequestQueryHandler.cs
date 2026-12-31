@@ -5,7 +5,7 @@ using Microsoft.Extensions.Logging;
 
 namespace ApiKeyService.Application.Queries.Handlers;
 
-public sealed class ValidateRequestQueryHandler : IRequestHandler<ValidateRequestQuery, Result<AuthValidationResponseModel>>
+public class ValidateRequestQueryHandler : IRequestHandler<ValidateRequestQuery, Result<AuthValidationResponseModel>>
 {
     private readonly IApiKeyValidationService _validationService;
     private readonly IEndpointScopeMappingRepository _endpointMappingRepository;

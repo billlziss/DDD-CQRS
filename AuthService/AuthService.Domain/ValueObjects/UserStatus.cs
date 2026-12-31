@@ -16,7 +16,7 @@ public enum UserStatusType
 /// <summary>
 /// Value object representing user status with behavior.
 /// </summary>
-public sealed class UserStatus : ValueObject
+public class UserStatus : ValueObject
 {
     public static readonly UserStatus Active = new(UserStatusType.Active);
     public static readonly UserStatus Locked = new(UserStatusType.Locked);

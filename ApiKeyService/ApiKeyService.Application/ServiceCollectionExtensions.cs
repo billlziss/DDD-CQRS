@@ -7,7 +7,7 @@ namespace ApiKeyService.Application;
 /// <summary>
 /// Marker class for Application assembly. Used for MediatR handler registration.
 /// </summary>
-public sealed class ApplicationAssemblyMarker { }
+public class ApplicationAssemblyMarker { }
 
 /// <summary>
 /// Extension methods for registering Application layer services.

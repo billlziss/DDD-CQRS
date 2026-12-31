@@ -6,7 +6,7 @@ namespace ApiKeyService.Application.Commands.ScopeResource;
 /// Command to create a scope resource.
 /// Returns just the ID per CQRS - use GetScopeResources query for full data.
 /// </summary>
-public sealed record CreateScopeResourceCommand(
+public record CreateScopeResourceCommand(
     string Code,
     string Name,
     string? Description = null,

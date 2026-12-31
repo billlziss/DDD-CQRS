@@ -3,7 +3,7 @@ using FluentValidation;
 
 namespace ApiKeyService.Application.Commands;
 
-public sealed class CreateApiKeyCommandValidator : AbstractValidator<CreateApiKeyCommand>
+public class CreateApiKeyCommandValidator : AbstractValidator<CreateApiKeyCommand>
 {
     public CreateApiKeyCommandValidator()
     {

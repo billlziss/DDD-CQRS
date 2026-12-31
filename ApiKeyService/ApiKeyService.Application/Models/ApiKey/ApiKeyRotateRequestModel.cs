@@ -1,5 +1,5 @@
 namespace ApiKeyService.Application.Models.ApiKey;
 
-public sealed record ApiKeyRotateRequestModel(
+public record ApiKeyRotateRequestModel(
     bool ImmediateRevoke = false
 );

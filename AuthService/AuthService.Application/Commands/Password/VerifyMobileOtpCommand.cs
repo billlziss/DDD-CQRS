@@ -3,7 +3,7 @@ using MediatR;
 
 namespace AuthService.Application.Commands.Password;
 
-public sealed record VerifyMobileOtpCommand(
+public record VerifyMobileOtpCommand(
     int UserId,
     string Otp,
     string? UserIp,
