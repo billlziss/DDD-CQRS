@@ -1,7 +1,7 @@
 using ContentService.Domain.Entities;
 using ContentService.Domain.Interfaces;
 using Datum.Shared.Api;
-using MediatR;
+using FluentValidation;
 using Microsoft.Extensions.Logging;
 
 namespace ContentService.Application.Commands.ContactForm;
@@ -10,24 +10,29 @@ namespace ContentService.Application.Commands.ContactForm;
 /// Handler for SubmitContactFormCommand.
 /// Performance: Email sending is async/non-blocking to avoid blocking request threads.
 /// </summary>
-public class SubmitContactFormCommandHandler : IRequestHandler<SubmitContactFormCommand, Result<SubmitContactFormResponse>>
+public class SubmitContactFormCommandHandler
 {
+    private readonly IValidator<SubmitContactFormCommand> _validator;
     private readonly IContactFormSubmissionRepository _contactFormRepository;
     private readonly IEmailNotificationService _emailNotificationService;
     private readonly ILogger<SubmitContactFormCommandHandler> _logger;
 
     public SubmitContactFormCommandHandler(
+        IValidator<SubmitContactFormCommand> validator,
         IContactFormSubmissionRepository contactFormRepository,
         IEmailNotificationService emailNotificationService,
         ILogger<SubmitContactFormCommandHandler> logger)
     {
+        _validator = validator;
         _contactFormRepository = contactFormRepository;
         _emailNotificationService = emailNotificationService;
         _logger = logger;
     }
 
-    public async Task<Result<SubmitContactFormResponse>> Handle(SubmitContactFormCommand request, CancellationToken ct)
+    public virtual async Task<Result<SubmitContactFormResponse>> HandleAsync(SubmitContactFormCommand request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         try
         {
             // Create contact form submission

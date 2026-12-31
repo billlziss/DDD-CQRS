@@ -1,13 +1,12 @@
 using ContentService.Application.Models;
 using Datum.Shared.Api;
-using MediatR;
 
 namespace ContentService.Application.Commands.Insights;
 
 /// <summary>
 /// Command to track insight document download.
 /// </summary>
-public class TrackInsightDocumentCommand : IRequest<Result<InsightDocumentModel?>>
+public class TrackInsightDocumentCommand
 {
     public int InsightId { get; set; }
     public int? UserId { get; set; }

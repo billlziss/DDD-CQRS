@@ -2,12 +2,11 @@ using ContentService.Application.Models;
 using ContentService.Domain.Entities;
 using ContentService.Domain.Interfaces;
 using Datum.Shared.Api;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace ContentService.Application.Queries.Insights;
 
-public class GetInsightPageQueryHandler : IRequestHandler<GetInsightPageQuery, Result<InsightDetailModel>>
+public class GetInsightPageQueryHandler
 {
     private readonly IInsightRepository _insightRepository;
     private readonly IInsightPageTrackingRepository _trackingRepository;
@@ -32,7 +31,7 @@ public class GetInsightPageQueryHandler : IRequestHandler<GetInsightPageQuery, R
             ?? Environment.GetEnvironmentVariable("AZURE_STORAGE_CONTAINER_INSIGHTS_IMAGES") ?? "";
     }
 
-    public async Task<Result<InsightDetailModel>> Handle(GetInsightPageQuery request, CancellationToken ct)
+    public virtual async Task<Result<InsightDetailModel>> HandleAsync(GetInsightPageQuery request, CancellationToken ct)
     {
         Insight? insight = null;
 

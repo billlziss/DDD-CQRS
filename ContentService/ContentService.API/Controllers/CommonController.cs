@@ -1,6 +1,5 @@
 using ContentService.Application.Queries.Common;
 using Datum.Shared.Api;
-using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,12 +13,17 @@ namespace ContentService.API.Controllers;
 [Route("api/v1/common")]
 public class CommonController : DatumControllerBase
 {
-    private readonly IMediator _mediator;
+    private readonly GetStaticDataQueryHandler _getStaticData;
+    private readonly GetRegionCriteriaQueryHandler _getRegionCriteria;
     private readonly ILogger<CommonController> _logger;
 
-    public CommonController(IMediator mediator, ILogger<CommonController> logger)
+    public CommonController(
+        GetStaticDataQueryHandler getStaticData,
+        GetRegionCriteriaQueryHandler getRegionCriteria,
+        ILogger<CommonController> logger)
     {
-        _mediator = mediator;
+        _getStaticData = getStaticData;
+        _getRegionCriteria = getRegionCriteria;
         _logger = logger;
     }
 
@@ -33,7 +37,7 @@ public class CommonController : DatumControllerBase
     public async Task<IActionResult> GetStaticData(CancellationToken ct)
     {
         var query = new GetStaticDataQuery();
-        var result = await _mediator.Send(query, ct);
+        var result = await _getStaticData.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
 
@@ -47,7 +51,7 @@ public class CommonController : DatumControllerBase
     public async Task<IActionResult> GetRegionCriteria([FromBody] GetRegionCriteriaRequest request, CancellationToken ct)
     {
         var query = new GetRegionCriteriaQuery { RegionIds = request.RegionIds };
-        var result = await _mediator.Send(query, ct);
+        var result = await _getRegionCriteria.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
 }

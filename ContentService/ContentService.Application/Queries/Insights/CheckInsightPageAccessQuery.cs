@@ -1,13 +1,12 @@
 using ContentService.Application.Models;
 using Datum.Shared.Api;
-using MediatR;
 
 namespace ContentService.Application.Queries.Insights;
 
 /// <summary>
 /// Query to check user's access to insight pages.
 /// </summary>
-public class CheckInsightPageAccessQuery : IRequest<Result<InsightPageAccessResponseModel>>
+public class CheckInsightPageAccessQuery
 {
     public int ConfigurationId { get; set; }
     public int? UserId { get; set; }

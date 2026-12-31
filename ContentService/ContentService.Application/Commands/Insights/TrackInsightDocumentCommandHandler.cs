@@ -2,25 +2,30 @@ using ContentService.Application.Models;
 using ContentService.Domain.Entities;
 using ContentService.Domain.Interfaces;
 using Datum.Shared.Api;
-using MediatR;
+using FluentValidation;
 
 namespace ContentService.Application.Commands.Insights;
 
-public class TrackInsightDocumentCommandHandler : IRequestHandler<TrackInsightDocumentCommand, Result<InsightDocumentModel?>>
+public class TrackInsightDocumentCommandHandler
 {
+    private readonly IValidator<TrackInsightDocumentCommand> _validator;
     private readonly IInsightRepository _insightRepository;
     private readonly IInsightDocumentTrackingRepository _trackingRepository;
 
     public TrackInsightDocumentCommandHandler(
+        IValidator<TrackInsightDocumentCommand> validator,
         IInsightRepository insightRepository,
         IInsightDocumentTrackingRepository trackingRepository)
     {
+        _validator = validator;
         _insightRepository = insightRepository;
         _trackingRepository = trackingRepository;
     }
 
-    public async Task<Result<InsightDocumentModel?>> Handle(TrackInsightDocumentCommand request, CancellationToken ct)
+    public virtual async Task<Result<InsightDocumentModel?>> HandleAsync(TrackInsightDocumentCommand request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         var insight = await _insightRepository.GetByIdAsync(request.InsightId, ct);
 
         if (insight == null)

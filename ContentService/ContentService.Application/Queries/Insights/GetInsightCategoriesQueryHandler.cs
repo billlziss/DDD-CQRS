@@ -1,10 +1,9 @@
 using ContentService.Domain.Interfaces;
 using Datum.Shared.Api;
-using MediatR;
 
 namespace ContentService.Application.Queries.Insights;
 
-public class GetInsightCategoriesQueryHandler : IRequestHandler<GetInsightCategoriesQuery, Result<IEnumerable<string>>>
+public class GetInsightCategoriesQueryHandler
 {
     private readonly IInsightRepository _insightRepository;
 
@@ -13,7 +12,7 @@ public class GetInsightCategoriesQueryHandler : IRequestHandler<GetInsightCatego
         _insightRepository = insightRepository;
     }
 
-    public async Task<Result<IEnumerable<string>>> Handle(GetInsightCategoriesQuery request, CancellationToken ct)
+    public virtual async Task<Result<IEnumerable<string>>> HandleAsync(GetInsightCategoriesQuery request, CancellationToken ct)
     {
         var categories = await _insightRepository.GetCategoriesAsync(request.ConfigurationId, ct);
         return Result<IEnumerable<string>>.Success(categories);

@@ -1,12 +1,11 @@
 using Datum.Shared.Api;
-using MediatR;
 
 namespace ContentService.Application.Commands.Newsletter;
 
 /// <summary>
 /// Command to subscribe to newsletter.
 /// </summary>
-public class SubscribeNewsletterCommand : IRequest<Result<SubscribeNewsletterResponse>>
+public class SubscribeNewsletterCommand
 {
     public string Email { get; set; } = string.Empty;
     public int? UserId { get; set; }

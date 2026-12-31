@@ -1,7 +1,6 @@
 using ContentService.Application.Models;
 using ContentService.Domain.Interfaces;
 using Datum.Shared.Api;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace ContentService.Application.Queries.Common;
@@ -11,7 +10,7 @@ namespace ContentService.Application.Queries.Common;
 /// Returns acquisition criteria types with subtypes filtered by region.
 /// Matches datum_child_api getStateCityBaseOnPrefferedRegion endpoint.
 /// </summary>
-public class GetRegionCriteriaQueryHandler : IRequestHandler<GetRegionCriteriaQuery, Result<RegionCriteriaResponseModel>>
+public class GetRegionCriteriaQueryHandler
 {
     private readonly IStaticDataRepository _staticDataRepository;
     private readonly ILogger<GetRegionCriteriaQueryHandler> _logger;
@@ -27,7 +26,7 @@ public class GetRegionCriteriaQueryHandler : IRequestHandler<GetRegionCriteriaQu
         _logger = logger;
     }
 
-    public async Task<Result<RegionCriteriaResponseModel>> Handle(GetRegionCriteriaQuery request, CancellationToken ct)
+    public virtual async Task<Result<RegionCriteriaResponseModel>> HandleAsync(GetRegionCriteriaQuery request, CancellationToken ct)
     {
         // Filter RegionIds: if RegionIds is not empty and doesn't include 117, filter by RegionIds
         // If RegionIds includes 117 or is empty, return all (no filtering)

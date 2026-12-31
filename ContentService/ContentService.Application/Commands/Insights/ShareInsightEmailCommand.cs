@@ -1,7 +1,6 @@
 using ContentService.Application.Commands.ContactForm;
 using ContentService.Domain.Interfaces;
 using Datum.Shared.Api;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace ContentService.Application.Commands.Insights;
@@ -10,7 +9,7 @@ namespace ContentService.Application.Commands.Insights;
 /// Command to share an insight/article via email.
 /// datum_child_api: POST /v1/insights-sharing-email
 /// </summary>
-public class ShareInsightEmailCommand : IRequest<Result<ShareInsightEmailResponse>>
+public class ShareInsightEmailCommand
 {
     public int InsightId { get; set; }
     public string ShareEmail { get; set; } = string.Empty; // Comma-separated emails
@@ -27,7 +26,7 @@ public class ShareInsightEmailResponse
     public string Message { get; set; } = "Email sent successfully.";
 }
 
-public class ShareInsightEmailCommandHandler : IRequestHandler<ShareInsightEmailCommand, Result<ShareInsightEmailResponse>>
+public class ShareInsightEmailCommandHandler
 {
     private readonly IInsightRepository _insightRepository;
     private readonly IEmailNotificationService _emailService;
@@ -43,7 +42,7 @@ public class ShareInsightEmailCommandHandler : IRequestHandler<ShareInsightEmail
         _logger = logger;
     }
 
-    public async Task<Result<ShareInsightEmailResponse>> Handle(ShareInsightEmailCommand request, CancellationToken ct)
+    public virtual async Task<Result<ShareInsightEmailResponse>> HandleAsync(ShareInsightEmailCommand request, CancellationToken ct)
     {
         try
         {

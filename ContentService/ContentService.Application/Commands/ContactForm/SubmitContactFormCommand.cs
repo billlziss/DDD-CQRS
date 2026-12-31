@@ -1,12 +1,11 @@
 using Datum.Shared.Api;
-using MediatR;
 
 namespace ContentService.Application.Commands.ContactForm;
 
 /// <summary>
 /// Command to submit contact form.
 /// </summary>
-public class SubmitContactFormCommand : IRequest<Result<SubmitContactFormResponse>>
+public class SubmitContactFormCommand
 {
     public string FirstName { get; set; } = string.Empty;
     public string LastName { get; set; } = string.Empty;

@@ -17,6 +17,7 @@ public class SubscribeNewsletterCommandHandlerTests
     {
         _newsletterRepositoryMock = new Mock<INewsletterRepository>();
         _handler = new SubscribeNewsletterCommandHandler(
+            new SubscribeNewsletterCommandValidator(),
             _newsletterRepositoryMock.Object,
             Mock.Of<ILogger<SubscribeNewsletterCommandHandler>>());
     }
@@ -43,7 +44,7 @@ public class SubscribeNewsletterCommandHandlerTests
             .ReturnsAsync(createdNewsletter);
 
         // Act
-        var result = await _handler.Handle(command, CancellationToken.None);
+        var result = await _handler.HandleAsync(command, CancellationToken.None);
 
         // Assert
         result.IsSuccess.Should().BeTrue();
@@ -64,7 +65,7 @@ public class SubscribeNewsletterCommandHandlerTests
             .ReturnsAsync(existingNewsletter);
 
         // Act
-        var result = await _handler.Handle(command, CancellationToken.None);
+        var result = await _handler.HandleAsync(command, CancellationToken.None);
 
         // Assert
         result.IsSuccess.Should().BeTrue();
@@ -83,7 +84,7 @@ public class SubscribeNewsletterCommandHandlerTests
             .ThrowsAsync(new Exception("Database error"));
 
         // Act
-        var result = await _handler.Handle(command, CancellationToken.None);
+        var result = await _handler.HandleAsync(command, CancellationToken.None);
 
         // Assert
         result.IsSuccess.Should().BeFalse();

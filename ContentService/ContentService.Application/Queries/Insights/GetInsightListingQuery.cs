@@ -1,14 +1,13 @@
 using ContentService.Application.Models;
 using Datum.Shared.Api;
 using FluentValidation;
-using MediatR;
 
 namespace ContentService.Application.Queries.Insights;
 
 /// <summary>
 /// Query to get paginated insight listing.
 /// </summary>
-public class GetInsightListingQuery : IRequest<Result<InsightListingResponseModel>>
+public class GetInsightListingQuery
 {
     public int ConfigurationId { get; set; }
     public string? Category { get; set; }

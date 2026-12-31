@@ -1,7 +1,7 @@
 using ContentService.Domain.Entities;
 using ContentService.Domain.Interfaces;
 using Datum.Shared.Api;
-using MediatR;
+using FluentValidation;
 using Microsoft.Extensions.Logging;
 
 namespace ContentService.Application.Commands.Newsletter;
@@ -9,21 +9,26 @@ namespace ContentService.Application.Commands.Newsletter;
 /// <summary>
 /// Handler for SubscribeNewsletterCommand.
 /// </summary>
-public class SubscribeNewsletterCommandHandler : IRequestHandler<SubscribeNewsletterCommand, Result<SubscribeNewsletterResponse>>
+public class SubscribeNewsletterCommandHandler
 {
+    private readonly IValidator<SubscribeNewsletterCommand> _validator;
     private readonly INewsletterRepository _newsletterRepository;
     private readonly ILogger<SubscribeNewsletterCommandHandler> _logger;
 
     public SubscribeNewsletterCommandHandler(
+        IValidator<SubscribeNewsletterCommand> validator,
         INewsletterRepository newsletterRepository,
         ILogger<SubscribeNewsletterCommandHandler> logger)
     {
+        _validator = validator;
         _newsletterRepository = newsletterRepository;
         _logger = logger;
     }
 
-    public async Task<Result<SubscribeNewsletterResponse>> Handle(SubscribeNewsletterCommand request, CancellationToken ct)
+    public virtual async Task<Result<SubscribeNewsletterResponse>> HandleAsync(SubscribeNewsletterCommand request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         try
         {
             // Check for duplicate email

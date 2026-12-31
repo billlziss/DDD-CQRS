@@ -15,7 +15,7 @@ public class TrackInsightPageViewCommandHandlerTests
     public TrackInsightPageViewCommandHandlerTests()
     {
         _trackingRepositoryMock = new Mock<IInsightPageTrackingRepository>();
-        _handler = new TrackInsightPageViewCommandHandler(_trackingRepositoryMock.Object);
+        _handler = new TrackInsightPageViewCommandHandler(new TrackInsightPageViewCommandValidator(), _trackingRepositoryMock.Object);
     }
 
     [Fact]
@@ -37,7 +37,7 @@ public class TrackInsightPageViewCommandHandlerTests
             .ReturnsAsync((InsightPageTracking t, CancellationToken _) => t);
 
         // Act
-        var result = await _handler.Handle(command, CancellationToken.None);
+        var result = await _handler.HandleAsync(command, CancellationToken.None);
 
         // Assert
         result.IsSuccess.Should().BeTrue();
@@ -68,7 +68,7 @@ public class TrackInsightPageViewCommandHandlerTests
             .ReturnsAsync((InsightPageTracking t, CancellationToken _) => t);
 
         // Act
-        var result = await _handler.Handle(command, CancellationToken.None);
+        var result = await _handler.HandleAsync(command, CancellationToken.None);
 
         // Assert
         result.IsSuccess.Should().BeTrue();
@@ -95,7 +95,7 @@ public class TrackInsightPageViewCommandHandlerTests
             .ReturnsAsync((InsightPageTracking t, CancellationToken _) => t);
 
         // Act
-        var result = await _handler.Handle(command, CancellationToken.None);
+        var result = await _handler.HandleAsync(command, CancellationToken.None);
 
         // Assert
         result.IsSuccess.Should().BeTrue();
@@ -120,7 +120,7 @@ public class TrackInsightPageViewCommandHandlerTests
             .ReturnsAsync((InsightPageTracking t, CancellationToken _) => t);
 
         // Act
-        var result = await _handler.Handle(command, CancellationToken.None);
+        var result = await _handler.HandleAsync(command, CancellationToken.None);
 
         // Assert
         result.IsSuccess.Should().BeTrue();
