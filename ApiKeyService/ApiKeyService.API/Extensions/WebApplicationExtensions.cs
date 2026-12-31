@@ -1,5 +1,5 @@
 using ApiKeyService.API.Middleware;
-using Datum.Shared.Api.CorrelationId;
+using ZissCorp.Shared.Gateway.CorrelationId;
 using Datum.Shared.Api.Errors;
 
 namespace ApiKeyService.API.Extensions;
