@@ -12,6 +12,7 @@ ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
 
 # Copy solution and project files for restore
+COPY ["Microservices/Shared/ZissCorp.Shared.Gateway/ZissCorp.Shared.Gateway.csproj", "Microservices/Shared/ZissCorp.Shared.Gateway/"]
 COPY ["Microservices/Shared/Datum.Shared.Api/Datum.Shared.Api.csproj", "Microservices/Shared/Datum.Shared.Api/"]
 COPY ["Microservices/Shared/Datum.Shared.KeyVault/Datum.Shared.KeyVault.csproj", "Microservices/Shared/Datum.Shared.KeyVault/"]
 COPY ["Microservices/Shared/Datum.Shared.Domain/Datum.Shared.Domain.csproj", "Microservices/Shared/Datum.Shared.Domain/"]

@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Http;
 
-namespace Datum.Shared.Api.CorrelationId;
+namespace ZissCorp.Shared.Gateway.CorrelationId;
 
 public static class CorrelationIdHttpContextExtensions
 {

@@ -1,6 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
-using Datum.Shared.Api.Authentication;
+using ZissCorp.Shared.Gateway.Authentication;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;

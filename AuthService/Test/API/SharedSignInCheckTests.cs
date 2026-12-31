@@ -5,7 +5,7 @@ using AuthService.API.Controllers;
 using AuthService.Application.Models;
 using AuthService.Application.Queries;
 using AuthService.Application.Queries.Handlers;
-using Datum.Shared.Api.Authentication;
+using ZissCorp.Shared.Gateway.Authentication;
 using FluentAssertions;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;

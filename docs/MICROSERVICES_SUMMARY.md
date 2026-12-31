@@ -572,26 +572,34 @@ Nothing specific - service is stable and production-ready.
 
 ## 🏗️ Shared Infrastructure
 
-### Datum.Shared.Api
+### ZissCorp.Shared.Gateway
 
 **Features:**
+- **CORS**
+  - One policy for all services, using the origins in `Cors:AllowedOrigins`
+  - `Cors:Enabled` set to `false` turns it off when Azure API Management handles CORS
 - **Authentication**
   - JWT Bearer authentication handler (validates tokens via AuthService)
   - API Key authentication handler
   - Shared authentication extension methods
+- **Correlation ID**
+  - Correlation ID middleware
+  - Correlation ID provider
+  - Handler that forwards the correlation ID to other services
+- **Configuration**
+  - Microservices configuration models
+
+### Datum.Shared.Api
+
+**Features:**
 - **Tenant Resolution**
   - Shared tenant resolution middleware
   - Tenant resolution service (calls AuthService)
   - Cached tenant resolution service
   - Input validation for tenant resolution headers
-- **Correlation ID**
-  - Correlation ID middleware
-  - Correlation ID provider
 - **Health Checks**
   - AuthService health check
   - Database health checks
-- **Configuration**
-  - Microservices configuration models
 
 ### Datum.Shared.Application
 
