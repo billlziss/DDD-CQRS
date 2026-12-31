@@ -230,7 +230,7 @@ Content-Type: application/json
 
 ### 3.3 Resend One-Time Password
 
-Resend one-time password for password reset.
+Resend one-time password for password reset.  The response does not include the email address, because this endpoint needs no sign-in.
 
 **Postman Example**:
 ```
