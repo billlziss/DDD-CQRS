@@ -4,9 +4,9 @@ using System.Net.Http.Json;
 using AuthService.API.Controllers;
 using AuthService.Application.Models;
 using AuthService.Application.Queries;
+using AuthService.Application.Queries.Handlers;
 using ZissCorp.Shared.Gateway.Authentication;
 using FluentAssertions;
-using MediatR;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.TestHost;
@@ -27,8 +27,8 @@ public class SharedSignInCheckTests : IAsyncLifetime
 
     public async Task InitializeAsync()
     {
-        var mediator = new Mock<IMediator>();
-        mediator.Setup(m => m.Send(It.IsAny<ValidateTokenQuery>(), It.IsAny<CancellationToken>()))
+        var validateToken = HandlerMock.Of<ValidateTokenQueryHandler>();
+        validateToken.Setup(m => m.HandleAsync(It.IsAny<ValidateTokenQuery>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync((ValidateTokenQuery query, CancellationToken _) => query.AccessToken switch
             {
                 "admin" => Valid("Admin"),
@@ -38,7 +38,10 @@ public class SharedSignInCheckTests : IAsyncLifetime
 
         var auth = WebApplication.CreateBuilder();
         auth.WebHost.UseTestServer();
-        auth.Services.AddSingleton(mediator.Object);
+        foreach (var handler in typeof(AuthController).GetConstructors().Single().GetParameters()
+                     .Select(p => p.ParameterType).Where(t => t.Name.EndsWith("Handler")))
+            auth.Services.AddSingleton(handler, HandlerMock.Of(handler).Object);
+        auth.Services.AddSingleton(validateToken.Object);
         auth.Services.AddControllers().AddApplicationPart(typeof(AuthController).Assembly);
         _auth = auth.Build();
         _auth.MapControllers();

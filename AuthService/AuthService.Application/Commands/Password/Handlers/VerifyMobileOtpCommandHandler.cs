@@ -2,12 +2,11 @@ using AuthService.Application.Models.Password;
 using AuthService.Application.Services;
 using AuthService.Domain.Interfaces;
 using AuthService.Domain.ValueObjects;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace AuthService.Application.Commands.Password.Handlers;
 
-public class VerifyMobileOtpCommandHandler : IRequestHandler<VerifyMobileOtpCommand, PasswordResponse>
+public class VerifyMobileOtpCommandHandler
 {
     private readonly IUserRepository _userRepository;
     private readonly IUserVerificationRepository _userVerificationRepository;
@@ -32,7 +31,7 @@ public class VerifyMobileOtpCommandHandler : IRequestHandler<VerifyMobileOtpComm
         _logger = logger;
     }
 
-    public async Task<PasswordResponse> Handle(VerifyMobileOtpCommand request, CancellationToken ct)
+    public virtual async Task<PasswordResponse> HandleAsync(VerifyMobileOtpCommand request, CancellationToken ct)
     {
         if (request.UserId <= 0 || string.IsNullOrWhiteSpace(request.Otp))
         {

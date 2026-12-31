@@ -112,7 +112,7 @@ public class SignInBypassTests
         var handler = new VerifyEmailOtpCommandHandler(
             _users.Object, _verifications.Object, _mappings.Object, _otps.Object, NullLogger<VerifyEmailOtpCommandHandler>.Instance);
 
-        var result = await handler.Handle(new VerifyEmailOtpCommand(UserId, "other@example.com", "123456", null, null), CancellationToken.None);
+        var result = await handler.HandleAsync(new VerifyEmailOtpCommand(UserId, "other@example.com", "123456", null, null), CancellationToken.None);
 
         result.HttpStatusCode.Should().Be(422);
         _otps.VerifyNoOtherCalls();
@@ -122,11 +122,11 @@ public class SignInBypassTests
         new ResendMobileOtpCommandHandler(
                 _users.Object, _otps.Object, _addresses.Object, Mock.Of<ITenantResolutionService>(), _sender.Object,
                 NullLogger<ResendMobileOtpCommandHandler>.Instance)
-            .Handle(new ResendMobileOtpCommand(UserId, mobile, null, null, signedInUserId), CancellationToken.None);
+            .HandleAsync(new ResendMobileOtpCommand(UserId, mobile, null, null, signedInUserId), CancellationToken.None);
 
     private Task<PasswordResponse> VerifyAsync(string code) =>
         new VerifyMobileOtpCommandHandler(
                 _users.Object, _verifications.Object, _mappings.Object, _otps.Object, _tokens.Object,
                 NullLogger<VerifyMobileOtpCommandHandler>.Instance)
-            .Handle(new VerifyMobileOtpCommand(UserId, code, null, null, null), CancellationToken.None);
+            .HandleAsync(new VerifyMobileOtpCommand(UserId, code, null, null, null), CancellationToken.None);
 }

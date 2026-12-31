@@ -1,5 +1,4 @@
 using AuthService.Application.Models.Password;
-using MediatR;
 
 namespace AuthService.Application.Commands.Password;
 
@@ -8,7 +7,7 @@ public record ResendMobileOtpCommand(
     string MobilePhone,
     string? UserIp,
     string? UserAgent,
-    int? SignedInUserId = null) : IRequest<PasswordResponse>;
+    int? SignedInUserId = null);
 
 
 

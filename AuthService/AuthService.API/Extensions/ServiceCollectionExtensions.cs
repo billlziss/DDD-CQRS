@@ -1,12 +1,13 @@
-using System.Text;
 using AuthService.API.Middleware;
+using AuthService.Application.Commands.Handlers;
+using AuthService.Application.Commands.Password.Handlers;
 using AuthService.Application.Configuration;
 using AuthService.Application.Constants;
-using AuthService.Application.Commands.Handlers;
+using AuthService.Application.Queries.Handlers;
+using AuthService.Application.Services;
 using AuthService.Application.Services;
 using AuthService.Application.Validators;
 using AuthService.Domain.Entities;
-using AuthService.Application.Services;
 using AuthService.Domain.Interfaces;
 using AuthService.Infrastructure.Context;
 using AuthService.Infrastructure.Extensions;
@@ -15,15 +16,15 @@ using AuthService.Infrastructure.Services;
 using ZissCorp.Shared.Gateway.CorrelationId;
 using ZissCorp.Shared.Gateway.Cors;
 using Datum.Shared.Api.Errors;
-using Datum.Shared.Behaviors;
+using Datum.Shared.Api.Filters;
 using FluentValidation;
-using MediatR;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using System.Text;
 
 namespace AuthService.API.Extensions;
 
@@ -172,18 +173,27 @@ public static class ServiceCollectionExtensions
     }
 
     /// <summary>
-    /// Adds MediatR and FluentValidation services.
+    /// Adds the command and query handlers, which are injected directly into the classes that use them, and their validators.
     /// </summary>
-    public static IServiceCollection AddMediatRWithValidation(this IServiceCollection services)
+    public static IServiceCollection AddAuthHandlers(this IServiceCollection services)
     {
         services.AddValidatorsFromAssemblyContaining<LoginCommandValidator>();
 
-        services.AddMediatR(cfg =>
-        {
-            cfg.RegisterServicesFromAssembly(typeof(LoginCommandHandler).Assembly);
-        });
-
-        services.AddSharedBehaviors();
+        services.AddTransient<LoginCommandHandler>();
+        services.AddTransient<LogoutCommandHandler>();
+        services.AddTransient<RegisterCommandHandler>();
+        services.AddTransient<ChangePasswordCommandHandler>();
+        services.AddTransient<ForgotPasswordCommandHandler>();
+        services.AddTransient<ResendEmailOtpCommandHandler>();
+        services.AddTransient<ResendMobileOtpCommandHandler>();
+        services.AddTransient<ResendOneTimePasswordCommandHandler>();
+        services.AddTransient<ResetPasswordCommandHandler>();
+        services.AddTransient<VerifyEmailOtpCommandHandler>();
+        services.AddTransient<VerifyMobileOtpCommandHandler>();
+        services.AddTransient<VerifyOneTimePasswordCommandHandler>();
+        services.AddTransient<RefreshTokenCommandHandler>();
+        services.AddTransient<GetCurrentUserQueryHandler>();
+        services.AddTransient<ValidateTokenQueryHandler>();
 
         return services;
     }
@@ -251,11 +261,11 @@ public static class ServiceCollectionExtensions
         services.AddAuthAuthorization();
 
         services.AddAuthServices();
-        services.AddMediatRWithValidation();
+        services.AddAuthHandlers();
 
         services.AddHealthChecks()
             .AddDbContextCheck<AuthDbContext>("database");
-        services.AddControllers()
+        services.AddControllers(options => options.Filters.Add<RequestLoggingFilter>())
             .AddJsonOptions(options =>
             {
                 options.JsonSerializerOptions.PropertyNameCaseInsensitive = true;

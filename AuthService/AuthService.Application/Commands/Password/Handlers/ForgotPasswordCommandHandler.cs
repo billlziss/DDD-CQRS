@@ -3,13 +3,12 @@ using AuthService.Application.Services;
 using AuthService.Domain.Entities;
 using AuthService.Domain.Interfaces;
 using AuthService.Domain.ValueObjects;
-using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 
 namespace AuthService.Application.Commands.Password.Handlers;
 
-public class ForgotPasswordCommandHandler : IRequestHandler<ForgotPasswordCommand, PasswordResponse>
+public class ForgotPasswordCommandHandler
 {
     private readonly IUserRepository _userRepository;
     private readonly IPasswordResetRepository _passwordResetRepository;
@@ -34,7 +33,7 @@ public class ForgotPasswordCommandHandler : IRequestHandler<ForgotPasswordComman
         _logger = logger;
     }
 
-    public async Task<PasswordResponse> Handle(ForgotPasswordCommand request, CancellationToken ct)
+    public virtual async Task<PasswordResponse> HandleAsync(ForgotPasswordCommand request, CancellationToken ct)
     {
         if (string.IsNullOrWhiteSpace(request.Email))
         {

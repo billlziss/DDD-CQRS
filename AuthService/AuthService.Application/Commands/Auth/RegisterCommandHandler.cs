@@ -3,33 +3,38 @@ using AuthService.Application.Models;
 using AuthService.Application.Services;
 using AuthService.Domain.Entities;
 using AuthService.Domain.Interfaces;
-using MediatR;
+using FluentValidation;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
 
 namespace AuthService.Application.Commands.Handlers;
 
-public class RegisterCommandHandler : IRequestHandler<RegisterCommand, AuthResult<UserRegistrationResult>>
+public class RegisterCommandHandler
 {
+    private readonly IValidator<RegisterCommand> _validator;
     private readonly IUserRepository _userRepository;
     private readonly IPasswordService _passwordService;
     private readonly UserManager<User> _userManager;
     private readonly ILogger<RegisterCommandHandler> _logger;
 
     public RegisterCommandHandler(
+        IValidator<RegisterCommand> validator,
         IUserRepository userRepository,
         IPasswordService passwordService,
         UserManager<User> userManager,
         ILogger<RegisterCommandHandler> logger)
     {
+        _validator = validator;
         _userRepository = userRepository;
         _passwordService = passwordService;
         _userManager = userManager;
         _logger = logger;
     }
 
-    public async Task<AuthResult<UserRegistrationResult>> Handle(RegisterCommand request, CancellationToken cancellationToken)
+    public virtual async Task<AuthResult<UserRegistrationResult>> HandleAsync(RegisterCommand request, CancellationToken cancellationToken)
     {
+        await _validator.ValidateAndThrowAsync(request, cancellationToken);
+
         // Check if user already exists
         var existingUser = await _userRepository.GetByEmailAsync(request.Email, cancellationToken);
         if (existingUser != null)

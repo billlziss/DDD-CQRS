@@ -2,6 +2,7 @@ using AuthService.Application.Commands;
 using AuthService.Application.Commands.Handlers;
 using AuthService.Application.Models;
 using AuthService.Application.Services;
+using AuthService.Application.Validators;
 using AuthService.Domain.Entities;
 using AuthService.Domain.Interfaces;
 using AuthService.Domain.ValueObjects;
@@ -27,6 +28,7 @@ public class LoginCommandHandlerTests
         _tenantResolutionServiceMock = new Mock<ITenantResolutionService>();
 
         _handler = new LoginCommandHandler(
+            new LoginCommandValidator(),
             _userRepositoryMock.Object,
             _tokenServiceMock.Object,
             _passwordServiceMock.Object,
@@ -89,7 +91,7 @@ public class LoginCommandHandlerTests
             .ReturnsAsync(tokenResult);
 
         // Act
-        var result = await _handler.Handle(request, CancellationToken.None);
+        var result = await _handler.HandleAsync(request, CancellationToken.None);
 
         // Assert
         result.Success.Should().BeTrue();
@@ -128,7 +130,7 @@ public class LoginCommandHandlerTests
             .ReturnsAsync(PasswordVerificationResult.Failed());
 
         // Act
-        var result = await _handler.Handle(request, CancellationToken.None);
+        var result = await _handler.HandleAsync(request, CancellationToken.None);
 
         // Assert
         result.Success.Should().BeFalse();

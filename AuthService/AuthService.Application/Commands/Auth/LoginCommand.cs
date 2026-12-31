@@ -1,6 +1,5 @@
 using AuthService.Application.Models;
 using AuthService.Application.Models.Auth;
-using MediatR;
 
 namespace AuthService.Application.Commands;
 
@@ -9,7 +8,7 @@ namespace AuthService.Application.Commands;
 /// Returns login response with tokens and user status flags for backward compatibility with datum_api.
 /// Validation is handled by FluentValidation (LoginCommandValidator), not DataAnnotations.
 /// </summary>
-public class LoginCommand : IRequest<AuthResult<LoginResponseModel>>
+public class LoginCommand
 {
     public string Email { get; set; } = string.Empty;
     public string Password { get; set; } = string.Empty;

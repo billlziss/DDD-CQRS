@@ -3,13 +3,12 @@ using AuthService.Application.Services;
 using AuthService.Domain.Entities;
 using AuthService.Domain.Interfaces;
 using AuthService.Domain.ValueObjects;
-using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 
 namespace AuthService.Application.Commands.Password.Handlers;
 
-public class ResendOneTimePasswordCommandHandler : IRequestHandler<ResendOneTimePasswordCommand, PasswordResponse>
+public class ResendOneTimePasswordCommandHandler
 {
     private readonly IUserRepository _userRepository;
     private readonly IPasswordResetRepository _passwordResetRepository;
@@ -34,7 +33,7 @@ public class ResendOneTimePasswordCommandHandler : IRequestHandler<ResendOneTime
         _logger = logger;
     }
 
-    public async Task<PasswordResponse> Handle(ResendOneTimePasswordCommand request, CancellationToken ct)
+    public virtual async Task<PasswordResponse> HandleAsync(ResendOneTimePasswordCommand request, CancellationToken ct)
     {
         if (request.UserId <= 0)
         {

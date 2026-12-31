@@ -1,12 +1,11 @@
 using AuthService.Application.Models.Password;
 using AuthService.Domain.Interfaces;
 using AuthService.Domain.ValueObjects;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace AuthService.Application.Commands.Password.Handlers;
 
-public class VerifyOneTimePasswordCommandHandler : IRequestHandler<VerifyOneTimePasswordCommand, PasswordResponse>
+public class VerifyOneTimePasswordCommandHandler
 {
     private readonly IUserRepository _userRepository;
     private readonly IPasswordResetRepository _passwordResetRepository;
@@ -22,7 +21,7 @@ public class VerifyOneTimePasswordCommandHandler : IRequestHandler<VerifyOneTime
         _logger = logger;
     }
 
-    public async Task<PasswordResponse> Handle(VerifyOneTimePasswordCommand request, CancellationToken ct)
+    public virtual async Task<PasswordResponse> HandleAsync(VerifyOneTimePasswordCommand request, CancellationToken ct)
     {
         if (request.UserId <= 0 || string.IsNullOrWhiteSpace(request.OneTimePassword))
         {

@@ -4,12 +4,11 @@ using AuthService.Application.Services;
 using AuthService.Domain.Entities;
 using AuthService.Domain.Interfaces;
 using AuthService.Domain.ValueObjects;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace AuthService.Application.Commands.Password.Handlers;
 
-public class ResendEmailOtpCommandHandler : IRequestHandler<ResendEmailOtpCommand, PasswordResponse>
+public class ResendEmailOtpCommandHandler
 {
     private readonly IUserRepository _userRepository;
     private readonly IUserVerificationRepository _userVerificationRepository;
@@ -37,7 +36,7 @@ public class ResendEmailOtpCommandHandler : IRequestHandler<ResendEmailOtpComman
         _logger = logger;
     }
 
-    public async Task<PasswordResponse> Handle(ResendEmailOtpCommand request, CancellationToken ct)
+    public virtual async Task<PasswordResponse> HandleAsync(ResendEmailOtpCommand request, CancellationToken ct)
     {
         if (request.UserId <= 0 || string.IsNullOrWhiteSpace(request.Email))
         {
