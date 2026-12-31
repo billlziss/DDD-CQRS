@@ -26,6 +26,8 @@ public class PropertyServiceDbContext : DbContext
     public DbSet<PropertyPageView> PropertyPageViews => Set<PropertyPageView>();
     public DbSet<PropertyAddress> PropertyAddresses => Set<PropertyAddress>();
     public DbSet<PropertyFinancialDetails> PropertyFinancialDetails => Set<PropertyFinancialDetails>();
+    public DbSet<PropertyPhysicalDetails> PropertyPhysicalDetails => Set<PropertyPhysicalDetails>();
+    public DbSet<PropertyAcquisitionCriteria> PropertyAcquisitionCriteria => Set<PropertyAcquisitionCriteria>();
     public DbSet<PropertyAgent> PropertyAgents => Set<PropertyAgent>();
     public DbSet<ListingPageAccess> ListingPageAccesses => Set<ListingPageAccess>();
     public DbSet<UserNotification> UserNotifications => Set<UserNotification>();

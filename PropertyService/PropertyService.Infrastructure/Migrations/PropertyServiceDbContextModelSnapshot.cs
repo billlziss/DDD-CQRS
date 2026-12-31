@@ -419,6 +419,31 @@ namespace PropertyService.Infrastructure.Migrations
                     b.ToTable("Property", (string)null);
                 });
 
+            modelBuilder.Entity("PropertyService.Domain.Entities.PropertyAcquisitionCriteria", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("AcquisitionCriteriaSubTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("AcquisitionCriteriaTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PropertyId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PropertyId", "AcquisitionCriteriaTypeId", "AcquisitionCriteriaSubTypeId")
+                        .IsUnique();
+
+                    b.ToTable("PropertyAcquisitionCriteria", (string)null);
+                });
+
             modelBuilder.Entity("PropertyService.Domain.Entities.PropertyAddress", b =>
                 {
                     b.Property<int>("Id")
@@ -841,6 +866,289 @@ namespace PropertyService.Infrastructure.Migrations
                     b.ToTable("OeplPropertyTracker", (string)null);
                 });
 
+            modelBuilder.Entity("PropertyService.Domain.Entities.PropertyPhysicalDetails", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("APN")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("AccessFrontage")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<decimal?>("AvailableBuildingSF")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("AvailableGLA")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("AvailablePowerMw")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int?>("AvailableRooms")
+                        .HasColumnType("int");
+
+                    b.Property<decimal?>("AvailableSpace")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("AvailableStageSF")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("AvailableUnits")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("AvailableWhiteSpaceSF")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("AvgRentMo")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int?>("AvgUnitSizeSf")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Beds")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Building")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int?>("BuildingClassId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal?>("BuildingSF")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int?>("CeilingHeightFt")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ClearHeightMinMax")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int?>("ClimateControlledId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CoTenancyClauses")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("ColumnSpacingFt")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int?>("CoolingRedundancyId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("CreatedDate");
+
+                    b.Property<int>("CreatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<decimal?>("DevelopableAcres")
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<int?>("DockHighDoors")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("DressingRooms")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("DriveupAccessId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Elevators")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int?>("EntitlementId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("FbOutlets")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<decimal?>("FloorLoadingPSF")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("FloorPlates")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int?>("FrontageFt")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("GeneratorBackupId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("GradeLevelDoors")
+                        .HasColumnType("int");
+
+                    b.Property<decimal?>("GrossLeasableArea")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("HighestBestUse")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<decimal?>("InlineSF")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("LoadFactorPercent")
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<int?>("LoadingDockId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("LotDimensions")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<decimal>("LotSize")
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<int?>("MeetingSpaceSf")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("NoOfStages")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Occupancy")
+                        .HasColumnType("int");
+
+                    b.Property<decimal?>("OfficePercentage")
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<int?>("OfficeSf")
+                        .HasColumnType("int");
+
+                    b.Property<decimal?>("OperatingExpensesPerSF")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int?>("OperatingRooms")
+                        .HasColumnType("int");
+
+                    b.Property<decimal?>("OutdoorStorageSF")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int?>("OwnershipInterestTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ParkingRatio")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int?>("ParkingStalls")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("PetPolicyId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal?>("PowerCapacityMw")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("PowerSupply")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int?>("PowerSupplyAmps")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("PropertyAddressId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PropertyId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal?>("PueRatio")
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<int?>("Rooms")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("SignageRightsId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("SortOrder")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("SprinklerTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("SqFeet")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("StageSF")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Stories")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int?>("TopographyId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal?>("TotalAcres")
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<int?>("TotalParking")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("TotalRooms")
+                        .HasColumnType("int");
+
+                    b.Property<decimal?>("TotalUnits")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int?>("TrafficCount")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("TruckCourtDepthFt")
+                        .HasColumnType("int");
+
+                    b.Property<decimal?>("TwelveMonthLeaseExp")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("ModifiedDate");
+
+                    b.Property<int?>("UpdatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<decimal?>("WhiteSpaceSF")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<short?>("YearBuilt")
+                        .HasColumnType("smallint");
+
+                    b.Property<int?>("YearRenovated")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ZoningType")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int?>("ZoningTypeId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PropertyAddressId");
+
+                    b.HasIndex("PropertyId");
+
+                    b.ToTable("PropertyPhysicalDetails", (string)null);
+                });
+
             modelBuilder.Entity("PropertyService.Domain.Entities.TeamSubCategory", b =>
                 {
                     b.Property<int>("Id")
@@ -1061,6 +1369,29 @@ namespace PropertyService.Infrastructure.Migrations
                     b.HasIndex("TeamCategoryId");
 
                     b.ToTable("UserTeamCategories", (string)null);
+                });
+
+            modelBuilder.Entity("PropertyService.Domain.Entities.PropertyAcquisitionCriteria", b =>
+                {
+                    b.HasOne("PropertyService.Domain.Entities.Property", null)
+                        .WithMany()
+                        .HasForeignKey("PropertyId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("PropertyService.Domain.Entities.PropertyPhysicalDetails", b =>
+                {
+                    b.HasOne("PropertyService.Domain.Entities.PropertyAddress", null)
+                        .WithMany()
+                        .HasForeignKey("PropertyAddressId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.HasOne("PropertyService.Domain.Entities.Property", null)
+                        .WithMany()
+                        .HasForeignKey("PropertyId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("PropertyService.Domain.Entities.UserTeamCategory", b =>

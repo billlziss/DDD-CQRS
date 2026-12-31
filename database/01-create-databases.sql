@@ -2404,6 +2404,162 @@ GO
 COMMIT;
 GO
 
+BEGIN TRANSACTION;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261231193137_AddPropertySearchTables'
+)
+BEGIN
+    CREATE TABLE [PropertyAcquisitionCriteria] (
+        [Id] int NOT NULL IDENTITY,
+        [PropertyId] int NOT NULL,
+        [AcquisitionCriteriaTypeId] int NOT NULL,
+        [AcquisitionCriteriaSubTypeId] int NULL,
+        CONSTRAINT [PK_PropertyAcquisitionCriteria] PRIMARY KEY ([Id]),
+        CONSTRAINT [FK_PropertyAcquisitionCriteria_Property_PropertyId] FOREIGN KEY ([PropertyId]) REFERENCES [Property] ([Id])
+    );
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261231193137_AddPropertySearchTables'
+)
+BEGIN
+    CREATE TABLE [PropertyPhysicalDetails] (
+        [Id] int NOT NULL IDENTITY,
+        [PropertyId] int NOT NULL,
+        [PropertyAddressId] int NULL,
+        [Building] nvarchar(100) NULL,
+        [SqFeet] decimal(18,2) NOT NULL,
+        [YearBuilt] smallint NULL,
+        [YearRenovated] int NULL,
+        [LotSize] decimal(18,4) NOT NULL,
+        [Stories] nvarchar(100) NULL,
+        [FloorPlates] nvarchar(100) NULL,
+        [Elevators] nvarchar(100) NULL,
+        [ParkingRatio] nvarchar(100) NULL,
+        [TotalParking] int NULL,
+        [ParkingStalls] int NULL,
+        [ZoningType] nvarchar(100) NULL,
+        [ZoningTypeId] int NULL,
+        [BuildingClassId] int NULL,
+        [AvailableSpace] decimal(18,2) NULL,
+        [Occupancy] int NULL,
+        [LoadFactorPercent] decimal(18,4) NULL,
+        [OperatingExpensesPerSF] decimal(18,2) NULL,
+        [APN] nvarchar(100) NULL,
+        [OwnershipInterestTypeId] int NULL,
+        [OfficePercentage] decimal(18,4) NULL,
+        [ClearHeightMinMax] nvarchar(100) NULL,
+        [DockHighDoors] int NULL,
+        [GradeLevelDoors] int NULL,
+        [ColumnSpacingFt] nvarchar(100) NULL,
+        [TruckCourtDepthFt] int NULL,
+        [OutdoorStorageSF] decimal(18,2) NULL,
+        [FloorLoadingPSF] decimal(18,2) NULL,
+        [SprinklerTypeId] int NULL,
+        [PowerSupply] nvarchar(100) NULL,
+        [InlineSF] decimal(18,2) NULL,
+        [FrontageFt] int NULL,
+        [TrafficCount] int NULL,
+        [CoTenancyClauses] nvarchar(500) NULL,
+        [SignageRightsId] int NULL,
+        [AvgUnitSizeSf] int NULL,
+        [AvgRentMo] decimal(18,2) NULL,
+        [TwelveMonthLeaseExp] decimal(18,2) NULL,
+        [DevelopableAcres] decimal(18,4) NULL,
+        [EntitlementId] int NULL,
+        [TopographyId] int NULL,
+        [AccessFrontage] nvarchar(500) NULL,
+        [HighestBestUse] nvarchar(500) NULL,
+        [LotDimensions] nvarchar(100) NULL,
+        [Beds] int NULL,
+        [Rooms] int NULL,
+        [OperatingRooms] int NULL,
+        [MeetingSpaceSf] int NULL,
+        [FbOutlets] nvarchar(500) NULL,
+        [ClimateControlledId] int NULL,
+        [DriveupAccessId] int NULL,
+        [PueRatio] decimal(18,4) NULL,
+        [PowerCapacityMw] decimal(18,2) NULL,
+        [AvailablePowerMw] decimal(18,2) NULL,
+        [CoolingRedundancyId] int NULL,
+        [GeneratorBackupId] int NULL,
+        [NoOfStages] int NULL,
+        [CeilingHeightFt] int NULL,
+        [LoadingDockId] int NULL,
+        [PowerSupplyAmps] int NULL,
+        [DressingRooms] int NULL,
+        [OfficeSf] int NULL,
+        [PetPolicyId] int NULL,
+        [GrossLeasableArea] decimal(18,2) NULL,
+        [AvailableGLA] decimal(18,2) NULL,
+        [TotalUnits] decimal(18,2) NULL,
+        [AvailableUnits] decimal(18,2) NULL,
+        [TotalAcres] decimal(18,4) NULL,
+        [BuildingSF] decimal(18,2) NULL,
+        [AvailableBuildingSF] decimal(18,2) NULL,
+        [TotalRooms] int NULL,
+        [AvailableRooms] int NULL,
+        [WhiteSpaceSF] decimal(18,2) NULL,
+        [AvailableWhiteSpaceSF] decimal(18,2) NULL,
+        [StageSF] decimal(18,2) NULL,
+        [AvailableStageSF] decimal(18,2) NULL,
+        [SortOrder] int NULL,
+        [CreatedBy] int NOT NULL,
+        [UpdatedBy] int NULL,
+        [CreatedDate] datetime2 NOT NULL,
+        [ModifiedDate] datetime2 NULL,
+        CONSTRAINT [PK_PropertyPhysicalDetails] PRIMARY KEY ([Id]),
+        CONSTRAINT [FK_PropertyPhysicalDetails_PropertyAddress_PropertyAddressId] FOREIGN KEY ([PropertyAddressId]) REFERENCES [PropertyAddress] ([Id]),
+        CONSTRAINT [FK_PropertyPhysicalDetails_Property_PropertyId] FOREIGN KEY ([PropertyId]) REFERENCES [Property] ([Id])
+    );
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261231193137_AddPropertySearchTables'
+)
+BEGIN
+    CREATE UNIQUE INDEX [IX_PropertyAcquisitionCriteria_PropertyId_AcquisitionCriteriaTypeId_AcquisitionCriteriaSubTypeId] ON [PropertyAcquisitionCriteria] ([PropertyId], [AcquisitionCriteriaTypeId], [AcquisitionCriteriaSubTypeId]);
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261231193137_AddPropertySearchTables'
+)
+BEGIN
+    CREATE INDEX [IX_PropertyPhysicalDetails_PropertyAddressId] ON [PropertyPhysicalDetails] ([PropertyAddressId]);
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261231193137_AddPropertySearchTables'
+)
+BEGIN
+    CREATE INDEX [IX_PropertyPhysicalDetails_PropertyId] ON [PropertyPhysicalDetails] ([PropertyId]);
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261231193137_AddPropertySearchTables'
+)
+BEGIN
+    INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+    VALUES (N'20261231193137_AddPropertySearchTables', N'8.0.22');
+END;
+GO
+
+COMMIT;
+GO
+
 -- ==================== Document ====================
 USE [Document];
 GO

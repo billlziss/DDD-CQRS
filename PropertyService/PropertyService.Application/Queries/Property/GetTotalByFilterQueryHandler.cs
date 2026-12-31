@@ -26,14 +26,7 @@ public class GetTotalByFilterQueryHandler : IRequestHandler<GetTotalByFilterQuer
     {
         try
         {
-            // TODO: Implement advanced filtering logic in repository
-            // For now, return basic count
-            var count = await _propertyRepository.GetTotalByFilterAsync(
-                request.ConfigurationId,
-                request.PropertyStatusId,
-                request.EntityStatusId,
-                request.IsFeatured,
-                ct);
+            var count = await _propertyRepository.GetTotalByFilterAsync(request.ToFilter(), ct);
 
             return Result<int>.Success(count);
         }
