@@ -20,7 +20,10 @@ public class ScopeDefinitionEntityConfiguration : IEntityTypeConfiguration<Scope
             .HasConversion(
                 id => id.Value,
                 value => ScopeDefinitionId.From(value))
-            .HasColumnName("Id");
+            .HasColumnName("Id")
+            .ValueGeneratedOnAdd();
+
+        builder.Property(x => x.Id).Metadata.SetBeforeSaveBehavior(Microsoft.EntityFrameworkCore.Metadata.PropertySaveBehavior.Ignore);
 
         // Foreign key to ScopeAction
         builder.Property(x => x.ActionId)

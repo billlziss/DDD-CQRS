@@ -20,7 +20,10 @@ public class ScopeActionEntityConfiguration : IEntityTypeConfiguration<ScopeActi
             .HasConversion(
                 id => id.Value,
                 value => ScopeActionId.From(value))
-            .HasColumnName("Id");
+            .HasColumnName("Id")
+            .ValueGeneratedOnAdd();
+
+        builder.Property(x => x.Id).Metadata.SetBeforeSaveBehavior(Microsoft.EntityFrameworkCore.Metadata.PropertySaveBehavior.Ignore);
 
         builder.Property(x => x.Code)
             .HasColumnType("varchar(50)")
