@@ -49,6 +49,15 @@ public class DirectoryFileRepository : IDirectoryFileRepository
             .ToListAsync(ct);
     }
 
+    public async Task<IEnumerable<DirectoryFile>> GetByBlobPathsAsync(IEnumerable<string> blobPaths, CancellationToken ct = default)
+    {
+        var paths = blobPaths.ToList();
+
+        return await _context.DirectoryFiles
+            .Where(x => x.BlobPath != null && paths.Contains(x.BlobPath) && x.EntityStatusId == 1)
+            .ToListAsync(ct);
+    }
+
     /// <summary>
     /// Performance: Gets files for multiple directories in a single query (prevents N+1).
     /// </summary>

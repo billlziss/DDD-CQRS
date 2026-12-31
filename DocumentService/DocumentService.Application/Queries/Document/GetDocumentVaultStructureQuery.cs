@@ -174,7 +174,8 @@ public class GetDocumentVaultStructureQueryHandler
         };
 
         // Check if user can access this directory
-        bool canAccessDirectory = CanAccessDirectory(directory, omAccessDict, userAccess);
+        bool canAccessDirectory = DirectoryAccess.IsAllowed(
+            directory, omAccessDict.GetValueOrDefault(directory.Id.Value), userAccess.DdApproved);
 
         // Load files if requested and user has access (from pre-loaded batch)
         if (includeFiles && filesByDirectory.TryGetValue(directory.Id, out var files))
@@ -188,7 +189,7 @@ public class GetDocumentVaultStructureQueryHandler
                     DisplayName = file.DisplayName,
                     FileExtension = file.FileExtension,
                     FileSize = file.FileSize,
-                    BlobPath = file.BlobPath,
+                    BlobPath = canAccessDirectory ? file.BlobPath : null,
                     SortOrder = file.Sort,
                     CanAccess = canAccessDirectory
                 };
@@ -224,21 +225,5 @@ public class GetDocumentVaultStructureQueryHandler
         }
 
         return dto;
-    }
-
-    private bool CanAccessDirectory(
-        DocumentDirectory directory,
-        Dictionary<int, DocumentOMAccess> omAccessDict,
-        UserAccessInfo userAccess)
-    {
-        return directory.AccessLevel switch
-        {
-            DocumentAccessLevel.Public => true,
-            DocumentAccessLevel.OM => omAccessDict.TryGetValue(directory.Id.Value, out var omAccess)
-                && omAccess.Access == AccessRequestStatus.Approved,
-            DocumentAccessLevel.DueDiligence => userAccess.DdApproved,
-            DocumentAccessLevel.HighSecurity => false, // Requires special permission
-            _ => false
-        };
     }
 }
