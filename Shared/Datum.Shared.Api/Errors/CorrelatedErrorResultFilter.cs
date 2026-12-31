@@ -12,7 +12,7 @@ namespace Datum.Shared.Api.Errors;
 /// Adds the correlation ID to every 4xx and 5xx body a controller returns, whatever its shape.
 /// Bodies that are plain text become an <see cref="ApiResponse"/>.
 /// </summary>
-public sealed class CorrelatedErrorResultFilter : IAlwaysRunResultFilter
+public class CorrelatedErrorResultFilter : IAlwaysRunResultFilter
 {
     private const string PropertyName = "correlationId";
     private readonly JsonSerializerOptions _jsonOptions;
