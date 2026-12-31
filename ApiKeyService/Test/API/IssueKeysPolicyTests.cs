@@ -1,7 +1,7 @@
 using System.Security.Claims;
 using ApiKeyService.API.Controllers;
 using ApiKeyService.API.Extensions;
-using Datum.Shared.Api.Authentication;
+using ZissCorp.Shared.Gateway.Authentication;
 using FluentAssertions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.Configuration;

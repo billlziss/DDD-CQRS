@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Logging;
 using System.Net.Http.Json;
 
-namespace Datum.Shared.Api.Authentication;
+namespace ZissCorp.Shared.Gateway.Authentication;
 
 /// <summary>
 /// Validates API keys by calling ApiKeyService via HTTP.
@@ -36,8 +36,8 @@ public class HttpApiKeyValidator : IApiKeyValidator
                 return ApiKeyValidationResult.Failed("Invalid or expired API key");
             }
 
-            // Parse wrapped ApiResponse<ApiKeyValidationResponseModel>
-            var apiResponse = await response.Content.ReadFromJsonAsync<ApiResponse<ApiKeyValidationResponseModel>>(
+            // ApiKeyService wraps the result in an ApiResponse
+            var apiResponse = await response.Content.ReadFromJsonAsync<ApiKeyServiceResponse>(
                 cancellationToken: cancellationToken);
 
             if (apiResponse == null)
@@ -77,6 +77,22 @@ public class HttpApiKeyValidator : IApiKeyValidator
             _logger.LogError(ex, "Error during API key validation");
             return ApiKeyValidationResult.Failed("An error occurred during authentication");
         }
+    }
+
+    /// <summary>
+    /// The parts of Datum.Shared.Api's ApiResponse that are read here. That library references this one.
+    /// </summary>
+    private class ApiKeyServiceResponse
+    {
+        public string? Status { get; set; }
+        public string? Message { get; set; }
+        public ApiKeyValidationResponseModel? Data { get; set; }
+        public List<ApiKeyServiceError>? Errors { get; set; }
+    }
+
+    private class ApiKeyServiceError
+    {
+        public string? Description { get; set; }
     }
 
     /// <summary>
