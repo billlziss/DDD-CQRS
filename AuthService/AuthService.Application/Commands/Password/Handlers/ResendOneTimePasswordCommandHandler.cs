@@ -95,9 +95,9 @@ public class ResendOneTimePasswordCommandHandler
             return new PasswordResponse
             {
                 Status = "success",
-                Message = $"We've sent a one-time password to {user.Email}. Please enter it below.",
+                Message = "We've sent you a one-time password by email. Please enter it below.",
                 Errors = Array.Empty<string>(),
-                Data = new { Id = user.Id, Email = user.Email },
+                Data = new { Id = user.Id },
                 Block = existing.ResendAttempts == 5,
                 Count = existing.ResendAttempts
             };
@@ -120,9 +120,9 @@ public class ResendOneTimePasswordCommandHandler
         return new PasswordResponse
         {
             Status = "success",
-            Message = $"We've sent a one-time password to {user.Email}. Please enter it below.",
+            Message = "We've sent you a one-time password by email. Please enter it below.",
             Errors = Array.Empty<string>(),
-            Data = new { Id = user.Id, Email = user.Email },
+            Data = new { Id = user.Id },
             Block = false,
             Count = reset.ResendAttempts
         };
