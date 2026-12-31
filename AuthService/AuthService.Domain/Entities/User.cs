@@ -107,6 +107,13 @@ public class User : IdentityUser<int>, IAggregateRoot, IAuditable
             PasswordHashType = PasswordHashTypeBcrypt
         };
 
+        // Sign-in and duplicate checks only find users that have an active mapping
+        user.UserContactMapping.Add(new UserContactMapping
+        {
+            Status = UserStatus.Active,
+            ConfigurationId = configurationId
+        });
+
         return user;
     }
 

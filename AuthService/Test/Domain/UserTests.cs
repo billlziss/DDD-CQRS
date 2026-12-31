@@ -49,6 +49,8 @@ public class UserTests
         user.LastName.Should().Be("Doe");
         user.ConfigurationId.Should().Be(1);
         user.IsParentSiteUser.Should().BeFalse();
+        user.UserContactMapping.Should().ContainSingle()
+            .Which.Should().BeEquivalentTo(new { Status = 1, ConfigurationId = 1 });
     }
 }
 
