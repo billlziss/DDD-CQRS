@@ -1,9 +1,9 @@
-using Datum.Shared.Api.Configuration;
+using ZissCorp.Shared.Gateway.Configuration;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Datum.Shared.Api.Authentication;
+namespace ZissCorp.Shared.Gateway.Authentication;
 
 /// <summary>
 /// Extension methods for configuring shared authentication services.

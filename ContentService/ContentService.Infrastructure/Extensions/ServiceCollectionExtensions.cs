@@ -72,7 +72,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IInsightDocumentTrackingRepository, InsightDocumentTrackingRepository>();
         services.AddScoped<IInsightPageAccessRepository, InsightPageAccessRepository>();
         services.AddScoped<IInsightsPageTrackHistoryRepository, InsightsPageTrackHistoryRepository>();
-        services.AddTransient<ContentService.Infrastructure.Http.CorrelationIdDelegatingHandler>();
+        services.AddTransient<ZissCorp.Shared.Gateway.CorrelationId.CorrelationIdDelegatingHandler>();
         services.AddTransient<ContentService.Infrastructure.Http.TenantCredentialsDelegatingHandler>();
         services.AddHttpClient<IAuthServiceConfigurationClient, AuthServiceConfigurationClient>((sp, client) =>
         {
@@ -82,7 +82,7 @@ public static class ServiceCollectionExtensions
                 client.BaseAddress = new Uri(baseUrl.TrimEnd('/') + "/");
             client.Timeout = TimeSpan.FromSeconds(30);
         })
-        .AddHttpMessageHandler<ContentService.Infrastructure.Http.CorrelationIdDelegatingHandler>()
+        .AddHttpMessageHandler<ZissCorp.Shared.Gateway.CorrelationId.CorrelationIdDelegatingHandler>()
         .AddHttpMessageHandler<ContentService.Infrastructure.Http.TenantCredentialsDelegatingHandler>()
         .AddStandardResilienceHandler();
         services.AddScoped<IStaticDataRepository, StaticDataRepository>();

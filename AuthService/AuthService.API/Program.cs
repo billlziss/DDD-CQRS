@@ -1,5 +1,4 @@
 using AuthService.API.Extensions;
-using Datum.Shared.Api.CorrelationId;
 using Datum.Shared.KeyVault;
 
 var builder = WebApplication.CreateBuilder(args);

@@ -1,5 +1,5 @@
 using ApiKeyService.Application.Queries;
-using Datum.Shared.Api.Authentication;
+using ZissCorp.Shared.Gateway.Authentication;
 using MediatR;
 
 namespace ApiKeyService.API.Authentication;
