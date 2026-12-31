@@ -26,6 +26,7 @@ public class CreateApiKeyCommandHandlerTests
         _saveChangesMock = new Mock<ISaveChanges>();
 
         _handler = new CreateApiKeyCommandHandler(
+            new CreateApiKeyCommandValidator(),
             _repositoryMock.Object,
             _hashingServiceMock.Object,
             _scopeValidationServiceMock.Object,
@@ -69,7 +70,7 @@ public class CreateApiKeyCommandHandlerTests
             .ReturnsAsync(1);
 
         // Act
-        var result = await _handler.Handle(request, CancellationToken.None);
+        var result = await _handler.HandleAsync(request, CancellationToken.None);
 
         // Assert
         result.IsSuccess.Should().BeTrue();
@@ -97,12 +98,20 @@ public class CreateApiKeyCommandHandlerTests
             .ReturnsAsync(new List<string> { "invalid:scope" });
 
         // Act
-        var result = await _handler.Handle(request, CancellationToken.None);
+        var result = await _handler.HandleAsync(request, CancellationToken.None);
 
         // Assert
         result.IsSuccess.Should().BeFalse();
         result.Error.Should().Contain("Invalid scopes");
         _repositoryMock.Verify(x => x.InsertAsync(It.IsAny<ApiKeyService.Domain.Entities.ApiKey>(), It.IsAny<CancellationToken>()), Times.Never);
     }
-}
 
+    [Fact]
+    public async Task Handle_WithoutLabel_ShouldFailValidation()
+    {
+        var request = new CreateApiKeyCommand(1, "testuser", new ApiKeyCreateRequestModel("", new List<string> { "read:properties" }, null));
+
+        await _handler.Invoking(h => h.HandleAsync(request, CancellationToken.None)).Should().ThrowAsync<FluentValidation.ValidationException>();
+        _repositoryMock.VerifyNoOtherCalls();
+    }
+}

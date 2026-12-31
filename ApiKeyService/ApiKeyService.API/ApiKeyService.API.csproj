@@ -11,7 +11,6 @@
     <PackageReference Include="Azure.Identity" Version="1.17.0" />
     <PackageReference Include="FluentValidation" Version="12.1.1" />
     <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.1.1" />
-    <PackageReference Include="MediatR" Version="14.0.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.22">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
@@ -27,7 +26,6 @@
     <ProjectReference Include="..\ApiKeyService.Domain\ApiKeyService.Domain.csproj" />
     <ProjectReference Include="..\ApiKeyService.Infrastructure\ApiKeyService.Infrastructure.csproj" />
     <ProjectReference Include="..\..\Shared\Datum.Shared.Api\Datum.Shared.Api.csproj" />
-    <ProjectReference Include="..\..\Shared\Datum.Shared.Behaviors\Datum.Shared.Behaviors.csproj" />
     <ProjectReference Include="..\..\Shared\Datum.Shared.Caching\Datum.Shared.Caching.csproj" />
     <ProjectReference Include="..\..\Shared\Datum.Shared.KeyVault\Datum.Shared.KeyVault.csproj" />
   </ItemGroup>

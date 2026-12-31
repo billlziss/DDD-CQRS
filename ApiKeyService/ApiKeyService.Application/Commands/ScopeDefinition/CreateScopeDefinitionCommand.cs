@@ -1,4 +1,3 @@
-using MediatR;
 
 namespace ApiKeyService.Application.Commands;
 
@@ -10,4 +9,4 @@ public record CreateScopeDefinitionCommand(
     int ActionId,
     int ResourceId,
     string? Description = null
-) : IRequest<Result<int>>;
+);

@@ -1,10 +1,9 @@
 using ApiKeyService.Application.Mappings;
 using ApiKeyService.Application.Services;
-using MediatR;
 
 namespace ApiKeyService.Application.Queries.Handlers;
 
-public class GetApiKeyByIdQueryHandler : IRequestHandler<GetApiKeyByIdQuery, Result<ApiKeyMetadataResponseModel>>
+public class GetApiKeyByIdQueryHandler
 {
     private readonly IApiKeyAuthorizationService _authorizationService;
 
@@ -13,7 +12,7 @@ public class GetApiKeyByIdQueryHandler : IRequestHandler<GetApiKeyByIdQuery, Res
         _authorizationService = authorizationService;
     }
 
-    public async Task<Result<ApiKeyMetadataResponseModel>> Handle(GetApiKeyByIdQuery request, CancellationToken ct)
+    public virtual async Task<Result<ApiKeyMetadataResponseModel>> HandleAsync(GetApiKeyByIdQuery request, CancellationToken ct)
     {
         var authResult = await _authorizationService.AuthorizeAccessAsync(
             request.ApiKeyId, request.UserId, "view", ct);

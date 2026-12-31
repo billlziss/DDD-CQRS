@@ -7,9 +7,8 @@ using ZissCorp.Shared.Gateway.Authentication;
 using ZissCorp.Shared.Gateway.Configuration;
 using ZissCorp.Shared.Gateway.CorrelationId;
 using Datum.Shared.Api.Errors;
-using Datum.Shared.Behaviors;
+using Datum.Shared.Api.Filters;
 using FluentValidation;
-using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -22,25 +21,6 @@ namespace ApiKeyService.API.Extensions;
 public static class ServiceCollectionExtensions
 {
     /// <summary>
-    /// Adds MediatR and FluentValidation services.
-    /// Uses marker classes to avoid exposing internal implementation types.
-    /// </summary>
-    public static IServiceCollection AddMediatRWithValidation(this IServiceCollection services)
-    {
-        services.AddMediatR(cfg =>
-        {
-            cfg.RegisterServicesFromAssembly(typeof(ApplicationAssemblyMarker).Assembly);
-            cfg.RegisterServicesFromAssembly(typeof(InfrastructureAssemblyMarker).Assembly);
-            cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
-            cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(LoggingBehavior<,>));
-        });
-
-        services.AddValidatorsFromAssembly(typeof(ApplicationAssemblyMarker).Assembly);
-
-        return services;
-    }
-
-    /// <summary>
     /// Adds authentication services (API Key required, JWT Bearer optional).
     /// JWT Bearer authentication validates tokens by calling AuthService's /api/v1/auth/validate endpoint.
     /// This maintains proper microservice boundaries - AuthService is the authority for JWT tokens.
@@ -48,7 +28,7 @@ public static class ServiceCollectionExtensions
     public static IServiceCollection AddApiAuthentication(this IServiceCollection services, IConfiguration configuration)
     {
         // Register local API key validator (ApiKeyService validates keys via its own database)
-        services.AddScoped<IApiKeyValidator, MediatRApiKeyValidator>();
+        services.AddScoped<IApiKeyValidator, LocalApiKeyValidator>();
 
         var authBuilder = services.AddAuthentication(options =>
         {
@@ -159,19 +139,19 @@ public static class ServiceCollectionExtensions
     }
 
     /// <summary>
-    /// Adds all API layer services (MediatR, Validation, Infrastructure, Application, Authentication, Authorization).
+    /// Adds all API layer services (Validation, Infrastructure, Application, Authentication, Authorization).
     /// </summary>
     public static IServiceCollection AddApiLayer(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddCorrelationIdTracking();
         services.AddDatumErrorHandling();
-        services.AddMediatRWithValidation();
+        services.AddValidatorsFromAssembly(typeof(ApplicationAssemblyMarker).Assembly);
         services.AddInfrastructure(configuration);
         services.AddApplication();
         services.AddApiServices();
         services.AddApiAuthentication(configuration);
         services.AddApiAuthorization(configuration);
-        services.AddControllers();
+        services.AddControllers(options => options.Filters.Add<RequestLoggingFilter>());
         services.AddEndpointsApiExplorer();
         services.AddSwaggerGen();
 

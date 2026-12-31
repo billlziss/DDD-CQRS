@@ -1,11 +1,10 @@
 using ApiKeyService.Application.Mappings;
 using ApiKeyService.Domain.Interfaces;
 using ApiKeyService.Domain.ValueObjects;
-using MediatR;
 
 namespace ApiKeyService.Application.Queries.Handlers;
 
-public class GetApiKeysByUserIdQueryHandler : IRequestHandler<GetApiKeysByUserIdQuery, Result<List<ApiKeyMetadataResponseModel>>>
+public class GetApiKeysByUserIdQueryHandler
 {
     private readonly IApiKeyRepository _repository;
 
@@ -14,7 +13,7 @@ public class GetApiKeysByUserIdQueryHandler : IRequestHandler<GetApiKeysByUserId
         _repository = repository;
     }
 
-    public async Task<Result<List<ApiKeyMetadataResponseModel>>> Handle(GetApiKeysByUserIdQuery request, CancellationToken ct)
+    public virtual async Task<Result<List<ApiKeyMetadataResponseModel>>> HandleAsync(GetApiKeysByUserIdQuery request, CancellationToken ct)
     {
         var userId = UserId.From(request.UserId);
         var apiKeys = await _repository.GetByUserIdAsync(userId, ct);

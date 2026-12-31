@@ -3,11 +3,10 @@ using ApiKeyService.Application.Models;
 using ApiKeyService.Application.Models.Scope;
 using ApiKeyService.Application.Queries.ScopeAction;
 using ApiKeyService.Domain.Interfaces;
-using MediatR;
 
 namespace ApiKeyService.Application.Queries.Handlers;
 
-public class GetScopeActionsQueryHandler : IRequestHandler<GetScopeActionsQuery, Result<List<ScopeActionResponseModel>>>
+public class GetScopeActionsQueryHandler
 {
     private readonly IScopeActionRepository _repository;
 
@@ -16,7 +15,7 @@ public class GetScopeActionsQueryHandler : IRequestHandler<GetScopeActionsQuery,
         _repository = repository;
     }
 
-    public async Task<Result<List<ScopeActionResponseModel>>> Handle(GetScopeActionsQuery request, CancellationToken ct)
+    public virtual async Task<Result<List<ScopeActionResponseModel>>> HandleAsync(GetScopeActionsQuery request, CancellationToken ct)
     {
         var actions = request.ActiveOnly
             ? await _repository.GetActiveAsync(ct)

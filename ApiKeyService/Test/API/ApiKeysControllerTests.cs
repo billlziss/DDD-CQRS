@@ -1,11 +1,12 @@
 using ApiKeyService.API.Controllers;
 using ApiKeyService.Application.Commands;
+using ApiKeyService.Application.Commands.Handlers;
 using ApiKeyService.Application.Models.ApiKey;
 using ApiKeyService.Application.Queries;
+using ApiKeyService.Application.Queries.Handlers;
 using ApiKeyService.Application.Services;
 using Datum.Shared.Api;
 using FluentAssertions;
-using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
@@ -15,16 +16,25 @@ namespace ApiKeyService.Test.API;
 
 public class ApiKeysControllerTests
 {
-    private readonly Mock<IMediator> _mediatorMock;
+    private readonly Mock<CreateApiKeyCommandHandler> _createMock = HandlerMock.Of<CreateApiKeyCommandHandler>();
+    private readonly Mock<GetApiKeyByIdQueryHandler> _getByIdMock = HandlerMock.Of<GetApiKeyByIdQueryHandler>();
     private readonly Mock<IUserContextService> _userContextMock;
     private readonly ApiKeysController _controller;
 
     public ApiKeysControllerTests()
     {
-        _mediatorMock = new Mock<IMediator>();
         _userContextMock = new Mock<IUserContextService>();
 
-        _controller = new ApiKeysController(_mediatorMock.Object, _userContextMock.Object);
+        _controller = new ApiKeysController(
+            _createMock.Object,
+            HandlerMock.Of<GetApiKeysByUserIdQueryHandler>().Object,
+            _getByIdMock.Object,
+            HandlerMock.Of<RevokeApiKeyCommandHandler>().Object,
+            HandlerMock.Of<RotateApiKeyCommandHandler>().Object,
+            HandlerMock.Of<DeleteApiKeyCommandHandler>().Object,
+            HandlerMock.Of<ValidateApiKeyQueryHandler>().Object,
+            HandlerMock.Of<ValidateRequestQueryHandler>().Object,
+            _userContextMock.Object);
         
         // Set up controller context
         _controller.ControllerContext = new ControllerContext
@@ -46,8 +56,8 @@ public class ApiKeysControllerTests
         _userContextMock.Setup(x => x.GetUserName()).Returns("testuser");
 
         var createdResult = new ApiKeyCreatedResult(1, "test-key");
-        _mediatorMock
-            .Setup(x => x.Send(It.IsAny<CreateApiKeyCommand>(), It.IsAny<CancellationToken>()))
+        _createMock
+            .Setup(x => x.HandleAsync(It.IsAny<CreateApiKeyCommand>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(Result<ApiKeyCreatedResult>.Success(createdResult));
 
         // Act
@@ -55,7 +65,7 @@ public class ApiKeysControllerTests
 
         // Assert
         result.Should().BeOfType<CreatedAtActionResult>();
-        _mediatorMock.Verify(x => x.Send(It.IsAny<CreateApiKeyCommand>(), It.IsAny<CancellationToken>()), Times.Once);
+        _createMock.Verify(x => x.HandleAsync(It.IsAny<CreateApiKeyCommand>(), It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]
@@ -78,8 +88,8 @@ public class ApiKeysControllerTests
             IsExpired: false,
             IsRevoked: false);
 
-        _mediatorMock
-            .Setup(x => x.Send(It.IsAny<GetApiKeyByIdQuery>(), It.IsAny<CancellationToken>()))
+        _getByIdMock
+            .Setup(x => x.HandleAsync(It.IsAny<GetApiKeyByIdQuery>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(Result<ApiKeyMetadataResponseModel>.Success(response));
 
         // Act

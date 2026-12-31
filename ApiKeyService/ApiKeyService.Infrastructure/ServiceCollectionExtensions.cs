@@ -16,11 +16,6 @@ using Microsoft.Extensions.Options;
 
 namespace ApiKeyService.Infrastructure;
 
-/// <summary>
-/// Marker class for Infrastructure assembly. Used for MediatR handler registration.
-/// </summary>
-public class InfrastructureAssemblyMarker { }
-
 public static class ServiceCollectionExtensions
 {
     /// <summary>
@@ -96,12 +91,5 @@ public static class ServiceCollectionExtensions
 
         return services;
     }
-
-    /// <summary>
-    /// Gets the Infrastructure assembly for MediatR handler registration.
-    /// Use typeof(InfrastructureAssemblyMarker).Assembly instead of exposing internal types.
-    /// </summary>
-    public static System.Reflection.Assembly GetInfrastructureAssembly() =>
-        typeof(InfrastructureAssemblyMarker).Assembly;
 }
 

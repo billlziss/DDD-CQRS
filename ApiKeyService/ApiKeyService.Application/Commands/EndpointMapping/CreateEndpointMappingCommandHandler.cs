@@ -3,12 +3,11 @@ using ApiKeyService.Domain.Entities;
 using ApiKeyService.Domain.Interfaces;
 using ApiKeyService.Domain.ValueObjects;
 using Datum.Shared.Domain;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace ApiKeyService.Application.Commands.Handlers;
 
-public class CreateEndpointMappingCommandHandler : IRequestHandler<CreateEndpointMappingCommand, Result<int>>
+public class CreateEndpointMappingCommandHandler
 {
     private readonly IEndpointScopeMappingRepository _repository;
     private readonly IScopeValidationService _scopeValidationService;
@@ -27,7 +26,7 @@ public class CreateEndpointMappingCommandHandler : IRequestHandler<CreateEndpoin
         _logger = logger;
     }
 
-    public async Task<Result<int>> Handle(CreateEndpointMappingCommand request, CancellationToken ct)
+    public virtual async Task<Result<int>> HandleAsync(CreateEndpointMappingCommand request, CancellationToken ct)
     {
         // Validate that required scopes exist
         var invalidScopes = await _scopeValidationService.ValidateScopesAsync(request.RequiredScopes, ct);

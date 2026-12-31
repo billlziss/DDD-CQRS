@@ -74,7 +74,7 @@ public class RotateApiKeyCommandHandlerTests
             .ReturnsAsync(1);
 
         // Act
-        var result = await _handler.Handle(request, CancellationToken.None);
+        var result = await _handler.HandleAsync(request, CancellationToken.None);
 
         // Assert
         result.IsSuccess.Should().BeTrue();
@@ -120,7 +120,7 @@ public class RotateApiKeyCommandHandlerTests
             .ReturnsAsync(1);
 
         // Act
-        var result = await _handler.Handle(request, CancellationToken.None);
+        var result = await _handler.HandleAsync(request, CancellationToken.None);
 
         // Assert
         result.IsSuccess.Should().BeTrue();

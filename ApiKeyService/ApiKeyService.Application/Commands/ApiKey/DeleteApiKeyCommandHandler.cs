@@ -1,12 +1,11 @@
 using ApiKeyService.Application.Services;
 using ApiKeyService.Domain.Interfaces;
 using Datum.Shared.Domain;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace ApiKeyService.Application.Commands.Handlers;
 
-public class DeleteApiKeyCommandHandler : IRequestHandler<DeleteApiKeyCommand, Result<Unit>>
+public class DeleteApiKeyCommandHandler
 {
     private readonly IApiKeyAuthorizationService _authorizationService;
     private readonly IApiKeyRepository _repository;
@@ -28,7 +27,7 @@ public class DeleteApiKeyCommandHandler : IRequestHandler<DeleteApiKeyCommand, R
         _logger = logger;
     }
 
-    public async Task<Result<Unit>> Handle(DeleteApiKeyCommand request, CancellationToken ct)
+    public virtual async Task<Result<Unit>> HandleAsync(DeleteApiKeyCommand request, CancellationToken ct)
     {
         var authResult = await _authorizationService.AuthorizeAccessAsync(
             request.ApiKeyId, request.UserId, "delete", ct);

@@ -2,12 +2,11 @@ using ApiKeyService.Domain.Entities;
 using ApiKeyService.Domain.Interfaces;
 using ApiKeyService.Domain.ValueObjects;
 using Datum.Shared.Domain;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace ApiKeyService.Application.Commands.Handlers;
 
-public class CreateScopeDefinitionCommandHandler : IRequestHandler<CreateScopeDefinitionCommand, Result<int>>
+public class CreateScopeDefinitionCommandHandler
 {
     private readonly IScopeDefinitionRepository _scopeRepository;
     private readonly IScopeActionRepository _actionRepository;
@@ -29,7 +28,7 @@ public class CreateScopeDefinitionCommandHandler : IRequestHandler<CreateScopeDe
         _logger = logger;
     }
 
-    public async Task<Result<int>> Handle(CreateScopeDefinitionCommand request, CancellationToken ct)
+    public virtual async Task<Result<int>> HandleAsync(CreateScopeDefinitionCommand request, CancellationToken ct)
     {
         // Get action
         var action = await _actionRepository.GetByIdAsync(ScopeActionId.From(request.ActionId), ct);

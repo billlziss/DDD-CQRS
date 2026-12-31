@@ -1,12 +1,11 @@
 using ApiKeyService.Domain.Interfaces;
 using ApiKeyService.Domain.ValueObjects;
 using Datum.Shared.Domain;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace ApiKeyService.Application.Commands.Handlers;
 
-public class DeleteEndpointMappingCommandHandler : IRequestHandler<DeleteEndpointMappingCommand, Result<Unit>>
+public class DeleteEndpointMappingCommandHandler
 {
     private readonly IEndpointScopeMappingRepository _repository;
     private readonly ISaveChanges _saveChanges;
@@ -22,7 +21,7 @@ public class DeleteEndpointMappingCommandHandler : IRequestHandler<DeleteEndpoin
         _logger = logger;
     }
 
-    public async Task<Result<Unit>> Handle(DeleteEndpointMappingCommand request, CancellationToken ct)
+    public virtual async Task<Result<Unit>> HandleAsync(DeleteEndpointMappingCommand request, CancellationToken ct)
     {
         var mappingId = EndpointMappingId.From(request.MappingId);
         var mapping = await _repository.GetByIdAsync(mappingId, ct);

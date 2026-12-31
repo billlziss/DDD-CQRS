@@ -1,12 +1,11 @@
 using ApiKeyService.Application.Commands.ScopeAction;
 using ApiKeyService.Domain.Interfaces;
 using Datum.Shared.Domain;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace ApiKeyService.Application.Commands.Handlers;
 
-public class CreateScopeActionCommandHandler : IRequestHandler<CreateScopeActionCommand, Result<int>>
+public class CreateScopeActionCommandHandler
 {
     private readonly IScopeActionRepository _repository;
     private readonly ISaveChanges _saveChanges;
@@ -22,7 +21,7 @@ public class CreateScopeActionCommandHandler : IRequestHandler<CreateScopeAction
         _logger = logger;
     }
 
-    public async Task<Result<int>> Handle(CreateScopeActionCommand request, CancellationToken ct)
+    public virtual async Task<Result<int>> HandleAsync(CreateScopeActionCommand request, CancellationToken ct)
     {
         // Check if action code already exists
         var existing = await _repository.GetByCodeAsync(request.Code, ct);

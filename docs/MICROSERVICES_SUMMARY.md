@@ -90,7 +90,7 @@ This document provides a comprehensive summary of each microservice in the Datum
    - `IIntegrationEvent` interface defined
    - `IMessageBus` interface defined
    - `AzureServiceBusMessageBus` implementation created
-   - `IntegrationEventPublisher` (MediatR handler) created
+   - `IntegrationEventPublisher` (domain event handler) created
    - **Status**: Infrastructure ready, but not yet integrated into services
 
 2. **Database Schema Alignment**
@@ -604,7 +604,6 @@ Nothing specific - service is stable and production-ready.
 ### Datum.Shared.Application
 
 **Features:**
-- Domain event notifications (MediatR)
 - Pagination models
 
 ### Datum.Shared.Behaviors
@@ -617,19 +616,19 @@ Nothing specific - service is stable and production-ready.
 ### Datum.Shared.Domain
 
 **Features:**
-- Domain event interfaces (`IDomainEvent`, `IDomainEventDispatcher`)
+- Domain event interfaces (`IDomainEvent`, `IDomainEventHandler<T>`, `IDomainEventDispatcher`)
 - Aggregate root base class
 - Auditing interfaces
 
 ### Datum.Shared.Infrastructure
 
 **Features:**
-- Domain event dispatcher (MediatR-based)
+- Domain event dispatcher
 - **Message Bus** (In Progress)
   - `IIntegrationEvent` interface
   - `IMessageBus` interface
   - `AzureServiceBusMessageBus` implementation
-  - `IntegrationEventPublisher` (MediatR handler)
+  - `IntegrationEventPublisher` (domain event handler)
 
 ### Datum.Shared.KeyVault
 

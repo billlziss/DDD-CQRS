@@ -1,12 +1,11 @@
 using ApiKeyService.Application.Services;
 using ApiKeyService.Domain.Interfaces;
 using Datum.Shared.Domain;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace ApiKeyService.Application.Commands.Handlers;
 
-public class RevokeApiKeyCommandHandler : IRequestHandler<RevokeApiKeyCommand, Result<Unit>>
+public class RevokeApiKeyCommandHandler
 {
     private readonly IApiKeyAuthorizationService _authorizationService;
     private readonly IApiKeyRepository _repository;
@@ -28,7 +27,7 @@ public class RevokeApiKeyCommandHandler : IRequestHandler<RevokeApiKeyCommand, R
         _logger = logger;
     }
 
-    public async Task<Result<Unit>> Handle(RevokeApiKeyCommand request, CancellationToken ct)
+    public virtual async Task<Result<Unit>> HandleAsync(RevokeApiKeyCommand request, CancellationToken ct)
     {
         var authResult = await _authorizationService.AuthorizeAccessAsync(
             request.ApiKeyId, request.UserId, "revoke", ct);

@@ -1,26 +1,26 @@
 using ApiKeyService.Application.Queries;
+using ApiKeyService.Application.Queries.Handlers;
 using ZissCorp.Shared.Gateway.Authentication;
-using MediatR;
 
 namespace ApiKeyService.API.Authentication;
 
 /// <summary>
-/// Validates API keys using MediatR to query the local database.
+/// Validates API keys against the local database.
 /// Use this implementation in ApiKeyService where API keys are stored locally.
 /// </summary>
-public class MediatRApiKeyValidator : IApiKeyValidator
+public class LocalApiKeyValidator : IApiKeyValidator
 {
-    private readonly IMediator _mediator;
+    private readonly ValidateApiKeyQueryHandler _validateApiKey;
 
-    public MediatRApiKeyValidator(IMediator mediator)
+    public LocalApiKeyValidator(ValidateApiKeyQueryHandler validateApiKey)
     {
-        _mediator = mediator;
+        _validateApiKey = validateApiKey;
     }
 
     public async Task<ApiKeyValidationResult> ValidateAsync(string apiKey, CancellationToken cancellationToken = default)
     {
         var query = new ValidateApiKeyQuery(apiKey);
-        var result = await _mediator.Send(query, cancellationToken);
+        var result = await _validateApiKey.HandleAsync(query, cancellationToken);
 
         if (!result.IsSuccess || result.Value == null)
         {
