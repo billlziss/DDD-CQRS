@@ -17,6 +17,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.Application", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.Api", "..\Shared\Datum.Shared.Api\Datum.Shared.Api.csproj", "{19541C98-CC1C-455C-90BC-8B32FF13DCFA}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZissCorp.Shared.Gateway", "..\Shared\ZissCorp.Shared.Gateway\ZissCorp.Shared.Gateway.csproj", "{EFD68168-CF86-5247-A0A5-52CB974E7067}"
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.Infrastructure", "..\Shared\Datum.Shared.Infrastructure\Datum.Shared.Infrastructure.csproj", "{B9810907-D726-493B-AC86-4BE7AB20D5E3}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.Caching", "..\Shared\Datum.Shared.Caching\Datum.Shared.Caching.csproj", "{0761078C-69F0-41A4-8E33-1AF295C5A918}"
@@ -59,6 +61,10 @@ Global
 		{19541C98-CC1C-455C-90BC-8B32FF13DCFA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{19541C98-CC1C-455C-90BC-8B32FF13DCFA}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{19541C98-CC1C-455C-90BC-8B32FF13DCFA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EFD68168-CF86-5247-A0A5-52CB974E7067}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EFD68168-CF86-5247-A0A5-52CB974E7067}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EFD68168-CF86-5247-A0A5-52CB974E7067}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EFD68168-CF86-5247-A0A5-52CB974E7067}.Release|Any CPU.Build.0 = Release|Any CPU
 		{B9810907-D726-493B-AC86-4BE7AB20D5E3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{B9810907-D726-493B-AC86-4BE7AB20D5E3}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B9810907-D726-493B-AC86-4BE7AB20D5E3}.Release|Any CPU.ActiveCfg = Release|Any CPU

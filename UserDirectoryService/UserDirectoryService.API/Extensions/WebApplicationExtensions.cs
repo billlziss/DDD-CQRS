@@ -1,4 +1,5 @@
-using Datum.Shared.Api.CorrelationId;
+using ZissCorp.Shared.Gateway.CorrelationId;
+using ZissCorp.Shared.Gateway.Cors;
 using Datum.Shared.Api.Errors;
 using Microsoft.EntityFrameworkCore;
 using UserDirectoryService.Infrastructure.Context;
@@ -43,7 +44,7 @@ public static class WebApplicationExtensions
             app.UseSwaggerUI();
         }
 
-        app.UseCors("AllowDatumApis");
+        app.UseGatewayCors();
         app.UseAuthentication();
         app.UseAuthorization();
 

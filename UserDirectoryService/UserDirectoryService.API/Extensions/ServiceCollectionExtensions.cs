@@ -1,5 +1,6 @@
-using Datum.Shared.Api.Authentication;
-using Datum.Shared.Api.CorrelationId;
+using ZissCorp.Shared.Gateway.Authentication;
+using ZissCorp.Shared.Gateway.CorrelationId;
+using ZissCorp.Shared.Gateway.Cors;
 using Datum.Shared.Api.Errors;
 using Microsoft.OpenApi.Models;
 using UserDirectoryService.API.Authorization;
@@ -46,20 +47,7 @@ public static class ServiceCollectionExtensions
         });
 
         // CORS
-        services.AddCors(options =>
-        {
-            options.AddPolicy("AllowDatumApis", policy =>
-            {
-                var allowedOrigins = configuration.GetSection("Cors:AllowedOrigins").Get<string[]>();
-                if (allowedOrigins != null && allowedOrigins.Length > 0)
-                {
-                    policy.WithOrigins(allowedOrigins)
-                        .AllowAnyMethod()
-                        .AllowAnyHeader()
-                        .AllowCredentials();
-                }
-            });
-        });
+        services.AddGatewayCors(configuration);
 
         return services;
     }

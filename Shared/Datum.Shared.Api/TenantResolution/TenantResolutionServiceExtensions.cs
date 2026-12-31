@@ -32,7 +32,7 @@ public static class TenantResolutionServiceExtensions
         // Register named HttpClient with proper base address and short timeout.
         // No resilience handler: retries would add latency to every incoming request;
         // failure is handled gracefully (null configId means resolution is skipped).
-        services.AddTransient<Datum.Shared.Api.CorrelationId.CorrelationIdDelegatingHandler>();
+        services.AddTransient<ZissCorp.Shared.Gateway.CorrelationId.CorrelationIdDelegatingHandler>();
         services.AddHttpClient("TenantResolution", client =>
         {
             // Prefer ConfigurationService URL; fall back to AuthService URL
@@ -42,7 +42,7 @@ public static class TenantResolutionServiceExtensions
                 client.BaseAddress = new Uri(baseUrl.TrimEnd('/') + "/");
             client.Timeout = TimeSpan.FromSeconds(5);
         })
-        .AddHttpMessageHandler<Datum.Shared.Api.CorrelationId.CorrelationIdDelegatingHandler>();
+        .AddHttpMessageHandler<ZissCorp.Shared.Gateway.CorrelationId.CorrelationIdDelegatingHandler>();
 
         return services;
     }
