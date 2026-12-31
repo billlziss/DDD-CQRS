@@ -29,5 +29,8 @@ public class CreatePropertyCommandValidator : AbstractValidator<CreatePropertyCo
 
         RuleFor(x => x.CreatedBy)
             .GreaterThan(0).WithMessage("CreatedBy must be a valid user ID");
+
+        RuleFor(x => x.Title).MaximumLength(500);
+        RuleFor(x => x.MetaDescription).MaximumLength(500);
     }
 }

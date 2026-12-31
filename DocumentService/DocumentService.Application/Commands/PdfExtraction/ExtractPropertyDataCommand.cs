@@ -19,7 +19,7 @@ public class ExtractPropertyDataCommandValidator : AbstractValidator<ExtractProp
 {
     public ExtractPropertyDataCommandValidator()
     {
-        RuleFor(x => x.PdfStream).Must(s => s != Stream.Null).WithMessage("PDF stream is required");
+        RuleFor(x => x.PdfStream).Must(s => s != null && s != Stream.Null).WithMessage("PDF stream is required");
         RuleFor(x => x.FileName).NotEmpty().MaximumLength(255);
     }
 }

@@ -38,7 +38,7 @@ public class SignAgreementCommandValidator : AbstractValidator<SignAgreementComm
         RuleFor(x => x.PropertyId).GreaterThan(0);
         RuleFor(x => x.UserId).GreaterThan(0);
         RuleFor(x => x.UserName).NotEmpty().MaximumLength(200);
-        RuleFor(x => x.UserEmail).NotEmpty().EmailAddress();
+        RuleFor(x => x.UserEmail).NotEmpty().EmailAddress().MaximumLength(255);
     }
 }
 

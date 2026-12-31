@@ -35,6 +35,8 @@ public class TourSharingPropertyCommandValidator : AbstractValidator<TourSharing
     {
         RuleFor(x => x.PropertyId).GreaterThan(0);
         RuleFor(x => x.Message).NotEmpty().WithMessage("Message is required");
+        RuleFor(x => x.YourName).MaximumLength(200);
+        RuleFor(x => x.YourEmail).EmailAddress().MaximumLength(255).When(x => !string.IsNullOrEmpty(x.YourEmail));
     }
 }
 

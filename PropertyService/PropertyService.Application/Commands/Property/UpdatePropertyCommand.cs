@@ -28,6 +28,8 @@ public class UpdatePropertyCommandValidator : AbstractValidator<UpdatePropertyCo
     public UpdatePropertyCommandValidator()
     {
         RuleFor(x => x.PropertyId).GreaterThan(0).WithMessage("PropertyId must be a valid property ID");
+        RuleFor(x => x.Title).MaximumLength(500);
+        RuleFor(x => x.MetaDescription).MaximumLength(500);
     }
 }
 

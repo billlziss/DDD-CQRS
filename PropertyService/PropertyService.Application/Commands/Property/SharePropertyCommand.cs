@@ -19,6 +19,15 @@ public class SharePropertyCommand
     public string Subject { get; set; } = string.Empty;
     public string Message { get; set; } = string.Empty;
     public string? PropertyUrl { get; set; }
+
+    /// <summary>
+    /// The addresses in <see cref="ShareEmails"/>, which are separated by commas, slashes or new lines.
+    /// </summary>
+    public IReadOnlyList<string> Recipients =>
+        (ShareEmails ?? string.Empty)
+            .Split([',', '/', '\n', '\r'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Distinct()
+            .ToList();
 }
 
 /// <summary>
@@ -29,7 +38,10 @@ public class SharePropertyCommandValidator : AbstractValidator<SharePropertyComm
     public SharePropertyCommandValidator()
     {
         RuleFor(x => x.PropertyId).GreaterThan(0);
-        RuleFor(x => x.ShareEmails).NotEmpty().WithMessage("At least one email is required");
+        RuleFor(x => x.Recipients).NotEmpty().OverridePropertyName(nameof(SharePropertyCommand.ShareEmails))
+            .WithMessage("At least one email is required");
+        RuleForEach(x => x.Recipients).EmailAddress().OverridePropertyName(nameof(SharePropertyCommand.ShareEmails))
+            .WithMessage("'{PropertyValue}' is not a valid email address");
         RuleFor(x => x.YourEmail).NotEmpty().EmailAddress();
         RuleFor(x => x.YourName).NotEmpty().MaximumLength(200);
         RuleFor(x => x.Subject).NotEmpty().MaximumLength(500);
@@ -72,17 +84,7 @@ public class SharePropertyCommandHandler
             return Result<bool>.NotFound("Property not found");
         }
 
-        // Parse recipient emails (comma or newline separated)
-        var emailStr = request.ShareEmails
-            .Replace("\n", ",")
-            .Replace("\r", ",")
-            .Replace("/", ",");
-
-        var recipients = emailStr
-            .Split(',', StringSplitOptions.RemoveEmptyEntries)
-            .Select(e => e.Trim())
-            .Where(e => !string.IsNullOrWhiteSpace(e))
-            .Distinct()
+        var recipients = request.Recipients
             .Select(e => new EmailRecipient { Email = e })
             .ToList();
 
