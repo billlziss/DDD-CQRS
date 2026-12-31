@@ -71,7 +71,8 @@ public class SqlServerQueryTests
         new() { MinSqFeet = 1 }, new() { MaxSqFeet = 1 }, new() { MinAcres = 1 }, new() { MaxAcres = 1 },
         new() { MinYearBuilt = 1 }, new() { MaxYearBuilt = 1 }, new() { AcquisitionTypeIds = new() { 1 } },
         new() { AcquisitionSubTypeIds = new() { 1 } }, new() { DayOnMarketFrom = 1 }, new() { DayOnMarketTo = 1 },
-        new() { DayOnMarketFrom = int.MaxValue }, new() { DayOnMarketTo = int.MaxValue }, new() { DayOnMarketFrom = int.MinValue }
+        new() { DayOnMarketFrom = int.MaxValue }, new() { DayOnMarketTo = int.MaxValue }, new() { DayOnMarketFrom = int.MinValue },
+        new() { AgentId = 1 }
     };
 
     [Theory]

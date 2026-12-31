@@ -11,6 +11,9 @@ namespace PropertyService.Application.Queries.Property;
 /// </summary>
 public class SearchPropertiesQuery : PropertySearchCriteria, IRequest<Result<PagedResult<PropertyResponseModel>>>
 {
+    // Only properties that list this user as an agent
+    public int? AgentId { get; set; }
+
     // User context for favorites
     public int? UserId { get; set; }
 

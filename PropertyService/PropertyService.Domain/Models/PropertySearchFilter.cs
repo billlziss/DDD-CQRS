@@ -58,6 +58,9 @@ public class PropertySearchFilter
     public int? DayOnMarketFrom { get; set; }
     public int? DayOnMarketTo { get; set; }
 
+    // Only properties that list this user as an agent
+    public int? AgentId { get; set; }
+
     // User context for favorites
     public int? UserId { get; set; }
 
