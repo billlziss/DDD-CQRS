@@ -25,6 +25,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.Caching", "..\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.KeyVault", "..\Shared\Datum.Shared.KeyVault\Datum.Shared.KeyVault.csproj", "{6EF912D0-27F4-428F-9607-32D588469904}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ContentService.Validation.Tests", "ValidationTests\ContentService.Validation.Tests.csproj", "{46518523-7988-4F60-A481-C6AB97778512}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -75,6 +77,10 @@ Global
 		{6EF912D0-27F4-428F-9607-32D588469904}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6EF912D0-27F4-428F-9607-32D588469904}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6EF912D0-27F4-428F-9607-32D588469904}.Release|Any CPU.Build.0 = Release|Any CPU
+		{46518523-7988-4F60-A481-C6AB97778512}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{46518523-7988-4F60-A481-C6AB97778512}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{46518523-7988-4F60-A481-C6AB97778512}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{46518523-7988-4F60-A481-C6AB97778512}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
