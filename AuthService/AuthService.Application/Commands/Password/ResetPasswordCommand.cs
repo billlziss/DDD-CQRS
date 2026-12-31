@@ -7,6 +7,7 @@ public sealed record ResetPasswordCommand(
     int UserId,
     string Password,
     string ReenterPassword,
+    string? ResetToken,
     string? UserIp,
     string? UserAgent) : IRequest<PasswordResponse>;
 

@@ -308,6 +308,7 @@ public class AuthController : DatumControllerBase
             request.user_id,
             request.password,
             request.reenter_password,
+            request.reset_token,
             request.user_ip,
             request.user_agent), ct);
 

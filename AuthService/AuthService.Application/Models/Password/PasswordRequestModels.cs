@@ -12,6 +12,7 @@ public sealed record ResetPasswordRequestModel(
     int user_id,
     string password,
     string reenter_password,
+    string reset_token,
     string? user_ip = null,
     string? user_agent = null);
 
