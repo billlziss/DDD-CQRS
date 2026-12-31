@@ -16,7 +16,7 @@ namespace ApiKeyService.API.Controllers;
 /// </summary>
 [Route("api/v1/apikeys")]
 [Authorize]
-public sealed class ApiKeysController : DatumControllerBase
+public class ApiKeysController : DatumControllerBase
 {
     private readonly IMediator _mediator;
     private readonly IUserContextService _userContext;

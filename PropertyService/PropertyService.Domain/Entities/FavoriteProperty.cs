@@ -8,7 +8,7 @@ namespace PropertyService.Domain.Entities;
 /// Represents a user's favorite property.
 /// Maps to the FavoriteProperty table in datum_api database.
 /// </summary>
-public sealed class FavoriteProperty : Entity<FavoritePropertyId>, IAuditable
+public class FavoriteProperty : Entity<FavoritePropertyId>, IAuditable
 {
     public int PropertyId { get; private set; }
     public int AdminId { get; private set; } // UserId in datum_child_api
@@ -53,7 +53,7 @@ public sealed class FavoriteProperty : Entity<FavoritePropertyId>, IAuditable
 /// <summary>
 /// Strongly-typed identifier for FavoriteProperty.
 /// </summary>
-public sealed record FavoritePropertyId : StronglyTypedIntId
+public record FavoritePropertyId : StronglyTypedIntId
 {
     private FavoritePropertyId(int value) : base(value) { }
 

@@ -11,7 +11,7 @@ using CompanyEnrichment.Domain.DomainObjects;
 
 namespace CompanyEnrichment.DataAccess
 {
-    public sealed class CompanyConfiguration : IEntityTypeConfiguration<Company>
+    public class CompanyConfiguration : IEntityTypeConfiguration<Company>
     {
         public void Configure(EntityTypeBuilder<Company> builder)
         {

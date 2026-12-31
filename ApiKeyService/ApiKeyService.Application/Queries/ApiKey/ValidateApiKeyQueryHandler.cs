@@ -3,7 +3,7 @@ using MediatR;
 
 namespace ApiKeyService.Application.Queries.Handlers;
 
-public sealed class ValidateApiKeyQueryHandler : IRequestHandler<ValidateApiKeyQuery, Result<ApiKeyValidationResponseModel>>
+public class ValidateApiKeyQueryHandler : IRequestHandler<ValidateApiKeyQuery, Result<ApiKeyValidationResponseModel>>
 {
     private readonly IApiKeyValidationService _validationService;
 

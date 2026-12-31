@@ -9,7 +9,7 @@ namespace PropertyService.Domain.Entities;
 /// Represents tenancy information for a property.
 /// A property can have multiple tenancy records (one per address).
 /// </summary>
-public sealed class PropertyTenancy : Entity<PropertyTenancyId>, IAuditable
+public class PropertyTenancy : Entity<PropertyTenancyId>, IAuditable
 {
     public PropertyId PropertyId { get; private set; }
     public PropertyAddressId? PropertyAddressId { get; private set; }
@@ -69,7 +69,7 @@ public sealed class PropertyTenancy : Entity<PropertyTenancyId>, IAuditable
 /// <summary>
 /// Strongly-typed identifier for property tenancy.
 /// </summary>
-public sealed record PropertyTenancyId : StronglyTypedIntId
+public record PropertyTenancyId : StronglyTypedIntId
 {
     private PropertyTenancyId(int value) : base(value) { }
 

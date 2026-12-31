@@ -6,7 +6,7 @@ namespace AuthService.Domain.ValueObjects;
 /// <summary>
 /// Value object representing the API context (parent, child, or dashboard).
 /// </summary>
-public sealed class ApiContext : ValueObject
+public class ApiContext : ValueObject
 {
     public static readonly ApiContext Parent = new("parent");
     public static readonly ApiContext Child = new("child");

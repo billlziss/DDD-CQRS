@@ -6,7 +6,7 @@ namespace ApiKeyService.Application.Commands.ScopeAction;
 /// Command to create a scope action.
 /// Returns just the ID per CQRS - use GetScopeActions query for full data.
 /// </summary>
-public sealed record CreateScopeActionCommand(
+public record CreateScopeActionCommand(
     string Code,
     string Name,
     string? Description = null,

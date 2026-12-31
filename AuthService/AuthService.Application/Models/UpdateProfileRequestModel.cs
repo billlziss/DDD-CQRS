@@ -3,7 +3,7 @@ namespace AuthService.Application.Models;
 /// <summary>
 /// Request model for update profile endpoint (datum_child_api compatibility).
 /// </summary>
-public sealed class UpdateProfileRequestModel
+public class UpdateProfileRequestModel
 {
     public int Step { get; set; }
     public string? FirstName { get; set; }

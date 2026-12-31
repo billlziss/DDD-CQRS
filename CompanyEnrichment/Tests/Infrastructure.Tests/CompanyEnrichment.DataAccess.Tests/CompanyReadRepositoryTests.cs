@@ -7,7 +7,7 @@ using FluentAssertions;
 
 namespace CompanyEnrichment.DataAccess.Tests;
 
-public sealed class CompanyReadRepositoryTests : IDisposable
+public class CompanyReadRepositoryTests : IDisposable
 {
     private readonly TestDatabase _database = new();
 

@@ -6,7 +6,7 @@ namespace ApiKeyService.Application.Commands.ScopeResource;
 /// Command to update a scope resource.
 /// Returns Unit per CQRS - use GetScopeResources query for updated data.
 /// </summary>
-public sealed record UpdateScopeResourceCommand(
+public record UpdateScopeResourceCommand(
     int Id,
     string Name,
     string? Description,

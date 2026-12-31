@@ -9,7 +9,7 @@ namespace ApiKeyService.Domain.Entities;
 /// Represents a mapping between an HTTP endpoint and its required scopes.
 /// Used for endpoint-level authorization based on API key scopes.
 /// </summary>
-public sealed class EndpointScopeMapping : AggregateRoot<EndpointMappingId>, IAuditable
+public class EndpointScopeMapping : AggregateRoot<EndpointMappingId>, IAuditable
 {
     public HttpMethodType HttpMethod { get; private set; } = HttpMethodType.Get;
     public Route Route { get; private set; } = null!;

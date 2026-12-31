@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace CompanyEnrichment.Domain.DomainObjects
 {
-    public sealed record EnrichmentData
+    public record EnrichmentData
     {
         public string? LegalName { get; init; }
         public string? Description { get; init; }

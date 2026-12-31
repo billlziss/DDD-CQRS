@@ -8,7 +8,7 @@ namespace DocumentService.Domain.Entities;
 /// Represents the relationship between a user and a property for document access.
 /// Maps to WPOsdUserPropertiesRelations table.
 /// </summary>
-public sealed class UserPropertyRelationship : Entity<UserPropertyRelationshipId>, IAuditable
+public class UserPropertyRelationship : Entity<UserPropertyRelationshipId>, IAuditable
 {
     public int UserId { get; private set; }
     public int PropertyId { get; private set; }

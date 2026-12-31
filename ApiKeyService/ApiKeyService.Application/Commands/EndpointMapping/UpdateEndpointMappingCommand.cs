@@ -6,7 +6,7 @@ namespace ApiKeyService.Application.Commands;
 /// Command to update an endpoint mapping.
 /// Returns Unit (void) per CQRS - use GetEndpointMappings query for updated data.
 /// </summary>
-public sealed record UpdateEndpointMappingCommand(
+public record UpdateEndpointMappingCommand(
     int MappingId,
     List<string> RequiredScopes
 ) : IRequest<Result<Unit>>;

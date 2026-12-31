@@ -6,7 +6,7 @@ using Microsoft.Extensions.Logging;
 
 namespace ApiKeyService.Application.Commands.Handlers;
 
-public sealed class DeleteEndpointMappingCommandHandler : IRequestHandler<DeleteEndpointMappingCommand, Result<Unit>>
+public class DeleteEndpointMappingCommandHandler : IRequestHandler<DeleteEndpointMappingCommand, Result<Unit>>
 {
     private readonly IEndpointScopeMappingRepository _repository;
     private readonly ISaveChanges _saveChanges;

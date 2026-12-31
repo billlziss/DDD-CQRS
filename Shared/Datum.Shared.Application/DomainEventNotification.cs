@@ -11,5 +11,5 @@ namespace Datum.Shared.Application;
 /// - The DomainEventDispatcher will wrap domain events in this notification and publish them
 /// </summary>
 /// <typeparam name="TDomainEvent">The domain event type</typeparam>
-public sealed record DomainEventNotification<TDomainEvent>(TDomainEvent DomainEvent) : INotification
+public record DomainEventNotification<TDomainEvent>(TDomainEvent DomainEvent) : INotification
     where TDomainEvent : Domain.IDomainEvent;

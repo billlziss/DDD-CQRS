@@ -4,6 +4,6 @@ using MediatR;
 
 namespace ApiKeyService.Application.Queries.ScopeAction;
 
-public sealed record GetScopeActionsQuery(
+public record GetScopeActionsQuery(
     bool ActiveOnly = false
 ) : IRequest<Result<List<ScopeActionResponseModel>>>;

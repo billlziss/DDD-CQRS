@@ -13,7 +13,7 @@ namespace ApiKeyService.Domain.Entities;
 /// - Name is required
 /// - Code must be unique (enforced at database level)
 /// </summary>
-public sealed class ScopeResource : AggregateRoot<ScopeResourceId>, IAuditable
+public class ScopeResource : AggregateRoot<ScopeResourceId>, IAuditable
 {
     /// <summary>
     /// Resource code (e.g., "properties", "contacts", "users").

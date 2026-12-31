@@ -19,7 +19,7 @@ namespace ApiKeyService.Infrastructure;
 /// <summary>
 /// Marker class for Infrastructure assembly. Used for MediatR handler registration.
 /// </summary>
-public sealed class InfrastructureAssemblyMarker { }
+public class InfrastructureAssemblyMarker { }
 
 public static class ServiceCollectionExtensions
 {

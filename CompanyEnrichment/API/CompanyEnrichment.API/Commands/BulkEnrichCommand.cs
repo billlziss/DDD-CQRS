@@ -4,5 +4,5 @@ using MediatR;
 
 namespace CompanyEnrichment.API.Commands
 {
-    public sealed record BulkEnrichCommand(IReadOnlyList<Guid> CompanyIds) : IRequest<Result<BulkEnrichResultModel>>;
+    public record BulkEnrichCommand(IReadOnlyList<Guid> CompanyIds) : IRequest<Result<BulkEnrichResultModel>>;
 }

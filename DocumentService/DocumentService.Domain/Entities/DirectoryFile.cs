@@ -8,7 +8,7 @@ namespace DocumentService.Domain.Entities;
 /// Represents a file within a document directory.
 /// Maps to DatumDirectoryFile table.
 /// </summary>
-public sealed class DirectoryFile : Entity<DirectoryFileId>, IAuditable
+public class DirectoryFile : Entity<DirectoryFileId>, IAuditable
 {
     public DirectoryId DirectoryId { get; private set; } = null!;
     public int PropertyId { get; private set; }

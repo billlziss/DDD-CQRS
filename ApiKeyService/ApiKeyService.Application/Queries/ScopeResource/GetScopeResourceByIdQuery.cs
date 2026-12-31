@@ -4,6 +4,6 @@ using MediatR;
 
 namespace ApiKeyService.Application.Queries.ScopeResource;
 
-public sealed record GetScopeResourceByIdQuery(
+public record GetScopeResourceByIdQuery(
     int Id
 ) : IRequest<Result<ScopeResourceResponseModel>>;

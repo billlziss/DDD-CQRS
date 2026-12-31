@@ -7,7 +7,7 @@ using MediatR;
 
 namespace CompanyEnrichment.API.Commands;
 
-public sealed class RefreshEnrichmentCommandHandler : IRequestHandler<RefreshEnrichmentCommand, Result<EnrichmentResultModel>>
+public class RefreshEnrichmentCommandHandler : IRequestHandler<RefreshEnrichmentCommand, Result<EnrichmentResultModel>>
 {
     private readonly ICompanyRepository _repository;
     private readonly IEnrichmentOrchestrator _enrichmentOrchestrator;

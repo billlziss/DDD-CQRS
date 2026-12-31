@@ -4,7 +4,7 @@ namespace AuthService.Application.Models.Auth;
 /// Request model for user login.
 /// This is the DTO that comes from the API layer.
 /// </summary>
-public sealed record LoginRequestModel(
+public record LoginRequestModel(
     string Email,
     string Password,
     string? Fingerprint = null,

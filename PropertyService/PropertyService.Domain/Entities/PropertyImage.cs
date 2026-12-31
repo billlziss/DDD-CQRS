@@ -9,7 +9,7 @@ namespace PropertyService.Domain.Entities;
 /// Represents a property image entity.
 /// A property can have multiple images.
 /// </summary>
-public sealed class PropertyImage : Entity<PropertyImageId>, IAuditable
+public class PropertyImage : Entity<PropertyImageId>, IAuditable
 {
     public PropertyId PropertyId { get; private set; }
     
@@ -90,7 +90,7 @@ public sealed class PropertyImage : Entity<PropertyImageId>, IAuditable
 /// <summary>
 /// Strongly-typed identifier for property images.
 /// </summary>
-public sealed record PropertyImageId : StronglyTypedIntId
+public record PropertyImageId : StronglyTypedIntId
 {
     private PropertyImageId(int value) : base(value) { }
 

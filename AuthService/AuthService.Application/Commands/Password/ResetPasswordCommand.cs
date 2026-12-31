@@ -3,7 +3,7 @@ using MediatR;
 
 namespace AuthService.Application.Commands.Password;
 
-public sealed record ResetPasswordCommand(
+public record ResetPasswordCommand(
     int UserId,
     string Password,
     string ReenterPassword,

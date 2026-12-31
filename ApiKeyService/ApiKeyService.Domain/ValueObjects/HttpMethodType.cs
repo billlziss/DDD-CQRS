@@ -6,7 +6,7 @@ namespace ApiKeyService.Domain.ValueObjects;
 /// <summary>
 /// Value object representing an HTTP method (GET, POST, PUT, DELETE, PATCH).
 /// </summary>
-public sealed class HttpMethodType : ValueObject
+public class HttpMethodType : ValueObject
 {
     public static readonly HttpMethodType Get = new("GET");
     public static readonly HttpMethodType Post = new("POST");

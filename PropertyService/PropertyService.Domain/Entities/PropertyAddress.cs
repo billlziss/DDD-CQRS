@@ -8,7 +8,7 @@ namespace PropertyService.Domain.Entities;
 /// Represents a property address entity.
 /// A property can have multiple addresses.
 /// </summary>
-public sealed class PropertyAddress : Entity<PropertyAddressId>, IAuditable
+public class PropertyAddress : Entity<PropertyAddressId>, IAuditable
 {
     public PropertyId PropertyId { get; private set; }
     

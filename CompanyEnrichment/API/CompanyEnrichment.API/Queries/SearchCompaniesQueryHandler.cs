@@ -4,7 +4,7 @@ using MediatR;
 
 namespace CompanyEnrichment.API.Queries;
 
-public sealed class SearchCompaniesQueryHandler : IRequestHandler<SearchCompaniesQuery, PagedResult<CompanySummary>>
+public class SearchCompaniesQueryHandler : IRequestHandler<SearchCompaniesQuery, PagedResult<CompanySummary>>
 {
     private readonly ICompanyReadRepository _readRepository;
 

@@ -6,7 +6,7 @@ namespace DocumentService.Domain.Events;
 /// <summary>
 /// Domain event raised when a document directory is updated.
 /// </summary>
-public sealed record DocumentDirectoryUpdatedEvent : IDomainEvent
+public record DocumentDirectoryUpdatedEvent : IDomainEvent
 {
     public int DirectoryId { get; init; }
     public int PropertyId { get; init; }

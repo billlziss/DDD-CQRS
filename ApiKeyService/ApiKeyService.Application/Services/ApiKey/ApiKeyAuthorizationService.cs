@@ -5,7 +5,7 @@ using Microsoft.Extensions.Logging;
 
 namespace ApiKeyService.Application.Services;
 
-public sealed class ApiKeyAuthorizationService : IApiKeyAuthorizationService
+public class ApiKeyAuthorizationService : IApiKeyAuthorizationService
 {
     private readonly IApiKeyRepository _repository;
     private readonly ILogger<ApiKeyAuthorizationService> _logger;

@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace CompanyEnrichment.Domain.Exceptions
 {
-    public sealed class CompanyNotFoundException : DomainException
+    public class CompanyNotFoundException : DomainException
     {
         public CompanyId CompanyId { get; }
 

@@ -6,7 +6,7 @@ namespace ApiKeyService.Domain.ValueObjects;
 /// <summary>
 /// Value object representing an API route pattern with optional parameter placeholders.
 /// </summary>
-public sealed class Route : ValueObject
+public class Route : ValueObject
 {
     public const int MaxLength = 500;
 

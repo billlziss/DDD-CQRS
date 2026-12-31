@@ -1,6 +1,6 @@
 namespace ApiKeyService.Application.Models.Scope;
 
-public sealed record ScopeActionResponseModel(
+public record ScopeActionResponseModel(
     int Id,
     string Code,
     string Name,
@@ -9,14 +9,14 @@ public sealed record ScopeActionResponseModel(
     bool IsActive
 );
 
-public sealed record CreateScopeActionRequestModel(
+public record CreateScopeActionRequestModel(
     string Code,
     string Name,
     string? Description = null,
     int DisplayOrder = 0
 );
 
-public sealed record UpdateScopeActionRequestModel(
+public record UpdateScopeActionRequestModel(
     string Name,
     string? Description,
     int DisplayOrder

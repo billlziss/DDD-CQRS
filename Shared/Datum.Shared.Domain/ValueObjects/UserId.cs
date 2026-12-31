@@ -5,7 +5,7 @@ namespace Datum.Shared.Domain.ValueObjects;
 /// <summary>
 /// Strongly-typed identifier for users across all microservices.
 /// </summary>
-public sealed record UserId : StronglyTypedIntId
+public record UserId : StronglyTypedIntId
 {
     private UserId(int value) : base(value)
     {

@@ -1,5 +1,5 @@
 ﻿namespace CompanyEnrichment.API.Models
 {
-    public sealed record AddressModel(
+    public record AddressModel(
         string? Street, string? City, string? State, string? PostalCode, string? Country);
 }

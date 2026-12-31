@@ -8,7 +8,7 @@ namespace PropertyService.Domain.Entities;
 /// Represents a property page view tracking record.
 /// Maps to the OeplPropertyTracker table in datum_api database.
 /// </summary>
-public sealed class PropertyPageView : Entity<PropertyPageViewId>, IAuditable
+public class PropertyPageView : Entity<PropertyPageViewId>, IAuditable
 {
     public int PropertyId { get; private set; }
     public int? UserId { get; private set; }
@@ -45,7 +45,7 @@ public sealed class PropertyPageView : Entity<PropertyPageViewId>, IAuditable
 /// <summary>
 /// Strongly-typed identifier for PropertyPageView.
 /// </summary>
-public sealed record PropertyPageViewId : StronglyTypedIntId
+public record PropertyPageViewId : StronglyTypedIntId
 {
     private PropertyPageViewId(int value) : base(value) { }
 

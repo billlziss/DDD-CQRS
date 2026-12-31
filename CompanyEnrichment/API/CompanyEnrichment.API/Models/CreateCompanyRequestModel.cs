@@ -2,7 +2,7 @@
 
 namespace CompanyEnrichment.API.Models
 {
-    public sealed record CreateCompanyRequestModel
+    public record CreateCompanyRequestModel
     {
         [Required, StringLength(500, MinimumLength = 1)]
         public string Name { get; init; } = string.Empty;

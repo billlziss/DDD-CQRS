@@ -6,7 +6,7 @@ namespace PropertyService.Domain.ValueObjects;
 /// <summary>
 /// Strongly-typed identifier for property addresses.
 /// </summary>
-public sealed record PropertyAddressId : StronglyTypedIntId
+public record PropertyAddressId : StronglyTypedIntId
 {
     private PropertyAddressId(int value) : base(value) { }
 

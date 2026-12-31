@@ -14,7 +14,7 @@ namespace ApiKeyService.Domain.Entities;
 /// - ScopeString is computed from Action.Code:Resource.Code
 /// - Wildcard scopes (e.g., "admin:*") have IsWildcard = true
 /// </summary>
-public sealed class ScopeDefinition : AggregateRoot<ScopeDefinitionId>, IAuditable
+public class ScopeDefinition : AggregateRoot<ScopeDefinitionId>, IAuditable
 {
     /// <summary>
     /// Foreign key to ScopeAction.

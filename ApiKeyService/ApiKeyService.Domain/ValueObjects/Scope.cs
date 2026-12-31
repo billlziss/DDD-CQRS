@@ -7,7 +7,7 @@ namespace ApiKeyService.Domain.ValueObjects;
 /// Value object representing a scope (permission) in the format "action:resource".
 /// Examples: "read:properties", "write:users", "admin:*"
 /// </summary>
-public sealed class Scope : ValueObject
+public class Scope : ValueObject
 {
     public const int MaxLength = 100;
     public const char Separator = ':';

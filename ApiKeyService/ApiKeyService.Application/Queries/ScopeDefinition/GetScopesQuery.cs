@@ -3,5 +3,5 @@ using MediatR;
 
 namespace ApiKeyService.Application.Queries;
 
-public sealed record GetScopesQuery() : IRequest<Result<List<ScopeDefinitionResponseModel>>>;
+public record GetScopesQuery() : IRequest<Result<List<ScopeDefinitionResponseModel>>>;
 

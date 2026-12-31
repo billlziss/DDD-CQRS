@@ -9,7 +9,7 @@ namespace PropertyService.Domain.Entities;
 /// Represents physical details for a property.
 /// A property can have multiple physical details (one per address).
 /// </summary>
-public sealed class PropertyPhysicalDetails : Entity<PropertyPhysicalDetailsId>, IAuditable
+public class PropertyPhysicalDetails : Entity<PropertyPhysicalDetailsId>, IAuditable
 {
     public PropertyId PropertyId { get; private set; }
     public PropertyAddressId? PropertyAddressId { get; private set; }
@@ -201,7 +201,7 @@ public sealed class PropertyPhysicalDetails : Entity<PropertyPhysicalDetailsId>,
 /// <summary>
 /// Strongly-typed identifier for property physical details.
 /// </summary>
-public sealed record PropertyPhysicalDetailsId : StronglyTypedIntId
+public record PropertyPhysicalDetailsId : StronglyTypedIntId
 {
     private PropertyPhysicalDetailsId(int value) : base(value) { }
 
