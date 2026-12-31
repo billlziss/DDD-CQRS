@@ -28,4 +28,7 @@
     <Project Path="Tests/Proxies.Tests/CompanyEnrichment.Proxies.DataScout/CompanyEnrichment.Proxies.DataScout.Tests.csproj" Id="47d40f84-f86a-4308-af9a-60b004c267ab" />
     <Project Path="Tests/Proxies.Tests/CompanyEnrichment.Proxies.GoogleMaps.Tests/CompanyEnrichment.Proxies.GoogleMaps.Tests.csproj" Id="7e7066c6-2559-49c0-a43f-8095f0329ca8" />
   </Folder>
+  <Folder Name="/Tests/Validation.Tests/">
+    <Project Path="Tests/Validation.Tests/CompanyEnrichment.Validation.Tests/CompanyEnrichment.Validation.Tests.csproj" />
+  </Folder>
 </Solution>

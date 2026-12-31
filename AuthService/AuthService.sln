@@ -31,6 +31,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.KeyVault", "..
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.Behaviors", "..\Shared\Datum.Shared.Behaviors\Datum.Shared.Behaviors.csproj", "{5CD58A89-E85C-47C3-B727-6FD646EC2425}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuthService.Validation.Tests", "ValidationTests\AuthService.Validation.Tests.csproj", "{CA09C591-D125-4FFB-9047-716116E6EF4F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -197,6 +199,18 @@ Global
 		{5CD58A89-E85C-47C3-B727-6FD646EC2425}.Release|x64.Build.0 = Release|Any CPU
 		{5CD58A89-E85C-47C3-B727-6FD646EC2425}.Release|x86.ActiveCfg = Release|Any CPU
 		{5CD58A89-E85C-47C3-B727-6FD646EC2425}.Release|x86.Build.0 = Release|Any CPU
+		{CA09C591-D125-4FFB-9047-716116E6EF4F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CA09C591-D125-4FFB-9047-716116E6EF4F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CA09C591-D125-4FFB-9047-716116E6EF4F}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{CA09C591-D125-4FFB-9047-716116E6EF4F}.Debug|x64.Build.0 = Debug|Any CPU
+		{CA09C591-D125-4FFB-9047-716116E6EF4F}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{CA09C591-D125-4FFB-9047-716116E6EF4F}.Debug|x86.Build.0 = Debug|Any CPU
+		{CA09C591-D125-4FFB-9047-716116E6EF4F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CA09C591-D125-4FFB-9047-716116E6EF4F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CA09C591-D125-4FFB-9047-716116E6EF4F}.Release|x64.ActiveCfg = Release|Any CPU
+		{CA09C591-D125-4FFB-9047-716116E6EF4F}.Release|x64.Build.0 = Release|Any CPU
+		{CA09C591-D125-4FFB-9047-716116E6EF4F}.Release|x86.ActiveCfg = Release|Any CPU
+		{CA09C591-D125-4FFB-9047-716116E6EF4F}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
