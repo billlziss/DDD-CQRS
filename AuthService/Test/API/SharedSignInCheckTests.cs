@@ -114,7 +114,7 @@ public class SharedSignInCheckTests : IAsyncLifetime
         User = new UserInfo { Id = 1, Email = "someone@example.com", Roles = [role] }
     };
 
-    private sealed class ScopesAsKeyValidator : IApiKeyValidator
+    private class ScopesAsKeyValidator : IApiKeyValidator
     {
         public Task<ApiKeyValidationResult> ValidateAsync(string apiKey, CancellationToken cancellationToken = default) =>
             Task.FromResult(apiKey == "invalid"

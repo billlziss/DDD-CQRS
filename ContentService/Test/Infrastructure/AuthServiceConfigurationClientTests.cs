@@ -38,7 +38,7 @@ public class AuthServiceConfigurationClientTests
         authService.Request.Headers.GetValues("X-Site-URL").Should().Equal("https://demo.example.com");
     }
 
-    private sealed class FakeAuthService : HttpMessageHandler
+    private class FakeAuthService : HttpMessageHandler
     {
         public HttpRequestMessage? Request { get; private set; }
 

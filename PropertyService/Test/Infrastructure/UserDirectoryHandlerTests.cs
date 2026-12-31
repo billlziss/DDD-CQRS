@@ -34,7 +34,7 @@ public class UserDirectoryHandlerTests
         return inner.Request!;
     }
 
-    private sealed class Recorder : HttpMessageHandler
+    private class Recorder : HttpMessageHandler
     {
         public HttpRequestMessage? Request { get; private set; }
 

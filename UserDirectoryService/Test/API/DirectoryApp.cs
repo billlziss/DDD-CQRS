@@ -16,7 +16,7 @@ namespace UserDirectoryService.Tests.API;
 /// The real API setup and pipeline, with stand-ins for the database, AuthService and ApiKeyService.
 /// An API key is a comma-separated list of the scopes it holds.
 /// </summary>
-public sealed class DirectoryApp : IAsyncDisposable
+public class DirectoryApp : IAsyncDisposable
 {
     private readonly WebApplication _app;
 
@@ -55,7 +55,7 @@ public sealed class DirectoryApp : IAsyncDisposable
     public static string Token(string role, int configurationId = 1, bool superAuthorized = false) =>
         $"Bearer {role}|{configurationId}|{superAuthorized}";
 
-    private sealed class UserAsTokenAuthService : HttpMessageHandler
+    private class UserAsTokenAuthService : HttpMessageHandler
     {
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
         {
@@ -79,7 +79,7 @@ public sealed class DirectoryApp : IAsyncDisposable
         }
     }
 
-    private sealed class ScopesAsKeyValidator : IApiKeyValidator
+    private class ScopesAsKeyValidator : IApiKeyValidator
     {
         public Task<ApiKeyValidationResult> ValidateAsync(string apiKey, CancellationToken cancellationToken = default) =>
             Task.FromResult(ApiKeyValidationResult.Success(1, "1", apiKey.Split(',')));
