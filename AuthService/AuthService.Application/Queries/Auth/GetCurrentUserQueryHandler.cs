@@ -3,29 +3,34 @@ using AuthService.Application.Models;
 using AuthService.Application.Services;
 using AuthService.Domain.Interfaces;
 using AuthService.Domain.ValueObjects;
-using MediatR;
+using FluentValidation;
 using Microsoft.AspNetCore.Http;
 
 namespace AuthService.Application.Queries.Handlers;
 
-public class GetCurrentUserQueryHandler : IRequestHandler<GetCurrentUserQuery, AuthResult<UserInfo>>
+public class GetCurrentUserQueryHandler
 {
+    private readonly IValidator<GetCurrentUserQuery> _validator;
     private readonly ITokenService _tokenService;
     private readonly IUserRepository _userRepository;
     private readonly IHttpContextAccessor _httpContextAccessor;
 
     public GetCurrentUserQueryHandler(
+        IValidator<GetCurrentUserQuery> validator,
         ITokenService tokenService,
         IUserRepository userRepository,
         IHttpContextAccessor httpContextAccessor)
     {
+        _validator = validator;
         _tokenService = tokenService;
         _userRepository = userRepository;
         _httpContextAccessor = httpContextAccessor;
     }
 
-    public async Task<AuthResult<UserInfo>> Handle(GetCurrentUserQuery request, CancellationToken cancellationToken)
+    public virtual async Task<AuthResult<UserInfo>> HandleAsync(GetCurrentUserQuery request, CancellationToken cancellationToken)
     {
+        await _validator.ValidateAndThrowAsync(request, cancellationToken);
+
         // Extract token from Authorization header (business logic belongs in handler, not controller)
         var httpContext = _httpContextAccessor.HttpContext;
         if (httpContext == null)

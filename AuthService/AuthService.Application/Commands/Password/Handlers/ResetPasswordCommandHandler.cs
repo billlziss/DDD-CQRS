@@ -2,12 +2,11 @@ using AuthService.Application.Models.Password;
 using AuthService.Application.Services;
 using AuthService.Domain.Interfaces;
 using AuthService.Domain.ValueObjects;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace AuthService.Application.Commands.Password.Handlers;
 
-public class ResetPasswordCommandHandler : IRequestHandler<ResetPasswordCommand, PasswordResponse>
+public class ResetPasswordCommandHandler
 {
     private readonly IUserRepository _userRepository;
     private readonly IUserVerificationRepository _userVerificationRepository;
@@ -35,7 +34,7 @@ public class ResetPasswordCommandHandler : IRequestHandler<ResetPasswordCommand,
         _logger = logger;
     }
 
-    public async Task<PasswordResponse> Handle(ResetPasswordCommand request, CancellationToken ct)
+    public virtual async Task<PasswordResponse> HandleAsync(ResetPasswordCommand request, CancellationToken ct)
     {
         if (request.UserId <= 0 || string.IsNullOrWhiteSpace(request.Password) || string.IsNullOrWhiteSpace(request.ReenterPassword))
         {

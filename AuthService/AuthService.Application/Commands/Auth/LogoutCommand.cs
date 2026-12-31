@@ -1,5 +1,4 @@
 using AuthService.Application.Models;
-using MediatR;
 
 namespace AuthService.Application.Commands;
 
@@ -8,7 +7,7 @@ namespace AuthService.Application.Commands;
 /// Returns Unit (void) per CQRS.
 /// UserId is extracted from JWT claims by the handler.
 /// </summary>
-public class LogoutCommand : IRequest<AuthResult<Unit>>
+public class LogoutCommand
 {
     public string? Fingerprint { get; set; }
     public string? ApiContext { get; set; }

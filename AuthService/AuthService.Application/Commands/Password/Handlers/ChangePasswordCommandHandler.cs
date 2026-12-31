@@ -4,13 +4,12 @@ using AuthService.Application.Models.Password;
 using AuthService.Application.Services;
 using AuthService.Domain.Interfaces;
 using AuthService.Domain.ValueObjects;
-using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 
 namespace AuthService.Application.Commands.Password.Handlers;
 
-public class ChangePasswordCommandHandler : IRequestHandler<ChangePasswordCommand, PasswordResponse>
+public class ChangePasswordCommandHandler
 {
     private readonly IUserRepository _userRepository;
     private readonly IPasswordService _passwordService;
@@ -29,7 +28,7 @@ public class ChangePasswordCommandHandler : IRequestHandler<ChangePasswordComman
         _logger = logger;
     }
 
-    public async Task<PasswordResponse> Handle(ChangePasswordCommand request, CancellationToken ct)
+    public virtual async Task<PasswordResponse> HandleAsync(ChangePasswordCommand request, CancellationToken ct)
     {
         if (string.IsNullOrWhiteSpace(request.CurrentPassword)
             || string.IsNullOrWhiteSpace(request.NewPassword)

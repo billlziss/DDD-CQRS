@@ -7,7 +7,9 @@ using AuthService.Application.Models.Auth;
 using AuthService.Application.Models.Password;
 using AuthService.Application.Queries;
 using Datum.Shared.Api;
-using MediatR;
+using AuthService.Application.Commands.Handlers;
+using AuthService.Application.Commands.Password.Handlers;
+using AuthService.Application.Queries.Handlers;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -17,12 +19,56 @@ namespace AuthService.API.Controllers;
 [Route("api/v1")]
 public class AuthController : DatumControllerBase
 {
-    private readonly IMediator _mediator;
+    private readonly RegisterCommandHandler _register;
+    private readonly LoginCommandHandler _login;
+    private readonly RefreshTokenCommandHandler _refreshToken;
+    private readonly LogoutCommandHandler _logout;
+    private readonly ValidateTokenQueryHandler _validateToken;
+    private readonly GetCurrentUserQueryHandler _getCurrentUser;
+    private readonly ResendMobileOtpCommandHandler _resendMobileOtp;
+    private readonly VerifyMobileOtpCommandHandler _verifyMobileOtp;
+    private readonly ResendEmailOtpCommandHandler _resendEmailOtp;
+    private readonly VerifyEmailOtpCommandHandler _verifyEmailOtp;
+    private readonly ForgotPasswordCommandHandler _forgotPassword;
+    private readonly VerifyOneTimePasswordCommandHandler _verifyOneTimePassword;
+    private readonly ResendOneTimePasswordCommandHandler _resendOneTimePassword;
+    private readonly ResetPasswordCommandHandler _resetPassword;
+    private readonly ChangePasswordCommandHandler _changePassword;
     private readonly ILogger<AuthController> _logger;
 
-    public AuthController(IMediator mediator, ILogger<AuthController> logger)
+    public AuthController(
+        RegisterCommandHandler register,
+        LoginCommandHandler login,
+        RefreshTokenCommandHandler refreshToken,
+        LogoutCommandHandler logout,
+        ValidateTokenQueryHandler validateToken,
+        GetCurrentUserQueryHandler getCurrentUser,
+        ResendMobileOtpCommandHandler resendMobileOtp,
+        VerifyMobileOtpCommandHandler verifyMobileOtp,
+        ResendEmailOtpCommandHandler resendEmailOtp,
+        VerifyEmailOtpCommandHandler verifyEmailOtp,
+        ForgotPasswordCommandHandler forgotPassword,
+        VerifyOneTimePasswordCommandHandler verifyOneTimePassword,
+        ResendOneTimePasswordCommandHandler resendOneTimePassword,
+        ResetPasswordCommandHandler resetPassword,
+        ChangePasswordCommandHandler changePassword,
+        ILogger<AuthController> logger)
     {
-        _mediator = mediator;
+        _register = register;
+        _login = login;
+        _refreshToken = refreshToken;
+        _logout = logout;
+        _validateToken = validateToken;
+        _getCurrentUser = getCurrentUser;
+        _resendMobileOtp = resendMobileOtp;
+        _verifyMobileOtp = verifyMobileOtp;
+        _resendEmailOtp = resendEmailOtp;
+        _verifyEmailOtp = verifyEmailOtp;
+        _forgotPassword = forgotPassword;
+        _verifyOneTimePassword = verifyOneTimePassword;
+        _resendOneTimePassword = resendOneTimePassword;
+        _resetPassword = resetPassword;
+        _changePassword = changePassword;
         _logger = logger;
     }
 
@@ -45,7 +91,7 @@ public class AuthController : DatumControllerBase
             IsParentSiteUser = request.IsParentSiteUser
         };
 
-        var result = await _mediator.Send(command, ct);
+        var result = await _register.HandleAsync(command, ct);
         
         // Convert AuthResult<T> to standard HTTP response
         if (!result.Success)
@@ -74,7 +120,7 @@ public class AuthController : DatumControllerBase
             IsSocialLogin = request.IsSocialLogin
         };
 
-        var result = await _mediator.Send(command, ct);
+        var result = await _login.HandleAsync(command, ct);
         
         // Convert AuthResult<T> to standard HTTP response
         // Note: AuthResult<T> has Success, Data, Error, StatusCode properties
@@ -101,7 +147,7 @@ public class AuthController : DatumControllerBase
             Fingerprint = request.Fingerprint
         };
 
-        var result = await _mediator.Send(command, ct);
+        var result = await _refreshToken.HandleAsync(command, ct);
 
         if (!result.Success)
         {
@@ -126,7 +172,7 @@ public class AuthController : DatumControllerBase
             ApiContext = apiContext
         };
 
-        var result = await _mediator.Send(command, ct);
+        var result = await _logout.HandleAsync(command, ct);
 
         if (!result.Success)
         {
@@ -149,7 +195,7 @@ public class AuthController : DatumControllerBase
             AccessToken = request.AccessToken
         };
 
-        var result = await _mediator.Send(query, ct);
+        var result = await _validateToken.HandleAsync(query, ct);
 
         if (!result.IsValid)
         {
@@ -169,7 +215,7 @@ public class AuthController : DatumControllerBase
     {
         // Create empty query - handler will extract token from HttpContext
         var query = new GetCurrentUserQuery();
-        var result = await _mediator.Send(query, ct);
+        var result = await _getCurrentUser.HandleAsync(query, ct);
 
         if (!result.Success)
         {
@@ -204,7 +250,7 @@ public class AuthController : DatumControllerBase
     [AllowAnonymous]
     public async Task<IActionResult> ResendMobileOtp([FromBody] ResendMobileOtpRequestModel request, CancellationToken ct)
     {
-        var result = await _mediator.Send(new ResendMobileOtpCommand(
+        var result = await _resendMobileOtp.HandleAsync(new ResendMobileOtpCommand(
             request.user_id,
             request.mobile_phone,
             request.user_ip,
@@ -221,7 +267,7 @@ public class AuthController : DatumControllerBase
     [AllowAnonymous]
     public async Task<IActionResult> VerifyMobileOtp([FromBody] VerifyMobileOtpRequestModel request, CancellationToken ct)
     {
-        var result = await _mediator.Send(new VerifyMobileOtpCommand(
+        var result = await _verifyMobileOtp.HandleAsync(new VerifyMobileOtpCommand(
             request.user_id,
             request.otp,
             request.user_ip,
@@ -238,7 +284,7 @@ public class AuthController : DatumControllerBase
     [AllowAnonymous]
     public async Task<IActionResult> ResendEmailOtp([FromBody] ResendEmailOtpRequestModel request, CancellationToken ct)
     {
-        var result = await _mediator.Send(new ResendEmailOtpCommand(
+        var result = await _resendEmailOtp.HandleAsync(new ResendEmailOtpCommand(
             request.user_id,
             request.email,
             request.user_ip,
@@ -254,7 +300,7 @@ public class AuthController : DatumControllerBase
     [AllowAnonymous]
     public async Task<IActionResult> VerifyEmailOtp([FromBody] VerifyEmailOtpRequestModel request, CancellationToken ct)
     {
-        var result = await _mediator.Send(new VerifyEmailOtpCommand(
+        var result = await _verifyEmailOtp.HandleAsync(new VerifyEmailOtpCommand(
             request.user_id,
             request.email,
             request.otp,
@@ -271,7 +317,7 @@ public class AuthController : DatumControllerBase
     [AllowAnonymous]
     public async Task<IActionResult> ForgotPassword([FromBody] ForgotPasswordRequestModel request, CancellationToken ct)
     {
-        var result = await _mediator.Send(new ForgotPasswordCommand(request.email), ct);
+        var result = await _forgotPassword.HandleAsync(new ForgotPasswordCommand(request.email), ct);
         return StatusCode(result.HttpStatusCode, result);
     }
 
@@ -282,7 +328,7 @@ public class AuthController : DatumControllerBase
     [AllowAnonymous]
     public async Task<IActionResult> VerifyOneTimePassword([FromBody] VerifyOneTimePasswordRequestModel request, CancellationToken ct)
     {
-        var result = await _mediator.Send(new VerifyOneTimePasswordCommand(request.user_id, request.onetime_password), ct);
+        var result = await _verifyOneTimePassword.HandleAsync(new VerifyOneTimePasswordCommand(request.user_id, request.onetime_password), ct);
         return StatusCode(result.HttpStatusCode, result);
     }
 
@@ -293,7 +339,7 @@ public class AuthController : DatumControllerBase
     [AllowAnonymous]
     public async Task<IActionResult> ResendOneTimePassword([FromBody] ResendOneTimePasswordRequestModel request, CancellationToken ct)
     {
-        var result = await _mediator.Send(new ResendOneTimePasswordCommand(request.user_id), ct);
+        var result = await _resendOneTimePassword.HandleAsync(new ResendOneTimePasswordCommand(request.user_id), ct);
         return StatusCode(result.HttpStatusCode, result);
     }
 
@@ -304,7 +350,7 @@ public class AuthController : DatumControllerBase
     [AllowAnonymous]
     public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordRequestModel request, CancellationToken ct)
     {
-        var result = await _mediator.Send(new ResetPasswordCommand(
+        var result = await _resetPassword.HandleAsync(new ResetPasswordCommand(
             request.user_id,
             request.password,
             request.reenter_password,
@@ -322,7 +368,7 @@ public class AuthController : DatumControllerBase
     [Authorize]
     public async Task<IActionResult> ChangePassword([FromBody] ChangePasswordRequestModel request, CancellationToken ct)
     {
-        var result = await _mediator.Send(new ChangePasswordCommand(
+        var result = await _changePassword.HandleAsync(new ChangePasswordCommand(
             request.current_password,
             request.new_password,
             request.reenter_password), ct);

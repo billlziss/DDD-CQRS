@@ -1,20 +1,24 @@
 using AuthService.Application.Models;
 using AuthService.Application.Services;
-using MediatR;
+using FluentValidation;
 
 namespace AuthService.Application.Commands.Handlers;
 
-public class RefreshTokenCommandHandler : IRequestHandler<RefreshTokenCommand, AuthResult<TokenCreatedResult>>
+public class RefreshTokenCommandHandler
 {
+    private readonly IValidator<RefreshTokenCommand> _validator;
     private readonly ITokenService _tokenService;
 
-    public RefreshTokenCommandHandler(ITokenService tokenService)
+    public RefreshTokenCommandHandler(IValidator<RefreshTokenCommand> validator, ITokenService tokenService)
     {
+        _validator = validator;
         _tokenService = tokenService;
     }
 
-    public async Task<AuthResult<TokenCreatedResult>> Handle(RefreshTokenCommand request, CancellationToken cancellationToken)
+    public virtual async Task<AuthResult<TokenCreatedResult>> HandleAsync(RefreshTokenCommand request, CancellationToken cancellationToken)
     {
+        await _validator.ValidateAndThrowAsync(request, cancellationToken);
+
         return await _tokenService.RefreshTokensAsync(request.RefreshToken, request.AccessToken, request.Fingerprint);
     }
 }

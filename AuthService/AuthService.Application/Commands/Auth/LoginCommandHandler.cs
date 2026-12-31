@@ -5,13 +5,14 @@ using AuthService.Application.Services;
 using AuthService.Domain.Entities;
 using AuthService.Domain.Interfaces;
 using AuthService.Domain.ValueObjects;
-using MediatR;
+using FluentValidation;
 using Microsoft.Extensions.Logging;
 
 namespace AuthService.Application.Commands.Handlers;
 
-public class LoginCommandHandler : IRequestHandler<LoginCommand, AuthResult<LoginResponseModel>>
+public class LoginCommandHandler
 {
+    private readonly IValidator<LoginCommand> _validator;
     private readonly IUserRepository _userRepository;
     private readonly ITokenService _tokenService;
     private readonly IPasswordService _passwordService;
@@ -19,12 +20,14 @@ public class LoginCommandHandler : IRequestHandler<LoginCommand, AuthResult<Logi
     private readonly ILogger<LoginCommandHandler> _logger;
 
     public LoginCommandHandler(
+        IValidator<LoginCommand> validator,
         IUserRepository userRepository,
         ITokenService tokenService,
         IPasswordService passwordService,
         ITenantResolutionService tenantResolutionService,
         ILogger<LoginCommandHandler> logger)
     {
+        _validator = validator;
         _userRepository = userRepository;
         _tokenService = tokenService;
         _passwordService = passwordService;
@@ -32,8 +35,10 @@ public class LoginCommandHandler : IRequestHandler<LoginCommand, AuthResult<Logi
         _logger = logger;
     }
 
-    public async Task<AuthResult<LoginResponseModel>> Handle(LoginCommand request, CancellationToken cancellationToken)
+    public virtual async Task<AuthResult<LoginResponseModel>> HandleAsync(LoginCommand request, CancellationToken cancellationToken)
     {
+        await _validator.ValidateAndThrowAsync(request, cancellationToken);
+
         // Validate fingerprint format if provided
         if (!AuthToken.IsValidFingerprintFormat(request.Fingerprint))
         {

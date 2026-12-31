@@ -3,23 +3,27 @@ using AuthService.Application.Models;
 using AuthService.Application.Services;
 using AuthService.Domain.Interfaces;
 using AuthService.Domain.ValueObjects;
-using MediatR;
+using FluentValidation;
 
 namespace AuthService.Application.Queries.Handlers;
 
-public class ValidateTokenQueryHandler : IRequestHandler<ValidateTokenQuery, ValidateTokenResponse>
+public class ValidateTokenQueryHandler
 {
+    private readonly IValidator<ValidateTokenQuery> _validator;
     private readonly ITokenService _tokenService;
     private readonly IUserRepository _userRepository;
 
-    public ValidateTokenQueryHandler(ITokenService tokenService, IUserRepository userRepository)
+    public ValidateTokenQueryHandler(IValidator<ValidateTokenQuery> validator, ITokenService tokenService, IUserRepository userRepository)
     {
+        _validator = validator;
         _tokenService = tokenService;
         _userRepository = userRepository;
     }
 
-    public async Task<ValidateTokenResponse> Handle(ValidateTokenQuery request, CancellationToken cancellationToken)
+    public virtual async Task<ValidateTokenResponse> HandleAsync(ValidateTokenQuery request, CancellationToken cancellationToken)
     {
+        await _validator.ValidateAndThrowAsync(request, cancellationToken);
+
         // First validate the token (checks signature, expiration, blacklist)
         var validationResult = await _tokenService.ValidateTokenAsync(request.AccessToken);
         

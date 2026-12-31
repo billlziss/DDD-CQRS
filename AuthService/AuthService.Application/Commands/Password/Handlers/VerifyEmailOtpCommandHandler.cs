@@ -1,12 +1,11 @@
 using AuthService.Application.Models.Password;
 using AuthService.Domain.Interfaces;
 using AuthService.Domain.ValueObjects;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace AuthService.Application.Commands.Password.Handlers;
 
-public class VerifyEmailOtpCommandHandler : IRequestHandler<VerifyEmailOtpCommand, PasswordResponse>
+public class VerifyEmailOtpCommandHandler
 {
     private readonly IUserRepository _userRepository;
     private readonly IUserVerificationRepository _userVerificationRepository;
@@ -28,7 +27,7 @@ public class VerifyEmailOtpCommandHandler : IRequestHandler<VerifyEmailOtpComman
         _logger = logger;
     }
 
-    public async Task<PasswordResponse> Handle(VerifyEmailOtpCommand request, CancellationToken ct)
+    public virtual async Task<PasswordResponse> HandleAsync(VerifyEmailOtpCommand request, CancellationToken ct)
     {
         if (request.UserId <= 0 || string.IsNullOrWhiteSpace(request.Email) || string.IsNullOrWhiteSpace(request.Otp))
         {

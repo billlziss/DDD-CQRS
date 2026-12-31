@@ -127,7 +127,7 @@ public class PasswordResetTests
         var result = await new ChangePasswordCommandHandler(
                 _users.Object, _passwords.Object, new HttpContextAccessor { HttpContext = context },
                 NullLogger<ChangePasswordCommandHandler>.Instance)
-            .Handle(new ChangePasswordCommand("old", "new", "new"), CancellationToken.None);
+            .HandleAsync(new ChangePasswordCommand("old", "new", "new"), CancellationToken.None);
 
         result.Status.Should().Be("success");
         JsonSerializer.Serialize(result.Data).Should().NotContain("new-hash");
@@ -137,24 +137,24 @@ public class PasswordResetTests
         new ForgotPasswordCommandHandler(
                 _users.Object, _resets.Object, Mock.Of<ITenantResolutionService>(), new HttpContextAccessor(),
                 Mock.Of<INotificationSender>(), NullLogger<ForgotPasswordCommandHandler>.Instance)
-            .Handle(new ForgotPasswordCommand(Email), CancellationToken.None);
+            .HandleAsync(new ForgotPasswordCommand(Email), CancellationToken.None);
 
     private Task<PasswordResponse> ResendAsync() =>
         new ResendOneTimePasswordCommandHandler(
                 _users.Object, _resets.Object, Mock.Of<ITenantResolutionService>(), new HttpContextAccessor(),
                 Mock.Of<INotificationSender>(), NullLogger<ResendOneTimePasswordCommandHandler>.Instance)
-            .Handle(new ResendOneTimePasswordCommand(UserId), CancellationToken.None);
+            .HandleAsync(new ResendOneTimePasswordCommand(UserId), CancellationToken.None);
 
     private Task<PasswordResponse> VerifyAsync(string oneTimePassword) =>
         new VerifyOneTimePasswordCommandHandler(
                 _users.Object, _resets.Object, NullLogger<VerifyOneTimePasswordCommandHandler>.Instance)
-            .Handle(new VerifyOneTimePasswordCommand(UserId, oneTimePassword), CancellationToken.None);
+            .HandleAsync(new VerifyOneTimePasswordCommand(UserId, oneTimePassword), CancellationToken.None);
 
     private Task<PasswordResponse> ResetAsync(string? token) =>
         new ResetPasswordCommandHandler(
                 _users.Object, Mock.Of<IUserVerificationRepository>(), Mock.Of<IUserContactMappingRepository>(),
                 _resets.Object, _passwords.Object, _tokens.Object, NullLogger<ResetPasswordCommandHandler>.Instance)
-            .Handle(new ResetPasswordCommand(UserId, "new", "new", token, null, null), CancellationToken.None);
+            .HandleAsync(new ResetPasswordCommand(UserId, "new", "new", token, null, null), CancellationToken.None);
 
     private static string TokenOf(PasswordResponse response) =>
         JsonSerializer.SerializeToElement(response.Data).GetProperty("reset_token").GetString()!;

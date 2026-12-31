@@ -3,12 +3,11 @@ using AuthService.Application.Services;
 using AuthService.Domain.Entities;
 using AuthService.Domain.Interfaces;
 using AuthService.Domain.ValueObjects;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace AuthService.Application.Commands.Password.Handlers;
 
-public class ResendMobileOtpCommandHandler : IRequestHandler<ResendMobileOtpCommand, PasswordResponse>
+public class ResendMobileOtpCommandHandler
 {
     private readonly IUserRepository _userRepository;
     private readonly IOtpRepository _otpRepository;
@@ -33,7 +32,7 @@ public class ResendMobileOtpCommandHandler : IRequestHandler<ResendMobileOtpComm
         _logger = logger;
     }
 
-    public async Task<PasswordResponse> Handle(ResendMobileOtpCommand request, CancellationToken ct)
+    public virtual async Task<PasswordResponse> HandleAsync(ResendMobileOtpCommand request, CancellationToken ct)
     {
         if (request.UserId <= 0 || string.IsNullOrWhiteSpace(request.MobilePhone))
         {
