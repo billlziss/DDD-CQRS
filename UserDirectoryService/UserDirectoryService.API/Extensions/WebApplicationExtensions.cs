@@ -42,6 +42,8 @@ public static class WebApplicationExtensions
         }
 
         app.UseCors("AllowDatumApis");
+        app.UseAuthentication();
+        app.UseAuthorization();
 
         app.MapHealthChecks("/health");
         app.MapControllers();

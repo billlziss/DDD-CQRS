@@ -32,4 +32,22 @@ public class AgentDto
     public string? Country { get; set; }
     public string? WorkPhone { get; set; }
     public string? MobilePhone { get; set; }
+
+    /// <summary>
+    /// The same agent without email, phone numbers and street address. City, state and country stay.
+    /// The username goes too when it is an email address, as it is for accounts created by sign-up.
+    /// </summary>
+    public AgentDto WithoutContactDetails()
+    {
+        var copy = (AgentDto)MemberwiseClone();
+        copy.Email = null;
+        copy.Username = Username?.Contains('@') == true ? null : Username;
+        copy.Street = null;
+        copy.Suite = null;
+        copy.ZipCode = null;
+        copy.Address = null;
+        copy.WorkPhone = null;
+        copy.MobilePhone = null;
+        return copy;
+    }
 }

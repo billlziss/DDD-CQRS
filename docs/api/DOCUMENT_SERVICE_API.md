@@ -33,7 +33,7 @@ These endpoints are publicly accessible for maintenance operations.
 
 ## Important Notes
 
-1. **JWT Token Validation**: All JWT tokens are validated against AuthService's `/api/auth/validate` endpoint.
+1. **JWT Token Validation**: All JWT tokens are validated against AuthService's `/api/v1/auth/validate` endpoint.
 
 2. **Token Format**: Use `Authorization: Bearer <token>` header format.
 

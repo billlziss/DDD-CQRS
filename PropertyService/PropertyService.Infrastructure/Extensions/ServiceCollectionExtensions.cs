@@ -113,6 +113,9 @@ public static class ServiceCollectionExtensions
             client.Timeout = TimeSpan.FromSeconds(30);
         })
         .AddHttpMessageHandler<PropertyService.Infrastructure.Http.CorrelationIdDelegatingHandler>()
+        .AddHttpMessageHandler(() => new PropertyService.Infrastructure.Http.UserDirectoryHandler(
+            configuration["Microservices:UserDirectoryService:BaseUrl"],
+            configuration["Microservices:UserDirectoryService:ApiKey"]))
         .AddStandardResilienceHandler();
         
         return services;
