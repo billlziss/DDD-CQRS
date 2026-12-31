@@ -2,10 +2,16 @@ using ZissCorp.Shared.Gateway.Authentication;
 using ZissCorp.Shared.Gateway.CorrelationId;
 using ZissCorp.Shared.Gateway.Cors;
 using Datum.Shared.Api.Errors;
-using Datum.Shared.Behaviors;
+using Datum.Shared.Api.Filters;
 using Datum.Shared.Domain;
 using Datum.Shared.Infrastructure;
 using DocumentService.Application.Commands.Agreement;
+using DocumentService.Application.Commands.Document;
+using DocumentService.Application.Commands.Maintenance;
+using DocumentService.Application.Commands.PdfExtraction;
+using DocumentService.Application.Queries.Agreement;
+using DocumentService.Application.Queries.Blob;
+using DocumentService.Application.Queries.Document;
 using DocumentService.Infrastructure.Context;
 using DocumentService.Infrastructure.Extensions;
 using FluentValidation;
@@ -45,13 +51,13 @@ public static class ServiceCollectionExtensions
         });
 
         // Application services
-        services.AddMediatRWithValidation();
+        services.AddDocumentHandlers();
         services.AddHttpContextAccessor();
 
         // API infrastructure
         services.AddHealthChecks()
             .AddDbContextCheck<DocumentServiceDbContext>("database");
-        services.AddControllers()
+        services.AddControllers(options => options.Filters.Add<RequestLoggingFilter>())
             .AddJsonOptions(options =>
             {
                 options.JsonSerializerOptions.PropertyNameCaseInsensitive = true;
@@ -63,21 +69,31 @@ public static class ServiceCollectionExtensions
     }
 
     /// <summary>
-    /// Adds MediatR and FluentValidation services.
+    /// Adds the command and query handlers, which are injected directly into the classes that use them, and their validators.
     /// </summary>
-    public static IServiceCollection AddMediatRWithValidation(this IServiceCollection services)
+    public static IServiceCollection AddDocumentHandlers(this IServiceCollection services)
     {
-        // Register FluentValidation validators from Application assembly
         services.AddValidatorsFromAssemblyContaining<SignAgreementCommand>();
 
-        // Register MediatR for CQRS pattern
-        services.AddMediatR(cfg =>
-        {
-            cfg.RegisterServicesFromAssembly(typeof(SignAgreementCommandHandler).Assembly);
-        });
-
-        // Register shared MediatR pipeline behaviors (validation and logging)
-        services.AddSharedBehaviors();
+        services.AddTransient<ApproveDDAccessCommandHandler>();
+        services.AddTransient<ApproveOMAccessCommandHandler>();
+        services.AddTransient<DownloadExistingCACommandHandler>();
+        services.AddTransient<RequestDDAccessCommandHandler>();
+        services.AddTransient<RequestOMAccessCommandHandler>();
+        services.AddTransient<SignAgreementCommandHandler>();
+        services.AddTransient<GenerateZipWithDocumentsCommandHandler>();
+        services.AddTransient<RemoveZipFileCommandHandler>();
+        services.AddTransient<TrackDocumentDownloadCommandHandler>();
+        services.AddTransient<CleanupTempFilesCommandHandler>();
+        services.AddTransient<ExtractPropertyDataCommandHandler>();
+        services.AddTransient<GetAccessRequestsQueryHandler>();
+        services.AddTransient<GetAgreementQueryHandler>();
+        services.AddTransient<ValidateAgreementBlobsQueryHandler>();
+        services.AddTransient<CheckDocumentTypeAccessQueryHandler>();
+        services.AddTransient<CheckNdaStatusQueryHandler>();
+        services.AddTransient<GetDocumentDownloadsQueryHandler>();
+        services.AddTransient<GetDocumentVaultStructureQueryHandler>();
+        services.AddTransient<GetUserAccessStatusQueryHandler>();
 
         return services;
     }

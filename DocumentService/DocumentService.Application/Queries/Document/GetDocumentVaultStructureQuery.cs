@@ -4,14 +4,13 @@ using DocumentService.Domain.Interfaces;
 using DocumentService.Domain.Services;
 using DocumentService.Domain.ValueObjects;
 using FluentValidation;
-using MediatR;
 
 namespace DocumentService.Application.Queries.Document;
 
 /// <summary>
 /// Query to get the document vault structure for a property.
 /// </summary>
-public class GetDocumentVaultStructureQuery : IRequest<Result<DocumentVaultResponse>>
+public class GetDocumentVaultStructureQuery
 {
     public int PropertyId { get; set; }
     public int UserId { get; set; }
@@ -69,8 +68,8 @@ public class UserAccessInfo
 }
 
 public class GetDocumentVaultStructureQueryHandler
-    : IRequestHandler<GetDocumentVaultStructureQuery, Result<DocumentVaultResponse>>
 {
+    private readonly IValidator<GetDocumentVaultStructureQuery> _validator;
     private readonly IDirectoryRepository _directoryRepository;
     private readonly IDirectoryFileRepository _fileRepository;
     private readonly IUserPropertyRelationshipRepository _relationshipRepository;
@@ -79,6 +78,7 @@ public class GetDocumentVaultStructureQueryHandler
     private readonly Microsoft.Extensions.Configuration.IConfiguration _configuration;
 
     public GetDocumentVaultStructureQueryHandler(
+        IValidator<GetDocumentVaultStructureQuery> validator,
         IDirectoryRepository directoryRepository,
         IDirectoryFileRepository fileRepository,
         IUserPropertyRelationshipRepository relationshipRepository,
@@ -86,6 +86,7 @@ public class GetDocumentVaultStructureQueryHandler
         IBlobStorageService blobStorageService,
         Microsoft.Extensions.Configuration.IConfiguration configuration)
     {
+        _validator = validator;
         _directoryRepository = directoryRepository;
         _fileRepository = fileRepository;
         _relationshipRepository = relationshipRepository;
@@ -94,10 +95,12 @@ public class GetDocumentVaultStructureQueryHandler
         _configuration = configuration;
     }
 
-    public async Task<Result<DocumentVaultResponse>> Handle(
+    public virtual async Task<Result<DocumentVaultResponse>> HandleAsync(
         GetDocumentVaultStructureQuery request,
         CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         // Get user's access status
         var relationship = await _relationshipRepository.GetByUserAndPropertyAsync(
             request.UserId, request.PropertyId, ct);

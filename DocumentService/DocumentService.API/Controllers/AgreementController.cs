@@ -2,7 +2,6 @@ using Datum.Shared.Api;
 using DocumentService.Application.Commands.Agreement;
 using DocumentService.Application.Queries.Agreement;
 using DocumentService.Application.Queries.Blob;
-using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -16,12 +15,38 @@ namespace DocumentService.API.Controllers;
 [Route("api/v1/agreements")]
 public class AgreementController : DatumControllerBase
 {
-    private readonly IMediator _mediator;
+    private readonly SignAgreementCommandHandler _signAgreement;
+    private readonly GetAgreementQueryHandler _getAgreement;
+    private readonly RequestOMAccessCommandHandler _requestOMAccess;
+    private readonly ApproveOMAccessCommandHandler _approveOMAccess;
+    private readonly RequestDDAccessCommandHandler _requestDDAccess;
+    private readonly ApproveDDAccessCommandHandler _approveDDAccess;
+    private readonly GetAccessRequestsQueryHandler _getAccessRequests;
+    private readonly ValidateAgreementBlobsQueryHandler _validateAgreementBlobs;
+    private readonly DownloadExistingCACommandHandler _downloadExistingCA;
     private readonly ILogger<AgreementController> _logger;
 
-    public AgreementController(IMediator mediator, ILogger<AgreementController> logger)
+    public AgreementController(
+        SignAgreementCommandHandler signAgreement,
+        GetAgreementQueryHandler getAgreement,
+        RequestOMAccessCommandHandler requestOMAccess,
+        ApproveOMAccessCommandHandler approveOMAccess,
+        RequestDDAccessCommandHandler requestDDAccess,
+        ApproveDDAccessCommandHandler approveDDAccess,
+        GetAccessRequestsQueryHandler getAccessRequests,
+        ValidateAgreementBlobsQueryHandler validateAgreementBlobs,
+        DownloadExistingCACommandHandler downloadExistingCA,
+        ILogger<AgreementController> logger)
     {
-        _mediator = mediator;
+        _signAgreement = signAgreement;
+        _getAgreement = getAgreement;
+        _requestOMAccess = requestOMAccess;
+        _approveOMAccess = approveOMAccess;
+        _requestDDAccess = requestDDAccess;
+        _approveDDAccess = approveDDAccess;
+        _getAccessRequests = getAccessRequests;
+        _validateAgreementBlobs = validateAgreementBlobs;
+        _downloadExistingCA = downloadExistingCA;
         _logger = logger;
     }
 
@@ -59,7 +84,7 @@ public class AgreementController : DatumControllerBase
             PropertyName = request.PropertyName
         };
 
-        var result = await _mediator.Send(command, ct);
+        var result = await _signAgreement.HandleAsync(command, ct);
         return ToApiResponse(result);
     }
 
@@ -86,7 +111,7 @@ public class AgreementController : DatumControllerBase
             IncludePdfUrl = includePdfUrl
         };
 
-        var result = await _mediator.Send(query, ct);
+        var result = await _getAgreement.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
 
@@ -122,7 +147,7 @@ public class AgreementController : DatumControllerBase
             ConfigurationId = request.ConfigurationId
         };
 
-        var result = await _mediator.Send(command, ct);
+        var result = await _requestOMAccess.HandleAsync(command, ct);
         return ToApiResponse(result);
     }
 
@@ -147,7 +172,7 @@ public class AgreementController : DatumControllerBase
             ApprovedBy = approvedBy.Value
         };
 
-        var result = await _mediator.Send(command, ct);
+        var result = await _approveOMAccess.HandleAsync(command, ct);
         return ToApiResponse(result);
     }
 
@@ -179,7 +204,7 @@ public class AgreementController : DatumControllerBase
             ConfigurationId = request.ConfigurationId
         };
 
-        var result = await _mediator.Send(command, ct);
+        var result = await _requestDDAccess.HandleAsync(command, ct);
         return ToApiResponse(result);
     }
 
@@ -205,7 +230,7 @@ public class AgreementController : DatumControllerBase
             ApprovedBy = approvedBy.Value
         };
 
-        var result = await _mediator.Send(command, ct);
+        var result = await _approveDDAccess.HandleAsync(command, ct);
         return ToApiResponse(result);
     }
 
@@ -236,7 +261,7 @@ public class AgreementController : DatumControllerBase
             PageSize = pageSize
         };
 
-        var result = await _mediator.Send(query, ct);
+        var result = await _getAccessRequests.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
 
@@ -262,7 +287,7 @@ public class AgreementController : DatumControllerBase
             PageSize = pageSize
         };
 
-        var result = await _mediator.Send(query, ct);
+        var result = await _validateAgreementBlobs.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
 
@@ -290,7 +315,7 @@ public class AgreementController : DatumControllerBase
             UserIpAddress = GetClientIpAddress()
         };
 
-        var result = await _mediator.Send(command, ct);
+        var result = await _downloadExistingCA.HandleAsync(command, ct);
 
         // Match datum_child_api response format
         if (result.IsSuccess)

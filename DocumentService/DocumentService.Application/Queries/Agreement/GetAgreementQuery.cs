@@ -2,7 +2,6 @@ using Datum.Shared.Api;
 using DocumentService.Domain.Interfaces;
 using DocumentService.Domain.Services;
 using FluentValidation;
-using MediatR;
 using Microsoft.Extensions.Configuration;
 
 namespace DocumentService.Application.Queries.Agreement;
@@ -10,7 +9,7 @@ namespace DocumentService.Application.Queries.Agreement;
 /// <summary>
 /// Query to get agreement/NDA details for a user and property.
 /// </summary>
-public class GetAgreementQuery : IRequest<Result<AgreementDetailsResponse>>
+public class GetAgreementQuery
 {
     public int UserId { get; set; }
     public int PropertyId { get; set; }
@@ -38,24 +37,29 @@ public class AgreementDetailsResponse
     public DateTime SignedAt { get; set; }
 }
 
-public class GetAgreementQueryHandler : IRequestHandler<GetAgreementQuery, Result<AgreementDetailsResponse>>
+public class GetAgreementQueryHandler
 {
+    private readonly IValidator<GetAgreementQuery> _validator;
     private readonly IAgreementRepository _agreementRepository;
     private readonly IBlobStorageService _blobStorageService;
     private readonly IConfiguration _configuration;
 
     public GetAgreementQueryHandler(
+        IValidator<GetAgreementQuery> validator,
         IAgreementRepository agreementRepository,
         IBlobStorageService blobStorageService,
         IConfiguration configuration)
     {
+        _validator = validator;
         _agreementRepository = agreementRepository;
         _blobStorageService = blobStorageService;
         _configuration = configuration;
     }
 
-    public async Task<Result<AgreementDetailsResponse>> Handle(GetAgreementQuery request, CancellationToken ct)
+    public virtual async Task<Result<AgreementDetailsResponse>> HandleAsync(GetAgreementQuery request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         var agreement = await _agreementRepository.GetByUserAndPropertyAsync(
             request.UserId, request.PropertyId, ct);
 

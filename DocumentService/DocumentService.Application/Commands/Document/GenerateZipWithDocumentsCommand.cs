@@ -2,7 +2,6 @@ using Datum.Shared.Api;
 using DocumentService.Application.Queries.Document;
 using DocumentService.Domain.Interfaces;
 using DocumentService.Domain.Services;
-using MediatR;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 
@@ -12,7 +11,7 @@ namespace DocumentService.Application.Commands.Document;
 /// Command to generate a zip file containing multiple documents.
 /// datum_child_api: POST /v1/generate-zip-with-documents
 /// </summary>
-public class GenerateZipWithDocumentsCommand : IRequest<Result<GenerateZipWithDocumentsResponse>>
+public class GenerateZipWithDocumentsCommand
 {
     public string PropertyUrlSlug { get; set; } = string.Empty;
     public List<string> FilePaths { get; set; } = new();
@@ -27,7 +26,7 @@ public class GenerateZipWithDocumentsResponse
     public string? ErrorMessage { get; set; }
 }
 
-public class GenerateZipWithDocumentsCommandHandler : IRequestHandler<GenerateZipWithDocumentsCommand, Result<GenerateZipWithDocumentsResponse>>
+public class GenerateZipWithDocumentsCommandHandler
 {
     private readonly IDirectoryFileRepository _fileRepository;
     private readonly IDirectoryRepository _directoryRepository;
@@ -55,7 +54,7 @@ public class GenerateZipWithDocumentsCommandHandler : IRequestHandler<GenerateZi
         _logger = logger;
     }
 
-    public async Task<Result<GenerateZipWithDocumentsResponse>> Handle(GenerateZipWithDocumentsCommand request, CancellationToken ct)
+    public virtual async Task<Result<GenerateZipWithDocumentsResponse>> HandleAsync(GenerateZipWithDocumentsCommand request, CancellationToken ct)
     {
         try
         {

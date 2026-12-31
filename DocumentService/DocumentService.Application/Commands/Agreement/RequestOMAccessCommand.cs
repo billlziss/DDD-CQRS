@@ -3,7 +3,6 @@ using DocumentService.Domain.Entities;
 using DocumentService.Domain.Interfaces;
 using DocumentService.Domain.ValueObjects;
 using FluentValidation;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace DocumentService.Application.Commands.Agreement;
@@ -11,7 +10,7 @@ namespace DocumentService.Application.Commands.Agreement;
 /// <summary>
 /// Command to request OM (Offering Memorandum) access.
 /// </summary>
-public class RequestOMAccessCommand : IRequest<Result<bool>>
+public class RequestOMAccessCommand
 {
     public int PropertyId { get; set; }
     public int DirectoryId { get; set; }
@@ -31,21 +30,26 @@ public class RequestOMAccessCommandValidator : AbstractValidator<RequestOMAccess
     }
 }
 
-public class RequestOMAccessCommandHandler : IRequestHandler<RequestOMAccessCommand, Result<bool>>
+public class RequestOMAccessCommandHandler
 {
+    private readonly IValidator<RequestOMAccessCommand> _validator;
     private readonly IDocumentOMAccessRepository _omAccessRepository;
     private readonly ILogger<RequestOMAccessCommandHandler> _logger;
 
     public RequestOMAccessCommandHandler(
+        IValidator<RequestOMAccessCommand> validator,
         IDocumentOMAccessRepository omAccessRepository,
         ILogger<RequestOMAccessCommandHandler> logger)
     {
+        _validator = validator;
         _omAccessRepository = omAccessRepository;
         _logger = logger;
     }
 
-    public async Task<Result<bool>> Handle(RequestOMAccessCommand request, CancellationToken ct)
+    public virtual async Task<Result<bool>> HandleAsync(RequestOMAccessCommand request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         var directoryId = DirectoryId.From(request.DirectoryId);
 
         // Check existing access

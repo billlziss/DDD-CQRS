@@ -30,6 +30,7 @@ public class SignAgreementCommandHandlerTests
             .Returns("agreements");
 
         _handler = new SignAgreementCommandHandler(
+            new SignAgreementCommandValidator(),
             _agreementRepositoryMock.Object,
             _relationshipRepositoryMock.Object,
             _blobStorageServiceMock.Object,
@@ -55,7 +56,7 @@ public class SignAgreementCommandHandlerTests
             .ReturnsAsync(existingAgreement);
 
         // Act
-        var result = await _handler.Handle(command, CancellationToken.None);
+        var result = await _handler.HandleAsync(command, CancellationToken.None);
 
         // Assert
         result.IsSuccess.Should().BeTrue();
@@ -100,7 +101,7 @@ public class SignAgreementCommandHandlerTests
             .ReturnsAsync("https://blob.example.com/agreements/file.pdf?sas=token");
 
         // Act
-        var result = await _handler.Handle(command, CancellationToken.None);
+        var result = await _handler.HandleAsync(command, CancellationToken.None);
 
         // Assert
         result.IsSuccess.Should().BeTrue();
@@ -146,7 +147,7 @@ public class SignAgreementCommandHandlerTests
             .ReturnsAsync(string.Empty);
 
         // Act
-        var result = await _handler.Handle(command, CancellationToken.None);
+        var result = await _handler.HandleAsync(command, CancellationToken.None);
 
         // Assert
         result.IsSuccess.Should().BeTrue();

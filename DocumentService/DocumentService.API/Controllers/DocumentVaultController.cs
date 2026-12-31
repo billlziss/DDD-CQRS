@@ -1,7 +1,6 @@
 using Datum.Shared.Api;
 using DocumentService.Application.Commands.Document;
 using DocumentService.Application.Queries.Document;
-using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -15,12 +14,35 @@ namespace DocumentService.API.Controllers;
 [Route("api/v1/documents")]
 public class DocumentVaultController : DatumControllerBase
 {
-    private readonly IMediator _mediator;
+    private readonly GetDocumentVaultStructureQueryHandler _getDocumentVaultStructure;
+    private readonly GetUserAccessStatusQueryHandler _getUserAccessStatus;
+    private readonly CheckNdaStatusQueryHandler _checkNdaStatus;
+    private readonly TrackDocumentDownloadCommandHandler _trackDocumentDownload;
+    private readonly GetDocumentDownloadsQueryHandler _getDocumentDownloads;
+    private readonly GenerateZipWithDocumentsCommandHandler _generateZipWithDocuments;
+    private readonly CheckDocumentTypeAccessQueryHandler _checkDocumentTypeAccess;
+    private readonly RemoveZipFileCommandHandler _removeZipFile;
     private readonly ILogger<DocumentVaultController> _logger;
 
-    public DocumentVaultController(IMediator mediator, ILogger<DocumentVaultController> logger)
+    public DocumentVaultController(
+        GetDocumentVaultStructureQueryHandler getDocumentVaultStructure,
+        GetUserAccessStatusQueryHandler getUserAccessStatus,
+        CheckNdaStatusQueryHandler checkNdaStatus,
+        TrackDocumentDownloadCommandHandler trackDocumentDownload,
+        GetDocumentDownloadsQueryHandler getDocumentDownloads,
+        GenerateZipWithDocumentsCommandHandler generateZipWithDocuments,
+        CheckDocumentTypeAccessQueryHandler checkDocumentTypeAccess,
+        RemoveZipFileCommandHandler removeZipFile,
+        ILogger<DocumentVaultController> logger)
     {
-        _mediator = mediator;
+        _getDocumentVaultStructure = getDocumentVaultStructure;
+        _getUserAccessStatus = getUserAccessStatus;
+        _checkNdaStatus = checkNdaStatus;
+        _trackDocumentDownload = trackDocumentDownload;
+        _getDocumentDownloads = getDocumentDownloads;
+        _generateZipWithDocuments = generateZipWithDocuments;
+        _checkDocumentTypeAccess = checkDocumentTypeAccess;
+        _removeZipFile = removeZipFile;
         _logger = logger;
     }
 
@@ -50,7 +72,7 @@ public class DocumentVaultController : DatumControllerBase
             IncludeFiles = includeFiles
         };
 
-        var result = await _mediator.Send(query, ct);
+        var result = await _getDocumentVaultStructure.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
 
@@ -78,7 +100,7 @@ public class DocumentVaultController : DatumControllerBase
             DirectoryId = directoryId
         };
 
-        var result = await _mediator.Send(query, ct);
+        var result = await _getUserAccessStatus.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
 
@@ -101,7 +123,7 @@ public class DocumentVaultController : DatumControllerBase
             PropertyId = propertyId
         };
 
-        var result = await _mediator.Send(query, ct);
+        var result = await _checkNdaStatus.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
 
@@ -133,7 +155,7 @@ public class DocumentVaultController : DatumControllerBase
             ConfigurationId = request.ConfigurationId
         };
 
-        var result = await _mediator.Send(command, ct);
+        var result = await _trackDocumentDownload.HandleAsync(command, ct);
         return ToApiResponse(result);
     }
 
@@ -163,7 +185,7 @@ public class DocumentVaultController : DatumControllerBase
             PageSize = pageSize
         };
 
-        var result = await _mediator.Send(query, ct);
+        var result = await _getDocumentDownloads.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
 
@@ -189,7 +211,7 @@ public class DocumentVaultController : DatumControllerBase
             UserId = userId.Value
         };
 
-        var result = await _mediator.Send(command, ct);
+        var result = await _generateZipWithDocuments.HandleAsync(command, ct);
 
         // Match datum_child_api response format
         if (result.IsSuccess)
@@ -227,7 +249,7 @@ public class DocumentVaultController : DatumControllerBase
             return Unauthorized(new { error = "User ID not found in token" });
         }
 
-        var result = await _mediator.Send(new CheckDocumentTypeAccessQuery
+        var result = await _checkDocumentTypeAccess.HandleAsync(new CheckDocumentTypeAccessQuery
         {
             UserId = userId.Value,
             PropertyId = request.PropertyId,
@@ -321,7 +343,7 @@ public class DocumentVaultController : DatumControllerBase
             });
         }
 
-        var result = await _mediator.Send(new RemoveZipFileCommand { BlobPath = blobPath }, ct);
+        var result = await _removeZipFile.HandleAsync(new RemoveZipFileCommand { BlobPath = blobPath }, ct);
         if (!result.IsSuccess)
         {
             return ToApiResponse(result);

@@ -2,14 +2,13 @@ using Datum.Shared.Api;
 using DocumentService.Domain.Interfaces;
 using DocumentService.Domain.ValueObjects;
 using FluentValidation;
-using MediatR;
 
 namespace DocumentService.Application.Queries.Document;
 
 /// <summary>
 /// Query to get a user's access status for a property.
 /// </summary>
-public class GetUserAccessStatusQuery : IRequest<Result<UserPropertyAccessStatus>>
+public class GetUserAccessStatusQuery
 {
     public int UserId { get; set; }
     public int PropertyId { get; set; }
@@ -50,26 +49,30 @@ public class DirectoryAccessStatus
 }
 
 public class GetUserAccessStatusQueryHandler
-    : IRequestHandler<GetUserAccessStatusQuery, Result<UserPropertyAccessStatus>>
 {
+    private readonly IValidator<GetUserAccessStatusQuery> _validator;
     private readonly IUserPropertyRelationshipRepository _relationshipRepository;
     private readonly IDocumentOMAccessRepository _omAccessRepository;
     private readonly IDirectoryRepository _directoryRepository;
 
     public GetUserAccessStatusQueryHandler(
+        IValidator<GetUserAccessStatusQuery> validator,
         IUserPropertyRelationshipRepository relationshipRepository,
         IDocumentOMAccessRepository omAccessRepository,
         IDirectoryRepository directoryRepository)
     {
+        _validator = validator;
         _relationshipRepository = relationshipRepository;
         _omAccessRepository = omAccessRepository;
         _directoryRepository = directoryRepository;
     }
 
-    public async Task<Result<UserPropertyAccessStatus>> Handle(
+    public virtual async Task<Result<UserPropertyAccessStatus>> HandleAsync(
         GetUserAccessStatusQuery request,
         CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         var relationship = await _relationshipRepository.GetByUserAndPropertyAsync(
             request.UserId, request.PropertyId, ct);
 

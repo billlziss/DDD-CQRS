@@ -2,14 +2,13 @@ using Datum.Shared.Api;
 using DocumentService.Domain.Interfaces;
 using DocumentService.Domain.ValueObjects;
 using FluentValidation;
-using MediatR;
 
 namespace DocumentService.Application.Queries.Agreement;
 
 /// <summary>
 /// Query to get access requests (OM and DD) for a property.
 /// </summary>
-public class GetAccessRequestsQuery : IRequest<Result<AccessRequestsResponse>>
+public class GetAccessRequestsQuery
 {
     public int PropertyId { get; set; }
     public string? AccessType { get; set; } // "OM", "DD", or null for both
@@ -62,26 +61,30 @@ public class AccessRequestDto
 }
 
 public class GetAccessRequestsQueryHandler
-    : IRequestHandler<GetAccessRequestsQuery, Result<AccessRequestsResponse>>
 {
+    private readonly IValidator<GetAccessRequestsQuery> _validator;
     private readonly IDocumentOMAccessRepository _omAccessRepository;
     private readonly IUserPropertyRelationshipRepository _relationshipRepository;
     private readonly IDirectoryRepository _directoryRepository;
 
     public GetAccessRequestsQueryHandler(
+        IValidator<GetAccessRequestsQuery> validator,
         IDocumentOMAccessRepository omAccessRepository,
         IUserPropertyRelationshipRepository relationshipRepository,
         IDirectoryRepository directoryRepository)
     {
+        _validator = validator;
         _omAccessRepository = omAccessRepository;
         _relationshipRepository = relationshipRepository;
         _directoryRepository = directoryRepository;
     }
 
-    public async Task<Result<AccessRequestsResponse>> Handle(
+    public virtual async Task<Result<AccessRequestsResponse>> HandleAsync(
         GetAccessRequestsQuery request,
         CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         var allRequests = new List<AccessRequestDto>();
         var pendingCount = 0;
 

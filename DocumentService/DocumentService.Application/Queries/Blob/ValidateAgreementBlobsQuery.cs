@@ -2,7 +2,6 @@ using Datum.Shared.Api;
 using DocumentService.Domain.Interfaces;
 using DocumentService.Domain.Services;
 using FluentValidation;
-using MediatR;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 
@@ -12,7 +11,7 @@ namespace DocumentService.Application.Queries.Blob;
 /// Query to validate agreement PDFs exist in blob storage.
 /// Corresponds to BlobStorageController.index from datum_child_api.
 /// </summary>
-public class ValidateAgreementBlobsQuery : IRequest<Result<BlobValidationResult>>
+public class ValidateAgreementBlobsQuery
 {
     public int PageSize { get; set; } = 100;
     public int Page { get; set; } = 1;
@@ -42,27 +41,32 @@ public class MissingBlobInfo
     public int UserId { get; set; }
 }
 
-public class ValidateAgreementBlobsQueryHandler : IRequestHandler<ValidateAgreementBlobsQuery, Result<BlobValidationResult>>
+public class ValidateAgreementBlobsQueryHandler
 {
+    private readonly IValidator<ValidateAgreementBlobsQuery> _validator;
     private readonly IAgreementRepository _agreementRepository;
     private readonly IBlobStorageService _blobStorageService;
     private readonly IConfiguration _configuration;
     private readonly ILogger<ValidateAgreementBlobsQueryHandler> _logger;
 
     public ValidateAgreementBlobsQueryHandler(
+        IValidator<ValidateAgreementBlobsQuery> validator,
         IAgreementRepository agreementRepository,
         IBlobStorageService blobStorageService,
         IConfiguration configuration,
         ILogger<ValidateAgreementBlobsQueryHandler> logger)
     {
+        _validator = validator;
         _agreementRepository = agreementRepository;
         _blobStorageService = blobStorageService;
         _configuration = configuration;
         _logger = logger;
     }
 
-    public async Task<Result<BlobValidationResult>> Handle(ValidateAgreementBlobsQuery request, CancellationToken ct)
+    public virtual async Task<Result<BlobValidationResult>> HandleAsync(ValidateAgreementBlobsQuery request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         var result = new BlobValidationResult();
 
         // Get agreements with DocIds (signed agreements)

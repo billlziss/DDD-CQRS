@@ -1,6 +1,5 @@
 using Datum.Shared.Api;
 using DocumentService.Application.Commands.PdfExtraction;
-using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -15,12 +14,14 @@ namespace DocumentService.API.Controllers;
 [Route("api/v1/pdf")]
 public class PdfExtractionController : DatumControllerBase
 {
-    private readonly IMediator _mediator;
+    private readonly ExtractPropertyDataCommandHandler _extractPropertyData;
     private readonly ILogger<PdfExtractionController> _logger;
 
-    public PdfExtractionController(IMediator mediator, ILogger<PdfExtractionController> logger)
+    public PdfExtractionController(
+        ExtractPropertyDataCommandHandler extractPropertyData,
+        ILogger<PdfExtractionController> logger)
     {
-        _mediator = mediator;
+        _extractPropertyData = extractPropertyData;
         _logger = logger;
     }
 
@@ -51,7 +52,7 @@ public class PdfExtractionController : DatumControllerBase
             FileName = file.FileName
         };
 
-        var result = await _mediator.Send(command, ct);
+        var result = await _extractPropertyData.HandleAsync(command, ct);
 
         if (!result.IsSuccess)
         {

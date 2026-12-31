@@ -2,7 +2,6 @@ using Datum.Shared.Api;
 using DocumentService.Domain.Interfaces;
 using DocumentService.Domain.Services;
 using FluentValidation;
-using MediatR;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 
@@ -12,7 +11,7 @@ namespace DocumentService.Application.Commands.Agreement;
 /// Command to download an existing signed confidential agreement.
 /// datum_child_api: POST /v1/download-existing-ca
 /// </summary>
-public class DownloadExistingCACommand : IRequest<Result<DownloadExistingCAResponse>>
+public class DownloadExistingCACommand
 {
     public int UserId { get; set; }
     public string DocId { get; set; } = string.Empty;
@@ -34,27 +33,32 @@ public class DownloadExistingCAResponse
     public string Type { get; set; } = "agreement";
 }
 
-public class DownloadExistingCACommandHandler : IRequestHandler<DownloadExistingCACommand, Result<DownloadExistingCAResponse>>
+public class DownloadExistingCACommandHandler
 {
+    private readonly IValidator<DownloadExistingCACommand> _validator;
     private readonly IAgreementRepository _agreementRepository;
     private readonly IBlobStorageService _blobStorageService;
     private readonly IConfiguration _configuration;
     private readonly ILogger<DownloadExistingCACommandHandler> _logger;
 
     public DownloadExistingCACommandHandler(
+        IValidator<DownloadExistingCACommand> validator,
         IAgreementRepository agreementRepository,
         IBlobStorageService blobStorageService,
         IConfiguration configuration,
         ILogger<DownloadExistingCACommandHandler> logger)
     {
+        _validator = validator;
         _agreementRepository = agreementRepository;
         _blobStorageService = blobStorageService;
         _configuration = configuration;
         _logger = logger;
     }
 
-    public async Task<Result<DownloadExistingCAResponse>> Handle(DownloadExistingCACommand request, CancellationToken ct)
+    public virtual async Task<Result<DownloadExistingCAResponse>> HandleAsync(DownloadExistingCACommand request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         try
         {
             // Find agreement by DocId and UserId

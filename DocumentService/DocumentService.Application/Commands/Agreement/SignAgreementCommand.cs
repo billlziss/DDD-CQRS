@@ -2,7 +2,6 @@ using Datum.Shared.Api;
 using DocumentService.Domain.Interfaces;
 using DocumentService.Domain.Services;
 using FluentValidation;
-using MediatR;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 
@@ -11,7 +10,7 @@ namespace DocumentService.Application.Commands.Agreement;
 /// <summary>
 /// Command to sign a confidential agreement/NDA.
 /// </summary>
-public class SignAgreementCommand : IRequest<Result<SignAgreementResult>>
+public class SignAgreementCommand
 {
     public int PropertyId { get; set; }
     public int UserId { get; set; }
@@ -43,8 +42,9 @@ public class SignAgreementCommandValidator : AbstractValidator<SignAgreementComm
     }
 }
 
-public class SignAgreementCommandHandler : IRequestHandler<SignAgreementCommand, Result<SignAgreementResult>>
+public class SignAgreementCommandHandler
 {
+    private readonly IValidator<SignAgreementCommand> _validator;
     private readonly IAgreementRepository _agreementRepository;
     private readonly IUserPropertyRelationshipRepository _relationshipRepository;
     private readonly IBlobStorageService _blobStorageService;
@@ -52,12 +52,14 @@ public class SignAgreementCommandHandler : IRequestHandler<SignAgreementCommand,
     private readonly ILogger<SignAgreementCommandHandler> _logger;
 
     public SignAgreementCommandHandler(
+        IValidator<SignAgreementCommand> validator,
         IAgreementRepository agreementRepository,
         IUserPropertyRelationshipRepository relationshipRepository,
         IBlobStorageService blobStorageService,
         IConfiguration configuration,
         ILogger<SignAgreementCommandHandler> logger)
     {
+        _validator = validator;
         _agreementRepository = agreementRepository;
         _relationshipRepository = relationshipRepository;
         _blobStorageService = blobStorageService;
@@ -65,8 +67,10 @@ public class SignAgreementCommandHandler : IRequestHandler<SignAgreementCommand,
         _logger = logger;
     }
 
-    public async Task<Result<SignAgreementResult>> Handle(SignAgreementCommand request, CancellationToken ct)
+    public virtual async Task<Result<SignAgreementResult>> HandleAsync(SignAgreementCommand request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         // Check if already signed
         var existingAgreement = await _agreementRepository.GetByUserAndPropertyAsync(
             request.UserId, request.PropertyId, ct);
