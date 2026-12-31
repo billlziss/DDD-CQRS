@@ -21,7 +21,7 @@ public class LookupAndSearchQueryHandlerTests
         _repository.Setup(x => x.GetByIdAsync(company.Id, It.IsAny<CancellationToken>())).ReturnsAsync(company);
 
         var result = await new GetCompanyByIdQueryHandler(_repository.Object)
-            .Handle(new GetCompanyByIdQuery(company.Id.Value), CancellationToken.None);
+            .HandleAsync(new GetCompanyByIdQuery(company.Id.Value), CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
         result.Value!.Id.Should().Be(company.Id.Value);
@@ -35,7 +35,7 @@ public class LookupAndSearchQueryHandlerTests
     public async Task GetById_WhenMissing_ReturnsNotFound()
     {
         var result = await new GetCompanyByIdQueryHandler(_repository.Object)
-            .Handle(new GetCompanyByIdQuery(Guid.NewGuid()), CancellationToken.None);
+            .HandleAsync(new GetCompanyByIdQuery(Guid.NewGuid()), CancellationToken.None);
 
         result.IsSuccess.Should().BeFalse();
         result.ErrorType.Should().Be(ResultErrorType.NotFound);
@@ -49,7 +49,7 @@ public class LookupAndSearchQueryHandlerTests
             .ReturnsAsync(company);
 
         var result = await new GetCompanyByDomainQueryHandler(_repository.Object)
-            .Handle(new GetCompanyByDomainQuery("https://www.ACME.com/about"), CancellationToken.None);
+            .HandleAsync(new GetCompanyByDomainQuery("https://www.ACME.com/about"), CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
         result.Value!.Id.Should().Be(company.Id.Value);
@@ -59,7 +59,7 @@ public class LookupAndSearchQueryHandlerTests
     public async Task GetByDomain_WhenMissing_ReturnsNotFound()
     {
         var result = await new GetCompanyByDomainQueryHandler(_repository.Object)
-            .Handle(new GetCompanyByDomainQuery("missing.com"), CancellationToken.None);
+            .HandleAsync(new GetCompanyByDomainQuery("missing.com"), CancellationToken.None);
 
         result.ErrorType.Should().Be(ResultErrorType.NotFound);
     }
@@ -68,7 +68,7 @@ public class LookupAndSearchQueryHandlerTests
     public async Task GetByDomain_WithInvalidDomain_Throws()
     {
         var act = () => new GetCompanyByDomainQueryHandler(_repository.Object)
-            .Handle(new GetCompanyByDomainQuery("not-a-domain"), CancellationToken.None);
+            .HandleAsync(new GetCompanyByDomainQuery("not-a-domain"), CancellationToken.None);
 
         await act.Should().ThrowAsync<DomainValidationException>();
     }
@@ -83,7 +83,7 @@ public class LookupAndSearchQueryHandlerTests
             .Setup(x => x.SearchAsync("acme", "Technology", EnrichmentStatus.Enriched, 50, 2, 10, It.IsAny<CancellationToken>()))
             .ReturnsAsync(expected);
 
-        var result = await new SearchCompaniesQueryHandler(readRepository.Object).Handle(
+        var result = await new SearchCompaniesQueryHandler(new SearchCompaniesQueryValidator(), readRepository.Object).HandleAsync(
             new SearchCompaniesQuery("acme", "Technology", EnrichmentStatus.Enriched, 50, 2, 10), CancellationToken.None);
 
         result.Should().BeSameAs(expected);

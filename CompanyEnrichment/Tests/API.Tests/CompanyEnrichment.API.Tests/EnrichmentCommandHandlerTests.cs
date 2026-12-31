@@ -21,7 +21,7 @@ public class EnrichmentCommandHandlerTests
 
     private RefreshEnrichmentCommandHandler RefreshHandler => new(_repository.Object, _orchestrator.Object);
 
-    private BulkEnrichCommandHandler BulkHandler => new(_repository.Object, _orchestrator.Object);
+    private BulkEnrichCommandHandler BulkHandler => new(new BulkEnrichCommandValidator(), _repository.Object, _orchestrator.Object);
 
     [Fact]
     public async Task Enrich_WhenProviderReturnsData_SavesAndReportsSuccess()
@@ -29,7 +29,7 @@ public class EnrichmentCommandHandlerTests
         var company = Stored(TestCompanies.Pending());
         OrchestratorReturns(c => TestCompanies.Enrich(c, "Fake"));
 
-        var result = await EnrichHandler.Handle(new EnrichCompanyCommand(company.Id.Value), CancellationToken.None);
+        var result = await EnrichHandler.HandleAsync(new EnrichCompanyCommand(company.Id.Value), CancellationToken.None);
 
         result.Value!.Success.Should().BeTrue();
         result.Value.Source.Should().Be("Fake");
@@ -43,7 +43,7 @@ public class EnrichmentCommandHandlerTests
         var company = Stored(TestCompanies.Pending());
         OrchestratorReturns(TestCompanies.Fail);
 
-        var result = await EnrichHandler.Handle(new EnrichCompanyCommand(company.Id.Value), CancellationToken.None);
+        var result = await EnrichHandler.HandleAsync(new EnrichCompanyCommand(company.Id.Value), CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
         result.Value!.Success.Should().BeFalse();
@@ -55,7 +55,7 @@ public class EnrichmentCommandHandlerTests
     [Fact]
     public async Task Enrich_WhenCompanyMissing_ReturnsNotFound()
     {
-        var result = await EnrichHandler.Handle(new EnrichCompanyCommand(Guid.NewGuid()), CancellationToken.None);
+        var result = await EnrichHandler.HandleAsync(new EnrichCompanyCommand(Guid.NewGuid()), CancellationToken.None);
 
         result.ErrorType.Should().Be(ResultErrorType.NotFound);
         VerifySaved(Times.Never());
@@ -71,7 +71,7 @@ public class EnrichmentCommandHandlerTests
             return TestCompanies.Enrich(c, "Refreshed");
         });
 
-        var result = await RefreshHandler.Handle(new RefreshEnrichmentCommand(company.Id.Value), CancellationToken.None);
+        var result = await RefreshHandler.HandleAsync(new RefreshEnrichmentCommand(company.Id.Value), CancellationToken.None);
 
         result.Value!.Success.Should().BeTrue();
         result.Value.Source.Should().Be("Refreshed");
@@ -86,7 +86,7 @@ public class EnrichmentCommandHandlerTests
         var company = Stored(TestCompanies.Enriched());
         OrchestratorReturns(TestCompanies.Fail);
 
-        var result = await RefreshHandler.Handle(new RefreshEnrichmentCommand(company.Id.Value), CancellationToken.None);
+        var result = await RefreshHandler.HandleAsync(new RefreshEnrichmentCommand(company.Id.Value), CancellationToken.None);
 
         result.Value!.Success.Should().BeFalse();
         company.Status.Should().Be(EnrichmentStatus.Failed);
@@ -99,7 +99,7 @@ public class EnrichmentCommandHandlerTests
     {
         var company = Stored(TestCompanies.Pending());
 
-        var result = await RefreshHandler.Handle(new RefreshEnrichmentCommand(company.Id.Value), CancellationToken.None);
+        var result = await RefreshHandler.HandleAsync(new RefreshEnrichmentCommand(company.Id.Value), CancellationToken.None);
 
         result.ErrorType.Should().Be(ResultErrorType.Conflict);
         company.Status.Should().Be(EnrichmentStatus.Pending);
@@ -109,7 +109,7 @@ public class EnrichmentCommandHandlerTests
     [Fact]
     public async Task Refresh_WhenCompanyMissing_ReturnsNotFound()
     {
-        var result = await RefreshHandler.Handle(new RefreshEnrichmentCommand(Guid.NewGuid()), CancellationToken.None);
+        var result = await RefreshHandler.HandleAsync(new RefreshEnrichmentCommand(Guid.NewGuid()), CancellationToken.None);
 
         result.ErrorType.Should().Be(ResultErrorType.NotFound);
     }
@@ -123,7 +123,7 @@ public class EnrichmentCommandHandlerTests
         StoredMany(bad, good);
         OrchestratorReturns(c => c == good ? TestCompanies.Enrich(c, "Fake") : TestCompanies.Fail(c));
 
-        var result = await BulkHandler.Handle(
+        var result = await BulkHandler.HandleAsync(
             new BulkEnrichCommand(new[] { good.Id.Value, missing, bad.Id.Value }), CancellationToken.None);
 
         result.Value!.TotalRequested.Should().Be(3);
@@ -141,7 +141,7 @@ public class EnrichmentCommandHandlerTests
         StoredMany(company);
         OrchestratorReturns(c => TestCompanies.Enrich(c, "Fake"));
 
-        var result = await BulkHandler.Handle(
+        var result = await BulkHandler.HandleAsync(
             new BulkEnrichCommand(new[] { company.Id.Value, company.Id.Value }), CancellationToken.None);
 
         result.Value!.TotalRequested.Should().Be(1);
@@ -153,7 +153,7 @@ public class EnrichmentCommandHandlerTests
     {
         StoredMany();
 
-        var result = await BulkHandler.Handle(new BulkEnrichCommand(new[] { Guid.Empty }), CancellationToken.None);
+        var result = await BulkHandler.HandleAsync(new BulkEnrichCommand(new[] { Guid.Empty }), CancellationToken.None);
 
         result.Value!.Failed.Should().Be(1);
     }

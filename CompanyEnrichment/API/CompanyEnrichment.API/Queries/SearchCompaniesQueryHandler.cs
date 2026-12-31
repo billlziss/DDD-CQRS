@@ -1,18 +1,24 @@
 ﻿using CompanyEnrichment.Domain.Interfaces;
 using CompanyEnrichment.API.Models;
-using MediatR;
+using FluentValidation;
 
 namespace CompanyEnrichment.API.Queries;
 
-public class SearchCompaniesQueryHandler : IRequestHandler<SearchCompaniesQuery, PagedResult<CompanySummary>>
+public class SearchCompaniesQueryHandler
 {
+    private readonly IValidator<SearchCompaniesQuery> _validator;
     private readonly ICompanyReadRepository _readRepository;
 
-    public SearchCompaniesQueryHandler(ICompanyReadRepository readRepository)
-        => _readRepository = readRepository;
-
-    public async Task<PagedResult<CompanySummary>> Handle(SearchCompaniesQuery request, CancellationToken ct)
+    public SearchCompaniesQueryHandler(IValidator<SearchCompaniesQuery> validator, ICompanyReadRepository readRepository)
     {
+        _validator = validator;
+        _readRepository = readRepository;
+    }
+
+    public virtual async Task<PagedResult<CompanySummary>> HandleAsync(SearchCompaniesQuery request, CancellationToken ct)
+    {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         return await _readRepository.SearchAsync(
             request.SearchTerm,
             request.Industry,

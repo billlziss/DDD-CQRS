@@ -1,22 +1,16 @@
 
 using CompanyEnrichment.API.Authorization;
 using CompanyEnrichment.API.Middleware;
-using CompanyEnrichment.API.Behaviors;
+using CompanyEnrichment.API.Extensions;
 using CompanyEnrichment.Infrastructure;
 using CompanyEnrichment.DataAccess;
 using Datum.Shared.Api.Authentication;
-using MediatR;
-using FluentValidation;
+using Datum.Shared.Api.Filters;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// MediatR & Validation
-builder.Services.AddMediatR(cfg => {
-    cfg.RegisterServicesFromAssembly(typeof(Program).Assembly);
-    cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
-    cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(LoggingBehavior<,>));
-});
-builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);
+// Handlers and validators
+builder.Services.AddCompanyHandlers();
 
 // Infrastructure
 builder.Services.AddInfrastructure(builder.Configuration);
@@ -25,7 +19,7 @@ builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddDatumAccessPolicies(builder.Configuration, CompanyPolicies.All);
 
 // API
-builder.Services.AddControllers();
+builder.Services.AddControllers(options => options.Filters.Add<RequestLoggingFilter>());
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddHealthChecks().AddDbContextCheck<CompanyEnrichmentDbContext>();

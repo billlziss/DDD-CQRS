@@ -7,7 +7,6 @@ using CompanyEnrichment.Domain.Enums;
 using CompanyEnrichment.Domain.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using MediatR;
 
 namespace CompanyEnrichment.API.Controllers
 {
@@ -19,9 +18,31 @@ namespace CompanyEnrichment.API.Controllers
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public class CompaniesController : ControllerBase
     {
-        private readonly IMediator _mediator;
+        private readonly GetCompanyByIdQueryHandler _getCompanyById;
+        private readonly GetCompanyByDomainQueryHandler _getCompanyByDomain;
+        private readonly SearchCompaniesQueryHandler _searchCompanies;
+        private readonly CreateCompanyCommandHandler _createCompany;
+        private readonly EnrichCompanyCommandHandler _enrichCompany;
+        private readonly RefreshEnrichmentCommandHandler _refreshEnrichment;
+        private readonly BulkEnrichCommandHandler _bulkEnrich;
 
-        public CompaniesController(IMediator mediator) => _mediator = mediator;
+        public CompaniesController(
+            GetCompanyByIdQueryHandler getCompanyById,
+            GetCompanyByDomainQueryHandler getCompanyByDomain,
+            SearchCompaniesQueryHandler searchCompanies,
+            CreateCompanyCommandHandler createCompany,
+            EnrichCompanyCommandHandler enrichCompany,
+            RefreshEnrichmentCommandHandler refreshEnrichment,
+            BulkEnrichCommandHandler bulkEnrich)
+        {
+            _getCompanyById = getCompanyById;
+            _getCompanyByDomain = getCompanyByDomain;
+            _searchCompanies = searchCompanies;
+            _createCompany = createCompany;
+            _enrichCompany = enrichCompany;
+            _refreshEnrichment = refreshEnrichment;
+            _bulkEnrich = bulkEnrich;
+        }
 
         [HttpGet("{id:guid}")]
         [Authorize(Policy = CompanyPolicies.Read)]
@@ -29,7 +50,7 @@ namespace CompanyEnrichment.API.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetById(Guid id, CancellationToken ct)
         {
-            Result<CompanyModel> result = await _mediator.Send(new GetCompanyByIdQuery(id), ct);
+            Result<CompanyModel> result = await _getCompanyById.HandleAsync(new GetCompanyByIdQuery(id), ct);
             return result.IsSuccess ? Ok(result.Value) : NotFound(new { error = result.Error });
         }
 
@@ -39,7 +60,7 @@ namespace CompanyEnrichment.API.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetByDomain(string domain, CancellationToken ct)
         {
-            Result<CompanyModel> result = await _mediator.Send(new GetCompanyByDomainQuery(domain), ct);
+            Result<CompanyModel> result = await _getCompanyByDomain.HandleAsync(new GetCompanyByDomainQuery(domain), ct);
             return result.IsSuccess ? Ok(result.Value) : NotFound(new { error = result.Error });
         }
 
@@ -53,7 +74,7 @@ namespace CompanyEnrichment.API.Controllers
         {
             // Uses Domain.Interfaces.PagedResult and Domain.Interfaces.CompanySummaryDto
             var query = new SearchCompaniesQuery(search, industry, status, minScore, page, pageSize);
-            return Ok(await _mediator.Send(query, ct));
+            return Ok(await _searchCompanies.HandleAsync(query, ct));
         }
 
         [HttpPost]
@@ -64,7 +85,7 @@ namespace CompanyEnrichment.API.Controllers
         public async Task<IActionResult> Create([FromBody] CreateCompanyRequestModel request, CancellationToken ct)
         {
             var command = new CreateCompanyCommand(request.Name, request.Domain, request.EnrichImmediately);
-            var result = await _mediator.Send(command, ct);
+            var result = await _createCompany.HandleAsync(command, ct);
 
             if (!result.IsSuccess)
             {
@@ -84,7 +105,7 @@ namespace CompanyEnrichment.API.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> Enrich(Guid id, CancellationToken ct)
         {
-            var result = await _mediator.Send(new EnrichCompanyCommand(id), ct);
+            var result = await _enrichCompany.HandleAsync(new EnrichCompanyCommand(id), ct);
             return result.IsSuccess ? Ok(result.Value) : NotFound(new { error = result.Error });
         }
 
@@ -95,7 +116,7 @@ namespace CompanyEnrichment.API.Controllers
         [ProducesResponseType(StatusCodes.Status409Conflict)]
         public async Task<IActionResult> Refresh(Guid id, CancellationToken ct)
         {
-            var result = await _mediator.Send(new RefreshEnrichmentCommand(id), ct);
+            var result = await _refreshEnrichment.HandleAsync(new RefreshEnrichmentCommand(id), ct);
 
             if (result.IsSuccess)
                 return Ok(result.Value);
@@ -110,7 +131,7 @@ namespace CompanyEnrichment.API.Controllers
         [ProducesResponseType(typeof(BulkEnrichResultModel), StatusCodes.Status200OK)]
         public async Task<IActionResult> BulkEnrich([FromBody] BulkEnrichRequest request, CancellationToken ct)
         {
-            var result = await _mediator.Send(new BulkEnrichCommand(request.CompanyIds), ct);
+            var result = await _bulkEnrich.HandleAsync(new BulkEnrichCommand(request.CompanyIds), ct);
             return Ok(result.Value);
         }
     }
