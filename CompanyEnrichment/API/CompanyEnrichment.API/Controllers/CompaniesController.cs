@@ -81,10 +81,17 @@ namespace CompanyEnrichment.API.Controllers
         [HttpPost("{id:guid}/refresh")]
         [ProducesResponseType(typeof(EnrichmentResultModel), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status409Conflict)]
         public async Task<IActionResult> Refresh(Guid id, CancellationToken ct)
         {
             var result = await _mediator.Send(new RefreshEnrichmentCommand(id), ct);
-            return result.IsSuccess ? Ok(result.Value) : NotFound(new { error = result.Error });
+
+            if (result.IsSuccess)
+                return Ok(result.Value);
+
+            return result.ErrorType == ResultErrorType.Conflict
+                ? Conflict(new { error = result.Error })
+                : NotFound(new { error = result.Error });
         }
 
         [HttpPost("bulk-enrich")]

@@ -29,13 +29,14 @@ namespace CompanyEnrichment.DataAccess.Repositories
         {
             var query = _context.Companies.AsNoTracking();
 
-            // Apply filters
+            // Value objects are stored through value converters, so EF Core cannot translate their .Value.
+            // Casting via object makes the filter compare against the underlying column instead.
             if (!string.IsNullOrWhiteSpace(searchTerm))
             {
                 var term = searchTerm.ToLower();
                 query = query.Where(c =>
                     c.Name.ToLower().Contains(term) ||
-                    (c.Domain != null && c.Domain.Value.Contains(term)));
+                    (c.Domain != null && ((string)(object)c.Domain).Contains(term)));
             }
 
             if (!string.IsNullOrWhiteSpace(industry))
@@ -50,7 +51,7 @@ namespace CompanyEnrichment.DataAccess.Repositories
 
             if (minEnrichmentScore.HasValue)
             {
-                query = query.Where(c => c.EnrichmentScore.Value >= minEnrichmentScore.Value);
+                query = query.Where(c => (int)(object)c.EnrichmentScore >= minEnrichmentScore.Value);
             }
 
             // Get total count
