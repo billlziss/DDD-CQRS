@@ -1,4 +1,5 @@
-using Datum.Shared.Api.CorrelationId;
+using ZissCorp.Shared.Gateway.CorrelationId;
+using ZissCorp.Shared.Gateway.Cors;
 using Datum.Shared.Api.Errors;
 using DocumentService.API.Middleware;
 using DocumentService.Domain.Exceptions;
@@ -31,7 +32,7 @@ public static class ApplicationBuilderExtensions
         }
 
         // Enable CORS
-        app.UseCors("AllowDatumApis");
+        app.UseGatewayCors();
 
         app.UseValidationExceptionHandler();
 

@@ -1,4 +1,4 @@
-namespace Datum.Shared.Api.Authentication;
+namespace ZissCorp.Shared.Gateway.Authentication;
 
 /// <summary>
 /// Abstraction for API key validation.
