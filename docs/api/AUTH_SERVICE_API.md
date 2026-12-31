@@ -305,7 +305,7 @@ Content-Type: application/json
 
 ### 3.4 Reset Password
 
-Reset password with new value.
+Reset password with new value.  `reset_token` is required.  It is in the `data` that Verify One-Time Password returns, works once, and is valid for 30 minutes after the one-time password was sent.
 
 **Postman Example**:
 ```
@@ -316,6 +316,7 @@ Content-Type: application/json
   "user_id": 123,
   "password": "NewSecurePassword123!",
   "reenter_password": "NewSecurePassword123!",
+  "reset_token": "{{resetToken}}",
   "user_ip": "192.168.1.1",
   "user_agent": "Mozilla/5.0..."
 }
