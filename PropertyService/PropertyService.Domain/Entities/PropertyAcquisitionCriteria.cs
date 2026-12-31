@@ -6,7 +6,7 @@ namespace PropertyService.Domain.Entities;
 /// One property type of a property. The type and subtype names are owned by ContentService
 /// (AcquisitionCriteriaType and AcquisitionCriteriaSubType).
 /// </summary>
-public sealed class PropertyAcquisitionCriteria
+public class PropertyAcquisitionCriteria
 {
     public int Id { get; private set; }
     public PropertyId PropertyId { get; private set; } = null!;

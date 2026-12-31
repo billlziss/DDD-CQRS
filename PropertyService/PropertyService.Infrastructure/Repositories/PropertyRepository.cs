@@ -432,7 +432,7 @@ public class PropertyRepository : IPropertyRepository
     // The limits keep the date valid whatever number the caller sends
     private static DateTime DaysAgo(long days) => DateTime.UtcNow.AddDays(-Math.Clamp(days, -1, 100_000));
 
-    private sealed class PropertyWithFinancials
+    private class PropertyWithFinancials
     {
         public Property Property { get; init; } = null!;
         public PropertyFinancialDetails? Financial { get; init; }

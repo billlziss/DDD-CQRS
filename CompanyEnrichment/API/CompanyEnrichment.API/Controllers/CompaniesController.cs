@@ -17,7 +17,7 @@ namespace CompanyEnrichment.API.Controllers
     [Authorize]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
-    public sealed class CompaniesController : ControllerBase
+    public class CompaniesController : ControllerBase
     {
         private readonly IMediator _mediator;
 
