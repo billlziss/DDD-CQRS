@@ -22,7 +22,10 @@ public class EndpointScopeMappingEntityConfiguration : IEntityTypeConfiguration<
             .HasConversion(
                 id => id.Value,
                 value => ApiKeyService.Domain.ValueObjects.EndpointMappingId.From(value))
-            .HasColumnName("Id");
+            .HasColumnName("Id")
+            .ValueGeneratedOnAdd();
+
+        builder.Property(x => x.Id).Metadata.SetBeforeSaveBehavior(Microsoft.EntityFrameworkCore.Metadata.PropertySaveBehavior.Ignore);
 
         builder.Property(x => x.HttpMethod)
             .HasConversion(
