@@ -1,5 +1,4 @@
 using ApiKeyService.Application.Models.ApiKey;
-using MediatR;
 
 namespace ApiKeyService.Application.Commands;
 
@@ -12,5 +11,5 @@ public record CreateApiKeyCommand(
     int UserId,
     string CreatedBy,
     ApiKeyCreateRequestModel Request
-) : IRequest<Result<ApiKeyCreatedResult>>;
+);
 

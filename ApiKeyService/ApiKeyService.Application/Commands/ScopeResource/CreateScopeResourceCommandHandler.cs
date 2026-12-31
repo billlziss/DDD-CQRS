@@ -1,12 +1,11 @@
 using ApiKeyService.Application.Commands.ScopeResource;
 using ApiKeyService.Domain.Interfaces;
 using Datum.Shared.Domain;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace ApiKeyService.Application.Commands.Handlers;
 
-public class CreateScopeResourceCommandHandler : IRequestHandler<CreateScopeResourceCommand, Result<int>>
+public class CreateScopeResourceCommandHandler
 {
     private readonly IScopeResourceRepository _repository;
     private readonly ISaveChanges _saveChanges;
@@ -22,7 +21,7 @@ public class CreateScopeResourceCommandHandler : IRequestHandler<CreateScopeReso
         _logger = logger;
     }
 
-    public async Task<Result<int>> Handle(CreateScopeResourceCommand request, CancellationToken ct)
+    public virtual async Task<Result<int>> HandleAsync(CreateScopeResourceCommand request, CancellationToken ct)
     {
         // Check if resource code already exists
         var existing = await _repository.GetByCodeAsync(request.Code, ct);

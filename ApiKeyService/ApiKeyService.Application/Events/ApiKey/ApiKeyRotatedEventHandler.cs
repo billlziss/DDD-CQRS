@@ -1,12 +1,11 @@
 using ApiKeyService.Application.Services;
 using ApiKeyService.Domain.Events;
-using Datum.Shared.Application;
-using MediatR;
+using Datum.Shared.Domain;
 using Microsoft.Extensions.Logging;
 
 namespace ApiKeyService.Application.Events;
 
-public class ApiKeyRotatedEventHandler : INotificationHandler<DomainEventNotification<ApiKeyRotatedEvent>>
+public class ApiKeyRotatedEventHandler : IDomainEventHandler<ApiKeyRotatedEvent>
 {
     private readonly ILogger<ApiKeyRotatedEventHandler> _logger;
     private readonly IApiKeyValidationCache _validationCache;
@@ -19,10 +18,8 @@ public class ApiKeyRotatedEventHandler : INotificationHandler<DomainEventNotific
         _validationCache = validationCache;
     }
 
-    public Task Handle(DomainEventNotification<ApiKeyRotatedEvent> notification, CancellationToken ct)
+    public virtual Task HandleAsync(ApiKeyRotatedEvent domainEvent, CancellationToken ct)
     {
-        var domainEvent = notification.DomainEvent;
-
         _logger.LogInformation(
             "Domain Event: API Key Rotated - OldKeyId: {OldApiKeyId}, NewKeyId: {NewApiKeyId}, UserId: {UserId}",
             domainEvent.OldApiKeyId,

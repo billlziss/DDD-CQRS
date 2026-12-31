@@ -4,11 +4,10 @@ using ApiKeyService.Application.Models.Scope;
 using ApiKeyService.Application.Queries.ScopeResource;
 using ApiKeyService.Domain.Interfaces;
 using ApiKeyService.Domain.ValueObjects;
-using MediatR;
 
 namespace ApiKeyService.Application.Queries.Handlers;
 
-public class GetScopeResourceByIdQueryHandler : IRequestHandler<GetScopeResourceByIdQuery, Result<ScopeResourceResponseModel>>
+public class GetScopeResourceByIdQueryHandler
 {
     private readonly IScopeResourceRepository _repository;
 
@@ -17,7 +16,7 @@ public class GetScopeResourceByIdQueryHandler : IRequestHandler<GetScopeResource
         _repository = repository;
     }
 
-    public async Task<Result<ScopeResourceResponseModel>> Handle(GetScopeResourceByIdQuery request, CancellationToken ct)
+    public virtual async Task<Result<ScopeResourceResponseModel>> HandleAsync(GetScopeResourceByIdQuery request, CancellationToken ct)
     {
         var resource = await _repository.GetByIdAsync(ScopeResourceId.From(request.Id), ct);
 

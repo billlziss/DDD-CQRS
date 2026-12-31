@@ -1,11 +1,16 @@
+using ApiKeyService.Application.Commands.Handlers;
+using ApiKeyService.Application.Events;
+using ApiKeyService.Application.Queries.Handlers;
 using ApiKeyService.Application.Services;
+using ApiKeyService.Domain.Events;
 using ApiKeyService.Domain.Interfaces;
+using Datum.Shared.Domain;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace ApiKeyService.Application;
 
 /// <summary>
-/// Marker class for Application assembly. Used for MediatR handler registration.
+/// Marker class for Application assembly. Used for validator registration.
 /// </summary>
 public class ApplicationAssemblyMarker { }
 
@@ -16,6 +21,7 @@ public class ApplicationAssemblyMarker { }
 /// Services registered here:
 /// - IEndpointScopeMappingService: Service for retrieving required scopes for API endpoints (with caching)
 /// - IScopeValidationService: Service for validating scope definitions
+/// - Command, query and domain event handlers
 ///
 /// Dependencies:
 /// - Requires Domain layer interfaces
@@ -37,6 +43,35 @@ public static class ServiceCollectionExtensions
         services.AddTransient<IApiKeyValidationService, ApiKeyValidationService>();
         services.AddTransient<IEndpointScopeMappingService, EndpointScopeMappingService>();
         services.AddTransient<IScopeValidationService, Services.ScopeValidationService>();
+
+        // Command and query handlers, injected directly into the classes that use them
+        services.AddTransient<CreateApiKeyCommandHandler>();
+        services.AddTransient<DeleteApiKeyCommandHandler>();
+        services.AddTransient<RevokeApiKeyCommandHandler>();
+        services.AddTransient<RotateApiKeyCommandHandler>();
+        services.AddTransient<CreateEndpointMappingCommandHandler>();
+        services.AddTransient<DeleteEndpointMappingCommandHandler>();
+        services.AddTransient<UpdateEndpointMappingCommandHandler>();
+        services.AddTransient<CreateScopeActionCommandHandler>();
+        services.AddTransient<UpdateScopeActionCommandHandler>();
+        services.AddTransient<CreateScopeDefinitionCommandHandler>();
+        services.AddTransient<CreateScopeResourceCommandHandler>();
+        services.AddTransient<UpdateScopeResourceCommandHandler>();
+        services.AddTransient<GetApiKeyByIdQueryHandler>();
+        services.AddTransient<GetApiKeysByUserIdQueryHandler>();
+        services.AddTransient<ValidateApiKeyQueryHandler>();
+        services.AddTransient<ValidateRequestQueryHandler>();
+        services.AddTransient<GetEndpointMappingsQueryHandler>();
+        services.AddTransient<GetScopeActionByIdQueryHandler>();
+        services.AddTransient<GetScopeActionsQueryHandler>();
+        services.AddTransient<GetScopesQueryHandler>();
+        services.AddTransient<GetScopeResourceByIdQueryHandler>();
+        services.AddTransient<GetScopeResourcesQueryHandler>();
+
+        // Domain event handlers
+        services.AddTransient<IDomainEventHandler<ApiKeyCreatedEvent>, ApiKeyCreatedEventHandler>();
+        services.AddTransient<IDomainEventHandler<ApiKeyRevokedEvent>, ApiKeyRevokedEventHandler>();
+        services.AddTransient<IDomainEventHandler<ApiKeyRotatedEvent>, ApiKeyRotatedEventHandler>();
 
         return services;
     }

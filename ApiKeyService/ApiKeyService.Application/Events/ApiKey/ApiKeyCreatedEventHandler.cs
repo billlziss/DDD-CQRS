@@ -1,11 +1,10 @@
 using ApiKeyService.Domain.Events;
-using Datum.Shared.Application;
-using MediatR;
+using Datum.Shared.Domain;
 using Microsoft.Extensions.Logging;
 
 namespace ApiKeyService.Application.Events;
 
-public class ApiKeyCreatedEventHandler : INotificationHandler<DomainEventNotification<ApiKeyCreatedEvent>>
+public class ApiKeyCreatedEventHandler : IDomainEventHandler<ApiKeyCreatedEvent>
 {
     private readonly ILogger<ApiKeyCreatedEventHandler> _logger;
 
@@ -14,10 +13,8 @@ public class ApiKeyCreatedEventHandler : INotificationHandler<DomainEventNotific
         _logger = logger;
     }
 
-    public Task Handle(DomainEventNotification<ApiKeyCreatedEvent> notification, CancellationToken ct)
+    public virtual Task HandleAsync(ApiKeyCreatedEvent domainEvent, CancellationToken ct)
     {
-        var domainEvent = notification.DomainEvent;
-
         _logger.LogInformation(
             "Domain Event: API Key Created - KeyId: {ApiKeyId}, UserId: {UserId}, Label: {Label}",
             domainEvent.ApiKeyId,

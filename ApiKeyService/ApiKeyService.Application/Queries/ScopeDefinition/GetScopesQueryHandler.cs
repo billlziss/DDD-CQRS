@@ -1,10 +1,9 @@
 using ApiKeyService.Application.Mappings;
 using ApiKeyService.Domain.Interfaces;
-using MediatR;
 
 namespace ApiKeyService.Application.Queries.Handlers;
 
-public class GetScopesQueryHandler : IRequestHandler<GetScopesQuery, Result<List<ScopeDefinitionResponseModel>>>
+public class GetScopesQueryHandler
 {
     private readonly IScopeDefinitionRepository _repository;
 
@@ -13,7 +12,7 @@ public class GetScopesQueryHandler : IRequestHandler<GetScopesQuery, Result<List
         _repository = repository;
     }
 
-    public async Task<Result<List<ScopeDefinitionResponseModel>>> Handle(GetScopesQuery request, CancellationToken ct)
+    public virtual async Task<Result<List<ScopeDefinitionResponseModel>>> HandleAsync(GetScopesQuery request, CancellationToken ct)
     {
         var scopes = await _repository.GetActiveAsync(ct);
 

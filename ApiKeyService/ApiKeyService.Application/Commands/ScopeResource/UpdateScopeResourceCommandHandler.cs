@@ -2,12 +2,11 @@ using ApiKeyService.Application.Commands.ScopeResource;
 using ApiKeyService.Domain.Interfaces;
 using ApiKeyService.Domain.ValueObjects;
 using Datum.Shared.Domain;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace ApiKeyService.Application.Commands.Handlers;
 
-public class UpdateScopeResourceCommandHandler : IRequestHandler<UpdateScopeResourceCommand, Result<Unit>>
+public class UpdateScopeResourceCommandHandler
 {
     private readonly IScopeResourceRepository _repository;
     private readonly ISaveChanges _saveChanges;
@@ -23,7 +22,7 @@ public class UpdateScopeResourceCommandHandler : IRequestHandler<UpdateScopeReso
         _logger = logger;
     }
 
-    public async Task<Result<Unit>> Handle(UpdateScopeResourceCommand request, CancellationToken ct)
+    public virtual async Task<Result<Unit>> HandleAsync(UpdateScopeResourceCommand request, CancellationToken ct)
     {
         var resource = await _repository.GetByIdAsync(ScopeResourceId.From(request.Id), ct);
         if (resource == null)

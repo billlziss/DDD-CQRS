@@ -5,7 +5,8 @@ using ApiKeyService.Application.Models.Auth;
 using ApiKeyService.Application.Queries;
 using Datum.Shared.Api;
 using ApiKeyService.Application.Services;
-using MediatR;
+using ApiKeyService.Application.Commands.Handlers;
+using ApiKeyService.Application.Queries.Handlers;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -19,17 +20,39 @@ namespace ApiKeyService.API.Controllers;
 [Authorize]
 public class ApiKeysController : DatumControllerBase
 {
-    private readonly IMediator _mediator;
+    private readonly CreateApiKeyCommandHandler _createApiKey;
+    private readonly GetApiKeysByUserIdQueryHandler _getApiKeysByUserId;
+    private readonly GetApiKeyByIdQueryHandler _getApiKeyById;
+    private readonly RevokeApiKeyCommandHandler _revokeApiKey;
+    private readonly RotateApiKeyCommandHandler _rotateApiKey;
+    private readonly DeleteApiKeyCommandHandler _deleteApiKey;
+    private readonly ValidateApiKeyQueryHandler _validateApiKey;
+    private readonly ValidateRequestQueryHandler _validateRequest;
     private readonly IUserContextService _userContext;
 
     /// <summary>
     /// Initializes a new instance of the ApiKeysController class.
     /// </summary>
-    /// <param name="mediator">MediatR mediator for sending commands and queries</param>
     /// <param name="userContext">Service for accessing current user context</param>
-    public ApiKeysController(IMediator mediator, IUserContextService userContext)
+    public ApiKeysController(
+        CreateApiKeyCommandHandler createApiKey,
+        GetApiKeysByUserIdQueryHandler getApiKeysByUserId,
+        GetApiKeyByIdQueryHandler getApiKeyById,
+        RevokeApiKeyCommandHandler revokeApiKey,
+        RotateApiKeyCommandHandler rotateApiKey,
+        DeleteApiKeyCommandHandler deleteApiKey,
+        ValidateApiKeyQueryHandler validateApiKey,
+        ValidateRequestQueryHandler validateRequest,
+        IUserContextService userContext)
     {
-        _mediator = mediator;
+        _createApiKey = createApiKey;
+        _getApiKeysByUserId = getApiKeysByUserId;
+        _getApiKeyById = getApiKeyById;
+        _revokeApiKey = revokeApiKey;
+        _rotateApiKey = rotateApiKey;
+        _deleteApiKey = deleteApiKey;
+        _validateApiKey = validateApiKey;
+        _validateRequest = validateRequest;
         _userContext = userContext;
     }
 
@@ -46,7 +69,7 @@ public class ApiKeysController : DatumControllerBase
     public async Task<IActionResult> Create([FromBody] ApiKeyCreateRequestModel request, CancellationToken ct)
     {
         var command = new CreateApiKeyCommand(_userContext.GetUserId(), _userContext.GetUserName(), request);
-        var result = await _mediator.Send(command, ct);
+        var result = await _createApiKey.HandleAsync(command, ct);
         return ToApiCreatedResponse(result, nameof(GetById), new { id = result.Value?.Id }, "API key created successfully. Use GET /api/v1/apikeys/{id} for full metadata.");
     }
 
@@ -60,7 +83,7 @@ public class ApiKeysController : DatumControllerBase
     public async Task<IActionResult> GetAll(CancellationToken ct)
     {
         var query = new GetApiKeysByUserIdQuery(_userContext.GetUserId());
-        return ToApiResponse(await _mediator.Send(query, ct));
+        return ToApiResponse(await _getApiKeysByUserId.HandleAsync(query, ct));
     }
 
     /// <summary>
@@ -76,7 +99,7 @@ public class ApiKeysController : DatumControllerBase
     public async Task<IActionResult> GetById(int id, CancellationToken ct)
     {
         var query = new GetApiKeyByIdQuery(id, _userContext.GetUserId());
-        return ToApiResponse(await _mediator.Send(query, ct));
+        return ToApiResponse(await _getApiKeyById.HandleAsync(query, ct));
     }
 
     /// <summary>
@@ -92,7 +115,7 @@ public class ApiKeysController : DatumControllerBase
     public async Task<IActionResult> Revoke(int id, CancellationToken ct)
     {
         var command = new RevokeApiKeyCommand(id, _userContext.GetUserId(), _userContext.GetUserName());
-        var result = await _mediator.Send(command, ct);
+        var result = await _revokeApiKey.HandleAsync(command, ct);
         return ToApiResponse(result, "API key revoked successfully");
     }
 
@@ -111,7 +134,7 @@ public class ApiKeysController : DatumControllerBase
     public async Task<IActionResult> Rotate(int id, [FromBody] ApiKeyRotateRequestModel request, CancellationToken ct)
     {
         var command = new RotateApiKeyCommand(id, _userContext.GetUserId(), _userContext.GetUserName(), request.ImmediateRevoke);
-        var result = await _mediator.Send(command, ct);
+        var result = await _rotateApiKey.HandleAsync(command, ct);
         return ToApiResponse(result, "API key rotated successfully. Use GET /api/v1/apikeys/{id} for full metadata.");
     }
 
@@ -128,7 +151,7 @@ public class ApiKeysController : DatumControllerBase
     public async Task<IActionResult> Delete(int id, CancellationToken ct)
     {
         var command = new DeleteApiKeyCommand(id, _userContext.GetUserId());
-        var result = await _mediator.Send(command, ct);
+        var result = await _deleteApiKey.HandleAsync(command, ct);
         return ToApiResponse(result, "API key deleted successfully");
     }
 
@@ -157,7 +180,7 @@ public class ApiKeysController : DatumControllerBase
         }
 
         var query = new ValidateApiKeyQuery(apiKey);
-        var result = await _mediator.Send(query, ct);
+        var result = await _validateApiKey.HandleAsync(query, ct);
 
         if (!result.IsSuccess)
         {
@@ -195,7 +218,7 @@ public class ApiKeysController : DatumControllerBase
     public async Task<IActionResult> ValidateRequest([FromBody] ValidateRequestModel request, CancellationToken ct)
     {
         var query = new ValidateRequestQuery(request.ApiKey, request.HttpMethod, request.Route);
-        var result = await _mediator.Send(query, ct);
+        var result = await _validateRequest.HandleAsync(query, ct);
 
         if (!result.IsSuccess)
         {

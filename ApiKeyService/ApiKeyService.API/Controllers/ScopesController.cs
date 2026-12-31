@@ -2,7 +2,8 @@ using ApiKeyService.Application.Commands;
 using ApiKeyService.Application.Models.Scope;
 using ApiKeyService.Application.Queries;
 using Datum.Shared.Api;
-using MediatR;
+using ApiKeyService.Application.Commands.Handlers;
+using ApiKeyService.Application.Queries.Handlers;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -12,9 +13,16 @@ namespace ApiKeyService.API.Controllers;
 [Authorize(Policy = "AdminOnly")]
 public class ScopesController : DatumControllerBase
 {
-    private readonly IMediator _mediator;
+    private readonly CreateScopeDefinitionCommandHandler _createScopeDefinition;
+    private readonly GetScopesQueryHandler _getScopes;
 
-    public ScopesController(IMediator mediator) => _mediator = mediator;
+    public ScopesController(
+        CreateScopeDefinitionCommandHandler createScopeDefinition,
+        GetScopesQueryHandler getScopes)
+    {
+        _createScopeDefinition = createScopeDefinition;
+        _getScopes = getScopes;
+    }
 
     [HttpPost]
     [ProducesResponseType(typeof(ApiResponse<int>), StatusCodes.Status201Created)]
@@ -24,7 +32,7 @@ public class ScopesController : DatumControllerBase
     public async Task<IActionResult> Create([FromBody] CreateScopeDefinitionRequestModel request, CancellationToken ct)
     {
         var command = new CreateScopeDefinitionCommand(request.ActionId, request.ResourceId, request.Description);
-        var result = await _mediator.Send(command, ct);
+        var result = await _createScopeDefinition.HandleAsync(command, ct);
         return ToApiCreatedResponse(result, nameof(GetAll), successMessage: "Scope created successfully");
     }
 
@@ -33,6 +41,6 @@ public class ScopesController : DatumControllerBase
     public async Task<IActionResult> GetAll(CancellationToken ct)
     {
         var query = new GetScopesQuery();
-        return ToApiResponse(await _mediator.Send(query, ct));
+        return ToApiResponse(await _getScopes.HandleAsync(query, ct));
     }
 }

@@ -2,7 +2,8 @@ using ApiKeyService.Application.Commands.ScopeAction;
 using ApiKeyService.Application.Models.Scope;
 using ApiKeyService.Application.Queries.ScopeAction;
 using Datum.Shared.Api;
-using MediatR;
+using ApiKeyService.Application.Commands.Handlers;
+using ApiKeyService.Application.Queries.Handlers;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -12,9 +13,22 @@ namespace ApiKeyService.API.Controllers;
 [Authorize(Policy = "AdminOnly")]
 public class ScopeActionsController : DatumControllerBase
 {
-    private readonly IMediator _mediator;
+    private readonly CreateScopeActionCommandHandler _createScopeAction;
+    private readonly GetScopeActionsQueryHandler _getScopeActions;
+    private readonly GetScopeActionByIdQueryHandler _getScopeActionById;
+    private readonly UpdateScopeActionCommandHandler _updateScopeAction;
 
-    public ScopeActionsController(IMediator mediator) => _mediator = mediator;
+    public ScopeActionsController(
+        CreateScopeActionCommandHandler createScopeAction,
+        GetScopeActionsQueryHandler getScopeActions,
+        GetScopeActionByIdQueryHandler getScopeActionById,
+        UpdateScopeActionCommandHandler updateScopeAction)
+    {
+        _createScopeAction = createScopeAction;
+        _getScopeActions = getScopeActions;
+        _getScopeActionById = getScopeActionById;
+        _updateScopeAction = updateScopeAction;
+    }
 
     [HttpPost]
     [ProducesResponseType(typeof(ApiResponse<int>), StatusCodes.Status201Created)]
@@ -27,7 +41,7 @@ public class ScopeActionsController : DatumControllerBase
             request.Name,
             request.Description,
             request.DisplayOrder);
-        var result = await _mediator.Send(command, ct);
+        var result = await _createScopeAction.HandleAsync(command, ct);
         return ToApiCreatedResponse(result, nameof(GetById), new { id = result.Value }, successMessage: "Scope action created successfully");
     }
 
@@ -36,7 +50,7 @@ public class ScopeActionsController : DatumControllerBase
     public async Task<IActionResult> GetAll([FromQuery] bool activeOnly = false, CancellationToken ct = default)
     {
         var query = new GetScopeActionsQuery(activeOnly);
-        return ToApiResponse(await _mediator.Send(query, ct));
+        return ToApiResponse(await _getScopeActions.HandleAsync(query, ct));
     }
 
     [HttpGet("{id:int}")]
@@ -45,7 +59,7 @@ public class ScopeActionsController : DatumControllerBase
     public async Task<IActionResult> GetById(int id, CancellationToken ct)
     {
         var query = new GetScopeActionByIdQuery(id);
-        return ToApiResponse(await _mediator.Send(query, ct));
+        return ToApiResponse(await _getScopeActionById.HandleAsync(query, ct));
     }
 
     [HttpPut("{id:int}")]
@@ -59,7 +73,7 @@ public class ScopeActionsController : DatumControllerBase
             request.Name,
             request.Description,
             request.DisplayOrder);
-        var result = await _mediator.Send(command, ct);
+        var result = await _updateScopeAction.HandleAsync(command, ct);
         if (!result.IsSuccess)
         {
             return ToApiResponse(result);

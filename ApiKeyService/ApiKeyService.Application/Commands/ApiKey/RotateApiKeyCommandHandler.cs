@@ -3,12 +3,11 @@ using ApiKeyService.Application.Services;
 using ApiKeyService.Domain.Entities;
 using ApiKeyService.Domain.Interfaces;
 using Datum.Shared.Domain;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace ApiKeyService.Application.Commands.Handlers;
 
-public class RotateApiKeyCommandHandler : IRequestHandler<RotateApiKeyCommand, Result<ApiKeyCreatedResult>>
+public class RotateApiKeyCommandHandler
 {
     private readonly IApiKeyAuthorizationService _authorizationService;
     private readonly IApiKeyRepository _repository;
@@ -33,7 +32,7 @@ public class RotateApiKeyCommandHandler : IRequestHandler<RotateApiKeyCommand, R
         _logger = logger;
     }
 
-    public async Task<Result<ApiKeyCreatedResult>> Handle(RotateApiKeyCommand request, CancellationToken ct)
+    public virtual async Task<Result<ApiKeyCreatedResult>> HandleAsync(RotateApiKeyCommand request, CancellationToken ct)
     {
         var authResult = await _authorizationService.AuthorizeAccessAsync(
             request.ApiKeyId, request.UserId, "rotate", ct);

@@ -1,15 +1,12 @@
-using Datum.Shared.Application;
 using Datum.Shared.Domain;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace Datum.Shared.Infrastructure.MessageBus;
 
 /// <summary>
-/// MediatR notification handler that publishes integration events to the message bus.
-/// This handler listens to all domain events and publishes integration events to the message bus.
+/// Listens to all domain events and publishes the integration events among them to the message bus.
 /// </summary>
-public class IntegrationEventPublisher : INotificationHandler<DomainEventNotification<IDomainEvent>>
+public class IntegrationEventPublisher : IDomainEventHandler<IDomainEvent>
 {
     private readonly IMessageBus _messageBus;
     private readonly ILogger<IntegrationEventPublisher> _logger;
@@ -22,10 +19,8 @@ public class IntegrationEventPublisher : INotificationHandler<DomainEventNotific
         _logger = logger;
     }
 
-    public async Task Handle(DomainEventNotification<IDomainEvent> notification, CancellationToken ct)
+    public virtual async Task HandleAsync(IDomainEvent domainEvent, CancellationToken ct)
     {
-        var domainEvent = notification.DomainEvent;
-
         // Only publish integration events (events that implement IIntegrationEvent)
         if (domainEvent is IIntegrationEvent integrationEvent)
         {

@@ -4,13 +4,14 @@ using ApiKeyService.Domain.Entities;
 using ApiKeyService.Domain.Interfaces;
 using ApiKeyService.Domain.ValueObjects;
 using Datum.Shared.Domain;
-using MediatR;
+using FluentValidation;
 using Microsoft.Extensions.Logging;
 
 namespace ApiKeyService.Application.Commands.Handlers;
 
-public class CreateApiKeyCommandHandler : IRequestHandler<CreateApiKeyCommand, Result<ApiKeyCreatedResult>>
+public class CreateApiKeyCommandHandler
 {
+    private readonly IValidator<CreateApiKeyCommand> _validator;
     private readonly IApiKeyRepository _repository;
     private readonly IApiKeyHashingService _hashingService;
     private readonly IScopeValidationService _scopeValidationService;
@@ -18,12 +19,14 @@ public class CreateApiKeyCommandHandler : IRequestHandler<CreateApiKeyCommand, R
     private readonly ILogger<CreateApiKeyCommandHandler> _logger;
 
     public CreateApiKeyCommandHandler(
+        IValidator<CreateApiKeyCommand> validator,
         IApiKeyRepository repository,
         IApiKeyHashingService hashingService,
         IScopeValidationService scopeValidationService,
         ISaveChanges saveChanges,
         ILogger<CreateApiKeyCommandHandler> logger)
     {
+        _validator = validator;
         _repository = repository;
         _hashingService = hashingService;
         _scopeValidationService = scopeValidationService;
@@ -31,8 +34,10 @@ public class CreateApiKeyCommandHandler : IRequestHandler<CreateApiKeyCommand, R
         _logger = logger;
     }
 
-    public async Task<Result<ApiKeyCreatedResult>> Handle(CreateApiKeyCommand request, CancellationToken ct)
+    public virtual async Task<Result<ApiKeyCreatedResult>> HandleAsync(CreateApiKeyCommand request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         // Validate that scopes exist in scope definitions
         var invalidScopes = await _scopeValidationService.ValidateScopesAsync(request.Request.Scopes, ct);
         if (invalidScopes.Any())

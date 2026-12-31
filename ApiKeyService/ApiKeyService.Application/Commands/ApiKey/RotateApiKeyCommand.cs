@@ -1,5 +1,4 @@
 using ApiKeyService.Application.Models.ApiKey;
-using MediatR;
 
 namespace ApiKeyService.Application.Commands;
 
@@ -13,5 +12,5 @@ public record RotateApiKeyCommand(
     int UserId,
     string RotatedBy,
     bool ImmediateRevoke
-) : IRequest<Result<ApiKeyCreatedResult>>;
+);
 

@@ -1,22 +1,24 @@
-using Datum.Shared.Application;
+using System.Reflection;
 using Datum.Shared.Domain;
-using MediatR;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
 namespace Datum.Shared.Infrastructure;
 
 /// <summary>
-/// MediatR-based implementation of IDomainEventDispatcher.
-/// Wraps domain events in DomainEventNotification and publishes them via MediatR.
+/// Passes each domain event to the <see cref="IDomainEventHandler{TDomainEvent}"/> classes registered for its type.
 /// </summary>
 public class DomainEventDispatcher : IDomainEventDispatcher
 {
-    private readonly IMediator _mediator;
+    private static readonly MethodInfo DispatchMethod = typeof(DomainEventDispatcher)
+        .GetMethod(nameof(DispatchToHandlersAsync), BindingFlags.Instance | BindingFlags.NonPublic)!;
+
+    private readonly IServiceProvider _services;
     private readonly ILogger<DomainEventDispatcher> _logger;
 
-    public DomainEventDispatcher(IMediator mediator, ILogger<DomainEventDispatcher> logger)
+    public DomainEventDispatcher(IServiceProvider services, ILogger<DomainEventDispatcher> logger)
     {
-        _mediator = mediator;
+        _services = services;
         _logger = logger;
     }
 
@@ -26,10 +28,10 @@ public class DomainEventDispatcher : IDomainEventDispatcher
         {
             try
             {
-                // Create generic notification wrapper using reflection
-                // This eliminates the need for individual notification classes and switch statements
-                var notification = CreateNotification(domainEvent);
-                await _mediator.Publish(notification, ct);
+                await (Task)DispatchMethod
+                    .MakeGenericMethod(domainEvent.GetType())
+                    .Invoke(this, new object[] { domainEvent, ct })!;
+                await DispatchToHandlersAsync(domainEvent, ct);
                 _logger.LogDebug("Dispatched domain event: {EventType}", domainEvent.GetType().Name);
             }
             catch (Exception ex)
@@ -40,11 +42,12 @@ public class DomainEventDispatcher : IDomainEventDispatcher
         }
     }
 
-    private static INotification CreateNotification(IDomainEvent domainEvent)
+    private async Task DispatchToHandlersAsync<TDomainEvent>(TDomainEvent domainEvent, CancellationToken ct)
+        where TDomainEvent : IDomainEvent
     {
-        // Create DomainEventNotification<TDomainEvent> dynamically
-        var eventType = domainEvent.GetType();
-        var notificationType = typeof(DomainEventNotification<>).MakeGenericType(eventType);
-        return (INotification)Activator.CreateInstance(notificationType, domainEvent)!;
+        foreach (var handler in _services.GetServices<IDomainEventHandler<TDomainEvent>>())
+        {
+            await handler.HandleAsync(domainEvent, ct);
+        }
     }
 }

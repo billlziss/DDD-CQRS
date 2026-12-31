@@ -1,4 +1,3 @@
-using MediatR;
 
 namespace ApiKeyService.Application.Commands;
 
@@ -10,5 +9,5 @@ public record CreateEndpointMappingCommand(
     string HttpMethod,
     string Route,
     List<string> RequiredScopes
-) : IRequest<Result<int>>;
+);
 

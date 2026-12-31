@@ -1,12 +1,11 @@
 using ApiKeyService.Application.Services;
 using ApiKeyService.Domain.Events;
-using Datum.Shared.Application;
-using MediatR;
+using Datum.Shared.Domain;
 using Microsoft.Extensions.Logging;
 
 namespace ApiKeyService.Application.Events;
 
-public class ApiKeyRevokedEventHandler : INotificationHandler<DomainEventNotification<ApiKeyRevokedEvent>>
+public class ApiKeyRevokedEventHandler : IDomainEventHandler<ApiKeyRevokedEvent>
 {
     private readonly ILogger<ApiKeyRevokedEventHandler> _logger;
     private readonly IApiKeyValidationCache _validationCache;
@@ -19,10 +18,8 @@ public class ApiKeyRevokedEventHandler : INotificationHandler<DomainEventNotific
         _validationCache = validationCache;
     }
 
-    public Task Handle(DomainEventNotification<ApiKeyRevokedEvent> notification, CancellationToken ct)
+    public virtual Task HandleAsync(ApiKeyRevokedEvent domainEvent, CancellationToken ct)
     {
-        var domainEvent = notification.DomainEvent;
-
         _logger.LogInformation(
             "Domain Event: API Key Revoked - KeyId: {ApiKeyId}, UserId: {UserId}, RevokedBy: {RevokedBy}",
             domainEvent.ApiKeyId,

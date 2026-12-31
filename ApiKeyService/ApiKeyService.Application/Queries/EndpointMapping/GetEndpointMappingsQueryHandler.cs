@@ -1,10 +1,9 @@
 using ApiKeyService.Application.Mappings;
 using ApiKeyService.Domain.Interfaces;
-using MediatR;
 
 namespace ApiKeyService.Application.Queries.Handlers;
 
-public class GetEndpointMappingsQueryHandler : IRequestHandler<GetEndpointMappingsQuery, Result<List<EndpointMappingResponseModel>>>
+public class GetEndpointMappingsQueryHandler
 {
     private readonly IEndpointScopeMappingRepository _repository;
 
@@ -13,7 +12,7 @@ public class GetEndpointMappingsQueryHandler : IRequestHandler<GetEndpointMappin
         _repository = repository;
     }
 
-    public async Task<Result<List<EndpointMappingResponseModel>>> Handle(GetEndpointMappingsQuery request, CancellationToken ct)
+    public virtual async Task<Result<List<EndpointMappingResponseModel>>> HandleAsync(GetEndpointMappingsQuery request, CancellationToken ct)
     {
         var mappings = await _repository.GetActiveAsync(ct);
 

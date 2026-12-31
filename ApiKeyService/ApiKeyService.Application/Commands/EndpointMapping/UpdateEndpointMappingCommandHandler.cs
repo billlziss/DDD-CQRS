@@ -2,12 +2,11 @@ using ApiKeyService.Application.Services;
 using ApiKeyService.Domain.Interfaces;
 using ApiKeyService.Domain.ValueObjects;
 using Datum.Shared.Domain;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace ApiKeyService.Application.Commands.Handlers;
 
-public class UpdateEndpointMappingCommandHandler : IRequestHandler<UpdateEndpointMappingCommand, Result<Unit>>
+public class UpdateEndpointMappingCommandHandler
 {
     private readonly IEndpointScopeMappingRepository _repository;
     private readonly IScopeValidationService _scopeValidationService;
@@ -26,7 +25,7 @@ public class UpdateEndpointMappingCommandHandler : IRequestHandler<UpdateEndpoin
         _logger = logger;
     }
 
-    public async Task<Result<Unit>> Handle(UpdateEndpointMappingCommand request, CancellationToken ct)
+    public virtual async Task<Result<Unit>> HandleAsync(UpdateEndpointMappingCommand request, CancellationToken ct)
     {
         var mappingId = EndpointMappingId.From(request.MappingId);
         var mapping = await _repository.GetByIdAsync(mappingId, ct);

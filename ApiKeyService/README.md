@@ -114,7 +114,6 @@ ApiKeyService/
 │       ├── Controllers/              # HTTP controllers
 │       ├── Authentication/           # API key authentication
 │       ├── Authorization/            # Scope-based authorization
-│       ├── Behaviors/                # MediatR pipeline behaviors
 │       ├── Middleware/               # Exception handling
 │       └── Program.cs                # Application entry point
 │
@@ -209,12 +208,12 @@ Read these documents in order:
 ```csharp
 // Creating an API key (Command)
 var command = new CreateApiKeyCommand(userId, createdBy, request);
-var result = await _mediator.Send(command, ct);
+var result = await _createApiKey.HandleAsync(command, ct);
 return ToCreatedResult(result, nameof(GetById), new { id = result.Value?.Id });
 
 // Getting an API key (Query)
 var query = new GetApiKeyByIdQuery(id, userId);
-return ToResult(await _mediator.Send(query, ct));
+return ToResult(await _getApiKeyById.HandleAsync(query, ct));
 ```
 
 ---
@@ -276,7 +275,7 @@ return ToResult(await _mediator.Send(query, ct));
 - .NET 8.0
 - ASP.NET Core 8.0
 - Entity Framework Core 8.0
-- MediatR (CQRS)
+- CQRS with handler classes injected directly (no MediatR)
 - FluentValidation
 
 ### Key Packages

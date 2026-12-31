@@ -134,7 +134,7 @@
 - `ScopesController` - Scope management
 - `EndpointMappingsController` - Endpoint mapping management
 - `DynamicScopeAuthorizationHandler` - Dynamic scope checking
-- `MediatRApiKeyValidator` - API key validation handler
+- `LocalApiKeyValidator` - API key validation handler
 
 ### 2. Application Layer (`ApiKeyService.Application`)
 **Responsibilities:**

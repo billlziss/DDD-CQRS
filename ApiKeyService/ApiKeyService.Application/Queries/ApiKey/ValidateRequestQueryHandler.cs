@@ -1,31 +1,36 @@
 using ApiKeyService.Application.Services;
 using ApiKeyService.Domain.Interfaces;
-using MediatR;
+using FluentValidation;
 using Microsoft.Extensions.Logging;
 
 namespace ApiKeyService.Application.Queries.Handlers;
 
-public class ValidateRequestQueryHandler : IRequestHandler<ValidateRequestQuery, Result<AuthValidationResponseModel>>
+public class ValidateRequestQueryHandler
 {
+    private readonly IValidator<ValidateRequestQuery> _validator;
     private readonly IApiKeyValidationService _validationService;
     private readonly IEndpointScopeMappingRepository _endpointMappingRepository;
     private readonly IScopeValidationService _scopeValidationService;
     private readonly ILogger<ValidateRequestQueryHandler> _logger;
 
     public ValidateRequestQueryHandler(
+        IValidator<ValidateRequestQuery> validator,
         IApiKeyValidationService validationService,
         IEndpointScopeMappingRepository endpointMappingRepository,
         IScopeValidationService scopeValidationService,
         ILogger<ValidateRequestQueryHandler> logger)
     {
+        _validator = validator;
         _validationService = validationService;
         _endpointMappingRepository = endpointMappingRepository;
         _scopeValidationService = scopeValidationService;
         _logger = logger;
     }
 
-    public async Task<Result<AuthValidationResponseModel>> Handle(ValidateRequestQuery request, CancellationToken ct)
+    public virtual async Task<Result<AuthValidationResponseModel>> HandleAsync(ValidateRequestQuery request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         // 1. Validate API key
         var keyResult = await _validationService.ValidateAsync(request.ApiKey, ct);
 

@@ -1,4 +1,3 @@
-using MediatR;
 
 namespace ApiKeyService.Application.Commands;
 
@@ -9,5 +8,5 @@ namespace ApiKeyService.Application.Commands;
 public record UpdateEndpointMappingCommand(
     int MappingId,
     List<string> RequiredScopes
-) : IRequest<Result<Unit>>;
+);
 

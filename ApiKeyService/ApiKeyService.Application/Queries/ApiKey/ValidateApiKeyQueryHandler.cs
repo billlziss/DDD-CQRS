@@ -1,19 +1,23 @@
 using ApiKeyService.Application.Services;
-using MediatR;
+using FluentValidation;
 
 namespace ApiKeyService.Application.Queries.Handlers;
 
-public class ValidateApiKeyQueryHandler : IRequestHandler<ValidateApiKeyQuery, Result<ApiKeyValidationResponseModel>>
+public class ValidateApiKeyQueryHandler
 {
+    private readonly IValidator<ValidateApiKeyQuery> _validator;
     private readonly IApiKeyValidationService _validationService;
 
-    public ValidateApiKeyQueryHandler(IApiKeyValidationService validationService)
+    public ValidateApiKeyQueryHandler(IValidator<ValidateApiKeyQuery> validator, IApiKeyValidationService validationService)
     {
+        _validator = validator;
         _validationService = validationService;
     }
 
-    public async Task<Result<ApiKeyValidationResponseModel>> Handle(ValidateApiKeyQuery request, CancellationToken ct)
+    public virtual async Task<Result<ApiKeyValidationResponseModel>> HandleAsync(ValidateApiKeyQuery request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         var result = await _validationService.ValidateAsync(request.PlaintextKey, ct);
 
         if (!result.IsSuccess)
