@@ -68,6 +68,7 @@ GO
 
 IF USER_ID(N'configuration_service') IS NULL CREATE USER [configuration_service] FOR LOGIN [configuration_service];
 GRANT SELECT ON [dbo].[Configurations] TO [configuration_service];
+GRANT UPDATE ON [dbo].[Configurations] ([ActiveDate], [UpdatedDate]) TO [configuration_service];
 GO
 
 USE [Content];

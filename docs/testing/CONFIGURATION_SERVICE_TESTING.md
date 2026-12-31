@@ -59,8 +59,10 @@ Base path: `{{config_baseUrl}}/api/v1`
 - **Method:** `GET` or `POST`
 - **URL:** `{{config_baseUrl}}/api/v1/configurations/resolve`
 - **Headers:**
-  - `activation_key: YOUR_ACTIVATION_KEY`
-  - `site_url: https://tenant.example.com`
+  - `X-Activation-Key: YOUR_ACTIVATION_KEY`
+  - `X-Site-URL: https://tenant.example.com`
+
+`activation_key` and `site_url` also work on every endpoint that reads headers, but some proxies drop header names with underscores.
 
 **Successful 200 response:**
 
@@ -83,32 +85,32 @@ Base path: `{{config_baseUrl}}/api/v1`
 
 ```json
 {
-  "error": "activation_key and site_url are required (from body or headers)"
+  "status": "error",
+  "message": "Invalid activation key or site URL, or the configuration is inactive or expired",
+  "data": null,
+  "errors": [
+    {
+      "field": null,
+      "code": "Unauthorized",
+      "description": "Invalid activation key or site URL, or the configuration is inactive or expired"
+    }
+  ]
 }
 ```
 
-or
-
-```json
-{
-  "error": "Invalid activation key or site URL, or configuration is inactive/expired"
-}
-```
+The other services call the same endpoint as `POST /api/v1/configuration/resolve`.
 
 ### 3. Get configuration by ID
 
 - **Method:** `GET`
 - **URL:** `{{config_baseUrl}}/api/v1/configurations/123`
+- **Headers:** `X-Activation-Key` and `X-Site-URL` (required)
 
-**200 OK:** single configuration object.
+**200 OK:** the full configuration when it is the caller's own.  For another tenant, only `configurationId`, `siteName` and `siteUrl`.
 
-**404 NotFound:**
+**401 Unauthorized:** the headers are missing or not valid.
 
-```json
-{
-  "error": "Configuration not found or inactive"
-}
-```
+**404 NotFound:** the configuration does not exist or is inactive.
 
 ### 4. Validate tenant credentials (boolean only)
 
@@ -223,6 +225,8 @@ or
 ```
 
 ---
+
+Endpoints that take a JSON body return **400 Bad Request** when a required value is missing.  `POST /pages` succeeds for an unknown key, so that a page never fails to load.
 
 ## Quick sanity checklist
 

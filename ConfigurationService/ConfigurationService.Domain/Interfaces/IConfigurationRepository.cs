@@ -68,6 +68,11 @@ public interface IConfigurationRepository
     Task<Configuration> InsertAsync(Configuration configuration, CancellationToken ct = default);
 
     /// <summary>
+    /// Saves only when the configuration was last active. The service's database login may not change other columns.
+    /// </summary>
+    Task SaveActiveDateAsync(Configuration configuration, CancellationToken ct = default);
+
+    /// <summary>
     /// Updates an existing configuration and saves changes.
     /// </summary>
     Task UpdateAsync(Configuration configuration, CancellationToken ct = default);
