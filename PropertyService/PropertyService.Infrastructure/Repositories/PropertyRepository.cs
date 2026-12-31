@@ -187,45 +187,56 @@ public class PropertyRepository : IPropertyRepository
                 (x.Title != null && x.Title.ToLower().Contains(keyword)));
         }
 
-        // Join with addresses for location filtering
-        var query = from p in propertiesQuery
-                    join a in _context.PropertyAddresses on p.Id equals a.PropertyId into addresses
-                    from address in addresses.DefaultIfEmpty()
-                    join f in _context.PropertyFinancialDetails on p.Id equals f.PropertyId into financials
-                    from financial in financials.DefaultIfEmpty()
-                    where address == null || !address.IsDeleted
-                    select new { Property = p, Address = address, Financial = financial };
+        if (filter.MinOccupancy.HasValue)
+            propertiesQuery = propertiesQuery.Where(x => x.Occupancy >= filter.MinOccupancy.Value);
 
-        // Location filters
+        if (filter.MaxOccupancy.HasValue)
+            propertiesQuery = propertiesQuery.Where(x => x.Occupancy <= filter.MaxOccupancy.Value);
+
+        // Location filters: a property matches when one of its addresses meets all of them
+        var addressesQuery = _context.PropertyAddresses.Where(a => !a.IsDeleted);
+        var hasLocationFilter = false;
+
         if (filter.States != null && filter.States.Any())
         {
-            query = query.Where(x => x.Address != null && filter.States.Contains(x.Address.State!));
+            addressesQuery = addressesQuery.Where(a => filter.States.Contains(a.State!));
+            hasLocationFilter = true;
         }
 
         if (filter.Cities != null && filter.Cities.Any())
         {
-            query = query.Where(x => x.Address != null && filter.Cities.Contains(x.Address.City!));
+            addressesQuery = addressesQuery.Where(a => filter.Cities.Contains(a.City!));
+            hasLocationFilter = true;
         }
 
         if (!string.IsNullOrWhiteSpace(filter.ZipCode))
         {
-            query = query.Where(x => x.Address != null && x.Address.ZipCode == filter.ZipCode);
+            addressesQuery = addressesQuery.Where(a => a.ZipCode == filter.ZipCode);
+            hasLocationFilter = true;
         }
 
-        // Coordinate range filters
         if (filter.MinLatitude.HasValue && filter.MaxLatitude.HasValue)
         {
-            query = query.Where(x => x.Address != null &&
-                x.Address.Latitude >= filter.MinLatitude.Value &&
-                x.Address.Latitude <= filter.MaxLatitude.Value);
+            addressesQuery = addressesQuery.Where(a =>
+                a.Latitude >= filter.MinLatitude.Value && a.Latitude <= filter.MaxLatitude.Value);
+            hasLocationFilter = true;
         }
 
         if (filter.MinLongitude.HasValue && filter.MaxLongitude.HasValue)
         {
-            query = query.Where(x => x.Address != null &&
-                x.Address.Longitude >= filter.MinLongitude.Value &&
-                x.Address.Longitude <= filter.MaxLongitude.Value);
+            addressesQuery = addressesQuery.Where(a =>
+                a.Longitude >= filter.MinLongitude.Value && a.Longitude <= filter.MaxLongitude.Value);
+            hasLocationFilter = true;
         }
+
+        if (hasLocationFilter)
+            propertiesQuery = propertiesQuery.Where(p => addressesQuery.Any(a => a.PropertyId == p.Id));
+
+        // PropertyFinancialDetails has at most one row per property, so this join adds no duplicates
+        var query = from p in propertiesQuery
+                    join f in _context.PropertyFinancialDetails on p.Id equals f.PropertyId into financials
+                    from financial in financials.DefaultIfEmpty()
+                    select new { Property = p, Financial = financial };
 
         // Price filters
         if (filter.MinPrice.HasValue)
@@ -281,57 +292,48 @@ public class PropertyRepository : IPropertyRepository
             query = query.Where(x => x.Financial != null && x.Financial.Walt <= filter.MaxWalt.Value);
         }
 
-        // Occupancy filters
-        if (filter.MinOccupancy.HasValue)
+        var totalCount = await query.CountAsync(ct);
+
+        var descending = filter.SortOrder?.ToLower() == "desc";
+
+        var orderedQuery = filter.SortColumn?.ToLower() switch
         {
-            query = query.Where(x => x.Property.Occupancy >= filter.MinOccupancy.Value);
-        }
-
-        if (filter.MaxOccupancy.HasValue)
-        {
-            query = query.Where(x => x.Property.Occupancy <= filter.MaxOccupancy.Value);
-        }
-
-        // Get distinct properties (in case of multiple addresses)
-        var distinctQuery = query
-            .GroupBy(x => x.Property.Id)
-            .Select(g => g.First());
-
-        // Get total count before pagination
-        var totalCount = await distinctQuery.CountAsync(ct);
-
-        // Apply sorting
-        IOrderedQueryable<dynamic> orderedQuery;
-        var sortOrder = filter.SortOrder?.ToLower() == "desc";
-
-        orderedQuery = filter.SortColumn?.ToLower() switch
-        {
-            "name" => sortOrder
-                ? distinctQuery.OrderByDescending(x => x.Property.Name)
-                : distinctQuery.OrderBy(x => x.Property.Name),
-            "price" => sortOrder
-                ? distinctQuery.OrderByDescending(x => x.Financial != null ? x.Financial.AskingPrice : 0)
-                : distinctQuery.OrderBy(x => x.Financial != null ? x.Financial.AskingPrice : 0),
-            "date" => sortOrder
-                ? distinctQuery.OrderByDescending(x => x.Property.CreatedAt)
-                : distinctQuery.OrderBy(x => x.Property.CreatedAt),
-            "displayorder" => sortOrder
-                ? distinctQuery.OrderByDescending(x => x.Property.DisplayOrder)
-                : distinctQuery.OrderBy(x => x.Property.DisplayOrder),
-            _ => distinctQuery.OrderByDescending(x => x.Property.CreatedAt) // Default sort
+            "name" => descending
+                ? query.OrderByDescending(x => x.Property.Name)
+                : query.OrderBy(x => x.Property.Name),
+            "price" => descending
+                ? query.OrderByDescending(x => x.Financial != null ? x.Financial.AskingPrice : 0)
+                : query.OrderBy(x => x.Financial != null ? x.Financial.AskingPrice : 0),
+            "date" => descending
+                ? query.OrderByDescending(x => x.Property.CreatedAt)
+                : query.OrderBy(x => x.Property.CreatedAt),
+            "displayorder" => descending
+                ? query.OrderByDescending(x => x.Property.DisplayOrder)
+                : query.OrderBy(x => x.Property.DisplayOrder),
+            _ => query.OrderByDescending(x => x.Property.CreatedAt)
         };
 
-        // Apply pagination
+        // Id breaks ties so that pages never overlap
         var pagedResults = await orderedQuery
+            .ThenBy(x => x.Property.Id)
             .Skip((filter.PageNumber - 1) * filter.PageSize)
             .Take(filter.PageSize)
+            .Select(x => new
+            {
+                x.Property,
+                x.Financial,
+                Address = addressesQuery
+                    .Where(a => a.PropertyId == x.Property.Id)
+                    .OrderBy(a => a.Id)
+                    .FirstOrDefault()
+            })
             .ToListAsync(ct);
 
         // Check favorites if user ID provided
         HashSet<int> favoritePropertyIds = new();
         if (filter.UserId.HasValue)
         {
-            var propertyIds = pagedResults.Select(x => ((Property)x.Property).Id.Value).ToList();
+            var propertyIds = pagedResults.Select(x => x.Property.Id.Value).ToList();
             favoritePropertyIds = (await _context.FavoriteProperties
                 .Where(f => f.AdminId == filter.UserId.Value && f.Favorite && propertyIds.Contains(f.PropertyId))
                 .Select(f => f.PropertyId)
@@ -342,10 +344,10 @@ public class PropertyRepository : IPropertyRepository
         // Map to results
         var results = pagedResults.Select(x => new PropertySearchResult
         {
-            Property = (Property)x.Property,
-            Address = x.Address as PropertyAddress,
-            FinancialDetails = x.Financial as PropertyFinancialDetails,
-            IsFavorite = filter.UserId.HasValue && favoritePropertyIds.Contains(((Property)x.Property).Id.Value)
+            Property = x.Property,
+            Address = x.Address,
+            FinancialDetails = x.Financial,
+            IsFavorite = filter.UserId.HasValue && favoritePropertyIds.Contains(x.Property.Id.Value)
         });
 
         return (results, totalCount);

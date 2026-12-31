@@ -87,12 +87,7 @@ public class PressReleaseService : IPressReleaseService
 
             await _context.Database.ExecuteSqlRawAsync(
                 insertQuery,
-                propertyId,
-                userId,
-                fileName,
-                ipAddress,
-                DateTime.UtcNow,
-                configurationId,
+                new object[] { propertyId, userId, fileName, ipAddress, DateTime.UtcNow, configurationId },
                 ct);
         }
         catch (Exception ex)
