@@ -3,7 +3,6 @@ using PropertyService.Domain.Interfaces;
 using PropertyService.Domain.Services;
 using PropertyService.Domain.ValueObjects;
 using FluentValidation;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace PropertyService.Application.Commands.Property;
@@ -13,7 +12,7 @@ namespace PropertyService.Application.Commands.Property;
 /// Sends a detailed inquiry email to all property agents with notifications enabled.
 /// This is typically used for closed listing inquiries.
 /// </summary>
-public class RequestInquireCommand : IRequest<Result<bool>>
+public class RequestInquireCommand
 {
     public int PropertyId { get; set; }
     public string FirstName { get; set; } = string.Empty;
@@ -42,8 +41,9 @@ public class RequestInquireCommandValidator : AbstractValidator<RequestInquireCo
 /// <summary>
 /// Handler for property inquiry requests.
 /// </summary>
-public class RequestInquireCommandHandler : IRequestHandler<RequestInquireCommand, Result<bool>>
+public class RequestInquireCommandHandler
 {
+    private readonly IValidator<RequestInquireCommand> _validator;
     private readonly IPropertyRepository _propertyRepository;
     private readonly IPropertyAgentRepository _propertyAgentRepository;
     private readonly IUserInfoService _userInfoService;
@@ -51,12 +51,14 @@ public class RequestInquireCommandHandler : IRequestHandler<RequestInquireComman
     private readonly ILogger<RequestInquireCommandHandler> _logger;
 
     public RequestInquireCommandHandler(
+        IValidator<RequestInquireCommand> validator,
         IPropertyRepository propertyRepository,
         IPropertyAgentRepository propertyAgentRepository,
         IUserInfoService userInfoService,
         IEmailService emailService,
         ILogger<RequestInquireCommandHandler> logger)
     {
+        _validator = validator;
         _propertyRepository = propertyRepository;
         _propertyAgentRepository = propertyAgentRepository;
         _userInfoService = userInfoService;
@@ -64,8 +66,10 @@ public class RequestInquireCommandHandler : IRequestHandler<RequestInquireComman
         _logger = logger;
     }
 
-    public async Task<Result<bool>> Handle(RequestInquireCommand request, CancellationToken ct)
+    public virtual async Task<Result<bool>> HandleAsync(RequestInquireCommand request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         var propertyId = PropertyId.From(request.PropertyId);
         var property = await _propertyRepository.GetByIdAsync(propertyId, ct);
 

@@ -2,7 +2,6 @@ using PropertyService.Application.Commands.Property;
 using PropertyService.Application.Models;
 using PropertyService.Application.Queries.Property;
 using Datum.Shared.Api;
-using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -17,12 +16,44 @@ namespace PropertyService.API.Controllers;
 [Route("api/v1/properties")]
 public class PropertyController : DatumControllerBase
 {
-    private readonly IMediator _mediator;
+    private readonly SearchPropertiesQueryHandler _searchProperties;
+    private readonly GetTotalByFilterQueryHandler _getTotalByFilter;
+    private readonly GetPropertyQueryHandler _getProperty;
+    private readonly GetPropertyPreviewQueryHandler _getPropertyPreview;
+    private readonly CreatePropertyCommandHandler _createProperty;
+    private readonly UpdatePropertyCommandHandler _updateProperty;
+    private readonly DeletePropertyCommandHandler _deleteProperty;
+    private readonly GetFeaturedListingsQueryHandler _getFeaturedListings;
+    private readonly GetPropertyByGuidQueryHandler _getPropertyByGuid;
+    private readonly GetPropertyHighlightsQueryHandler _getPropertyHighlights;
+    private readonly AddPressReleaseHistoryCommandHandler _addPressReleaseHistory;
     private readonly ILogger<PropertyController> _logger;
 
-    public PropertyController(IMediator mediator, ILogger<PropertyController> logger)
+    public PropertyController(
+        SearchPropertiesQueryHandler searchProperties,
+        GetTotalByFilterQueryHandler getTotalByFilter,
+        GetPropertyQueryHandler getProperty,
+        GetPropertyPreviewQueryHandler getPropertyPreview,
+        CreatePropertyCommandHandler createProperty,
+        UpdatePropertyCommandHandler updateProperty,
+        DeletePropertyCommandHandler deleteProperty,
+        GetFeaturedListingsQueryHandler getFeaturedListings,
+        GetPropertyByGuidQueryHandler getPropertyByGuid,
+        GetPropertyHighlightsQueryHandler getPropertyHighlights,
+        AddPressReleaseHistoryCommandHandler addPressReleaseHistory,
+        ILogger<PropertyController> logger)
     {
-        _mediator = mediator;
+        _searchProperties = searchProperties;
+        _getTotalByFilter = getTotalByFilter;
+        _getProperty = getProperty;
+        _getPropertyPreview = getPropertyPreview;
+        _createProperty = createProperty;
+        _updateProperty = updateProperty;
+        _deleteProperty = deleteProperty;
+        _getFeaturedListings = getFeaturedListings;
+        _getPropertyByGuid = getPropertyByGuid;
+        _getPropertyHighlights = getPropertyHighlights;
+        _addPressReleaseHistory = addPressReleaseHistory;
         _logger = logger;
     }
 
@@ -74,7 +105,7 @@ public class PropertyController : DatumControllerBase
             SortOrder = request?.SortOrder
         };
 
-        var result = await _mediator.Send(query, ct);
+        var result = await _searchProperties.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
     
@@ -120,7 +151,7 @@ public class PropertyController : DatumControllerBase
             AcquisitionCriteriaSubTypes = request?.AcquisitionCriteriaSubTypes
         };
 
-        var result = await _mediator.Send(query, ct);
+        var result = await _getTotalByFilter.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
 
@@ -134,7 +165,7 @@ public class PropertyController : DatumControllerBase
     public async Task<IActionResult> GetProperty(int id, [FromRoute] string? name = null, [FromRoute] string? prType = null, CancellationToken ct = default)
     {
         var query = new GetPropertyQuery { PropertyId = id };
-        var result = await _mediator.Send(query, ct);
+        var result = await _getProperty.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
 
@@ -146,7 +177,7 @@ public class PropertyController : DatumControllerBase
     public async Task<IActionResult> GetPropertyByHash(string hashId, CancellationToken ct)
     {
         var query = new GetPropertyQuery { HashId = hashId };
-        var result = await _mediator.Send(query, ct);
+        var result = await _getProperty.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
 
@@ -158,7 +189,7 @@ public class PropertyController : DatumControllerBase
     public async Task<IActionResult> GetPropertyBySlug(string urlSlug, CancellationToken ct)
     {
         var query = new GetPropertyQuery { UrlSlug = urlSlug };
-        var result = await _mediator.Send(query, ct);
+        var result = await _getProperty.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
 
@@ -173,7 +204,7 @@ public class PropertyController : DatumControllerBase
     public async Task<IActionResult> GetPropertyPreview(int id, [FromRoute] string? name = null, CancellationToken ct = default)
     {
         var query = new GetPropertyPreviewQuery { PropertyId = id };
-        var result = await _mediator.Send(query, ct);
+        var result = await _getPropertyPreview.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
 
@@ -194,7 +225,7 @@ public class PropertyController : DatumControllerBase
             ConfigurationId = request.ConfigurationId
         };
 
-        var result = await _mediator.Send(command, ct);
+        var result = await _createProperty.HandleAsync(command, ct);
         return ToApiResponse(result);
     }
 
@@ -216,7 +247,7 @@ public class PropertyController : DatumControllerBase
             UpdatedBy = request.UpdatedBy
         };
 
-        var result = await _mediator.Send(command, ct);
+        var result = await _updateProperty.HandleAsync(command, ct);
         return ToApiResponse(result);
     }
 
@@ -229,7 +260,7 @@ public class PropertyController : DatumControllerBase
     public async Task<IActionResult> DeleteProperty(int id, CancellationToken ct)
     {
         var command = new DeletePropertyCommand { PropertyId = id };
-        var result = await _mediator.Send(command, ct);
+        var result = await _deleteProperty.HandleAsync(command, ct);
         return ToApiResponse(result);
     }
     
@@ -245,7 +276,7 @@ public class PropertyController : DatumControllerBase
             UserId = userId,
             ConfigurationId = configurationId
         };
-        var result = await _mediator.Send(query, ct);
+        var result = await _getFeaturedListings.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
     
@@ -258,7 +289,7 @@ public class PropertyController : DatumControllerBase
     public async Task<IActionResult> GetPropertyByGuid([FromBody] GetPropertyByGuidRequestModel request, CancellationToken ct)
     {
         var query = new GetPropertyByGuidQuery { Guid = request.Guid };
-        var result = await _mediator.Send(query, ct);
+        var result = await _getPropertyByGuid.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
 
@@ -287,7 +318,7 @@ public class PropertyController : DatumControllerBase
             PageSize = request?.PageSize ?? 20
         };
 
-        var result = await _mediator.Send(query, ct);
+        var result = await _searchProperties.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
 
@@ -305,7 +336,7 @@ public class PropertyController : DatumControllerBase
             PropertyType = request.PropertyType
         };
 
-        var result = await _mediator.Send(query, ct);
+        var result = await _getPropertyHighlights.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
 
@@ -323,7 +354,7 @@ public class PropertyController : DatumControllerBase
             PageSize = int.MaxValue // Get all properties
         };
 
-        var result = await _mediator.Send(query, ct);
+        var result = await _searchProperties.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
 
@@ -344,7 +375,7 @@ public class PropertyController : DatumControllerBase
             UserId = userId
         };
 
-        var result = await _mediator.Send(command, ct);
+        var result = await _addPressReleaseHistory.HandleAsync(command, ct);
 
         // Match datum_child_api response format
         if (result.IsSuccess)

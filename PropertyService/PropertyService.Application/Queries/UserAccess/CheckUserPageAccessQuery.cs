@@ -1,14 +1,13 @@
 using FluentValidation;
 using PropertyService.Application.Models.UserAccess;
 using Datum.Shared.Api;
-using MediatR;
 
 namespace PropertyService.Application.Queries.UserAccess;
 
 /// <summary>
 /// Query to check user's access to listing pages.
 /// </summary>
-public class CheckUserPageAccessQuery : IRequest<Result<UserPageAccessResponse>>
+public class CheckUserPageAccessQuery
 {
     public int? UserId { get; set; }
     public string? Email { get; set; }

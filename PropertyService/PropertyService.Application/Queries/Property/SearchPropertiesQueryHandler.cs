@@ -3,7 +3,7 @@ using Datum.Shared.Application;
 using PropertyService.Application.Models;
 using PropertyService.Domain.Interfaces;
 using PropertyService.Domain.Models;
-using MediatR;
+using FluentValidation;
 using Microsoft.Extensions.Logging;
 
 namespace PropertyService.Application.Queries.Property;
@@ -12,21 +12,26 @@ namespace PropertyService.Application.Queries.Property;
 /// Handler for searching properties with filtering and pagination.
 /// Uses AdvancedSearchAsync for full filtering support including location, financials, etc.
 /// </summary>
-public class SearchPropertiesQueryHandler : IRequestHandler<SearchPropertiesQuery, Result<PagedResult<PropertyResponseModel>>>
+public class SearchPropertiesQueryHandler
 {
+    private readonly IValidator<SearchPropertiesQuery> _validator;
     private readonly IPropertyRepository _propertyRepository;
     private readonly ILogger<SearchPropertiesQueryHandler> _logger;
 
     public SearchPropertiesQueryHandler(
+        IValidator<SearchPropertiesQuery> validator,
         IPropertyRepository propertyRepository,
         ILogger<SearchPropertiesQueryHandler> logger)
     {
+        _validator = validator;
         _propertyRepository = propertyRepository;
         _logger = logger;
     }
 
-    public async Task<Result<PagedResult<PropertyResponseModel>>> Handle(SearchPropertiesQuery request, CancellationToken ct)
+    public virtual async Task<Result<PagedResult<PropertyResponseModel>>> HandleAsync(SearchPropertiesQuery request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         var filter = request.ToFilter();
         filter.AgentId = request.AgentId;
         filter.UserId = request.UserId;

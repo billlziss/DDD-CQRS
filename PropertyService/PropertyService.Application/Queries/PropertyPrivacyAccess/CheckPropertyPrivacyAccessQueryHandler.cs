@@ -1,7 +1,7 @@
 using PropertyService.Application.Models.PropertyPrivacyAccess;
 using PropertyService.Domain.Interfaces;
 using Datum.Shared.Api;
-using MediatR;
+using FluentValidation;
 using Microsoft.Extensions.Logging;
 
 namespace PropertyService.Application.Queries.PropertyPrivacyAccess;
@@ -10,24 +10,29 @@ namespace PropertyService.Application.Queries.PropertyPrivacyAccess;
 /// Handler for CheckPropertyPrivacyAccessQuery.
 /// Implements the logic from PdpPrivacyLevelController.checkUserPageAccessData.
 /// </summary>
-public class CheckPropertyPrivacyAccessQueryHandler : IRequestHandler<CheckPropertyPrivacyAccessQuery, Result<PropertyPrivacyAccessResponse>>
+public class CheckPropertyPrivacyAccessQueryHandler
 {
+    private readonly IValidator<CheckPropertyPrivacyAccessQuery> _validator;
     private readonly IDocumentVaultListingPageAccessRepository _accessRepository;
     private readonly IUserNotificationRepository _userNotificationRepository;
     private readonly ILogger<CheckPropertyPrivacyAccessQueryHandler> _logger;
 
     public CheckPropertyPrivacyAccessQueryHandler(
+        IValidator<CheckPropertyPrivacyAccessQuery> validator,
         IDocumentVaultListingPageAccessRepository accessRepository,
         IUserNotificationRepository userNotificationRepository,
         ILogger<CheckPropertyPrivacyAccessQueryHandler> logger)
     {
+        _validator = validator;
         _accessRepository = accessRepository;
         _userNotificationRepository = userNotificationRepository;
         _logger = logger;
     }
 
-    public async Task<Result<PropertyPrivacyAccessResponse>> Handle(CheckPropertyPrivacyAccessQuery request, CancellationToken ct)
+    public virtual async Task<Result<PropertyPrivacyAccessResponse>> HandleAsync(CheckPropertyPrivacyAccessQuery request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         // Check property privacy level first
         var privacyLevel = await _accessRepository.GetPropertyPrivacyLevelAsync(request.PropertyId, ct);
 

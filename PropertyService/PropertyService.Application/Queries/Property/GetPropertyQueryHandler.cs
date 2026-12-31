@@ -2,7 +2,6 @@ using Datum.Shared.Api;
 using PropertyService.Application.Models;
 using PropertyService.Domain.Interfaces;
 using PropertyService.Domain.ValueObjects;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace PropertyService.Application.Queries.Property;
@@ -10,7 +9,7 @@ namespace PropertyService.Application.Queries.Property;
 /// <summary>
 /// Handler for getting a property by ID, hash ID, or URL slug.
 /// </summary>
-public class GetPropertyQueryHandler : IRequestHandler<GetPropertyQuery, Result<PropertyResponseModel>>
+public class GetPropertyQueryHandler
 {
     private readonly IPropertyRepository _propertyRepository;
     private readonly ILogger<GetPropertyQueryHandler> _logger;
@@ -23,7 +22,7 @@ public class GetPropertyQueryHandler : IRequestHandler<GetPropertyQuery, Result<
         _logger = logger;
     }
 
-    public async Task<Result<PropertyResponseModel>> Handle(GetPropertyQuery request, CancellationToken ct)
+    public virtual async Task<Result<PropertyResponseModel>> HandleAsync(GetPropertyQuery request, CancellationToken ct)
     {
         Domain.Entities.Property? property = null;
 

@@ -1,7 +1,6 @@
 using PropertyService.Application.Commands.Property;
 using PropertyService.Application.Queries.Property;
 using Datum.Shared.Api;
-using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,12 +13,20 @@ namespace PropertyService.API.Controllers;
 [Route("api/v1/properties")]
 public class PropertyFavoriteController : DatumControllerBase
 {
-    private readonly IMediator _mediator;
+    private readonly AddFavoriteCommandHandler _addFavorite;
+    private readonly RemoveFavoriteCommandHandler _removeFavorite;
+    private readonly GetFavoritePropertiesQueryHandler _getFavoriteProperties;
     private readonly ILogger<PropertyFavoriteController> _logger;
 
-    public PropertyFavoriteController(IMediator mediator, ILogger<PropertyFavoriteController> logger)
+    public PropertyFavoriteController(
+        AddFavoriteCommandHandler addFavorite,
+        RemoveFavoriteCommandHandler removeFavorite,
+        GetFavoritePropertiesQueryHandler getFavoriteProperties,
+        ILogger<PropertyFavoriteController> logger)
     {
-        _mediator = mediator;
+        _addFavorite = addFavorite;
+        _removeFavorite = removeFavorite;
+        _getFavoriteProperties = getFavoriteProperties;
         _logger = logger;
     }
 
@@ -44,7 +51,7 @@ public class PropertyFavoriteController : DatumControllerBase
                 PropertyId = request.PropertyId,
                 UserId = userId
             };
-            var result = await _mediator.Send(command, ct);
+            var result = await _addFavorite.HandleAsync(command, ct);
             return ToApiResponse(result);
         }
         else
@@ -54,7 +61,7 @@ public class PropertyFavoriteController : DatumControllerBase
                 PropertyId = request.PropertyId,
                 UserId = userId
             };
-            var result = await _mediator.Send(command, ct);
+            var result = await _removeFavorite.HandleAsync(command, ct);
             return ToApiResponse(result);
         }
     }
@@ -79,7 +86,7 @@ public class PropertyFavoriteController : DatumControllerBase
             PageSize = request?.PageSize ?? 20
         };
 
-        var result = await _mediator.Send(query, ct);
+        var result = await _getFavoriteProperties.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
 

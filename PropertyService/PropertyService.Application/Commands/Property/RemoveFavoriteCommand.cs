@@ -1,13 +1,12 @@
 using Datum.Shared.Api;
 using FluentValidation;
-using MediatR;
 
 namespace PropertyService.Application.Commands.Property;
 
 /// <summary>
 /// Command to remove a property from user favorites.
 /// </summary>
-public class RemoveFavoriteCommand : IRequest<Result<bool>>
+public class RemoveFavoriteCommand
 {
     public int PropertyId { get; set; }
     public int UserId { get; set; }

@@ -1,13 +1,12 @@
 using Datum.Shared.Api;
 using FluentValidation;
-using MediatR;
 
 namespace PropertyService.Application.Commands.Property;
 
 /// <summary>
 /// Command to record a property page view.
 /// </summary>
-public class RecordPageViewCommand : IRequest<Result<bool>>
+public class RecordPageViewCommand
 {
     public int PropertyId { get; set; }
     public int? UserId { get; set; }

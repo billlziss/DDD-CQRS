@@ -2,7 +2,6 @@ using Datum.Shared.Api;
 using Datum.Shared.Application;
 using PropertyService.Application.Models;
 using PropertyService.Domain.Interfaces;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace PropertyService.Application.Queries.Property;
@@ -10,7 +9,7 @@ namespace PropertyService.Application.Queries.Property;
 /// <summary>
 /// Handler for getting featured property listings.
 /// </summary>
-public class GetFeaturedListingsQueryHandler : IRequestHandler<GetFeaturedListingsQuery, Result<List<PropertyResponseModel>>>
+public class GetFeaturedListingsQueryHandler
 {
     private readonly IPropertyRepository _propertyRepository;
     private readonly ILogger<GetFeaturedListingsQueryHandler> _logger;
@@ -23,7 +22,7 @@ public class GetFeaturedListingsQueryHandler : IRequestHandler<GetFeaturedListin
         _logger = logger;
     }
 
-    public async Task<Result<List<PropertyResponseModel>>> Handle(GetFeaturedListingsQuery request, CancellationToken ct)
+    public virtual async Task<Result<List<PropertyResponseModel>>> HandleAsync(GetFeaturedListingsQuery request, CancellationToken ct)
     {
         try
         {

@@ -3,7 +3,6 @@ using PropertyService.Domain.Interfaces;
 using PropertyService.Domain.Services;
 using PropertyService.Domain.ValueObjects;
 using FluentValidation;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace PropertyService.Application.Commands.Property;
@@ -11,7 +10,7 @@ namespace PropertyService.Application.Commands.Property;
 /// <summary>
 /// Command to share a property via email.
 /// </summary>
-public class SharePropertyCommand : IRequest<Result<bool>>
+public class SharePropertyCommand
 {
     public int PropertyId { get; set; }
     public string ShareEmails { get; set; } = string.Empty;
@@ -41,24 +40,29 @@ public class SharePropertyCommandValidator : AbstractValidator<SharePropertyComm
 /// <summary>
 /// Handler for sharing a property via email.
 /// </summary>
-public class SharePropertyCommandHandler : IRequestHandler<SharePropertyCommand, Result<bool>>
+public class SharePropertyCommandHandler
 {
+    private readonly IValidator<SharePropertyCommand> _validator;
     private readonly IPropertyRepository _propertyRepository;
     private readonly IEmailService _emailService;
     private readonly ILogger<SharePropertyCommandHandler> _logger;
 
     public SharePropertyCommandHandler(
+        IValidator<SharePropertyCommand> validator,
         IPropertyRepository propertyRepository,
         IEmailService emailService,
         ILogger<SharePropertyCommandHandler> logger)
     {
+        _validator = validator;
         _propertyRepository = propertyRepository;
         _emailService = emailService;
         _logger = logger;
     }
 
-    public async Task<Result<bool>> Handle(SharePropertyCommand request, CancellationToken ct)
+    public virtual async Task<Result<bool>> HandleAsync(SharePropertyCommand request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         var propertyId = PropertyId.From(request.PropertyId);
         var property = await _propertyRepository.GetByIdAsync(propertyId, ct);
 

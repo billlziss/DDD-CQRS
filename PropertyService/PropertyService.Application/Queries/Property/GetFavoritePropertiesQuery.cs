@@ -1,7 +1,6 @@
 using Datum.Shared.Api;
 using Datum.Shared.Application;
 using FluentValidation;
-using MediatR;
 using PropertyService.Application.Models;
 
 namespace PropertyService.Application.Queries.Property;
@@ -9,7 +8,7 @@ namespace PropertyService.Application.Queries.Property;
 /// <summary>
 /// Query to get user's favorite properties.
 /// </summary>
-public class GetFavoritePropertiesQuery : IRequest<Result<PagedResult<PropertyResponseModel>>>
+public class GetFavoritePropertiesQuery
 {
     public int UserId { get; set; }
     public int? ConfigurationId { get; set; }

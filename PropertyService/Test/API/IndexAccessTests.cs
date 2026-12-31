@@ -3,7 +3,6 @@ using System.Net.Http.Json;
 using Datum.Shared.Api;
 using ZissCorp.Shared.Gateway.Authentication;
 using FluentAssertions;
-using MediatR;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
@@ -13,6 +12,7 @@ using PropertyService.API.Controllers;
 using PropertyService.API.Extensions;
 using PropertyService.Application.Commands.Index;
 using PropertyService.Domain.Interfaces;
+using PropertyService.Test;
 using Xunit;
 
 namespace PropertyService.Tests.API;
@@ -60,11 +60,13 @@ public class IndexAccessTests
         builder.Services.AddPropertyApiLayer(builder.Configuration);
         builder.Services.AddControllers().AddApplicationPart(typeof(IndexController).Assembly);
 
-        var mediator = new Mock<IMediator>();
         var uploaded = Result<IndexUploadResult>.Success(new IndexUploadResult { Success = true });
-        mediator.Setup(m => m.Send(It.IsAny<UploadPropertiesIndexCommand>(), It.IsAny<CancellationToken>())).ReturnsAsync(uploaded);
-        mediator.Setup(m => m.Send(It.IsAny<UploadUsersIndexCommand>(), It.IsAny<CancellationToken>())).ReturnsAsync(uploaded);
-        builder.Services.AddSingleton(mediator.Object);
+        var properties = HandlerMock.Of<UploadPropertiesIndexCommandHandler>();
+        properties.Setup(h => h.HandleAsync(It.IsAny<UploadPropertiesIndexCommand>(), It.IsAny<CancellationToken>())).ReturnsAsync(uploaded);
+        var users = HandlerMock.Of<UploadUsersIndexCommandHandler>();
+        users.Setup(h => h.HandleAsync(It.IsAny<UploadUsersIndexCommand>(), It.IsAny<CancellationToken>())).ReturnsAsync(uploaded);
+        builder.Services.AddSingleton(properties.Object);
+        builder.Services.AddSingleton(users.Object);
         builder.Services.AddSingleton<IApiKeyValidator, ScopeAsKeyValidator>();
         builder.Services.AddHttpClient(nameof(JwtBearerAuthenticationHandler))
             .ConfigurePrimaryHttpMessageHandler(() => new RoleAsTokenAuthService());

@@ -1,7 +1,6 @@
 using PropertyService.Application.Models.PropertyPrivacyAccess;
 using PropertyService.Application.Queries.PropertyPrivacyAccess;
 using Datum.Shared.Api;
-using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -16,12 +15,14 @@ namespace PropertyService.API.Controllers;
 [Route("api/v1/property-privacy")]
 public class PropertyPrivacyController : DatumControllerBase
 {
-    private readonly IMediator _mediator;
+    private readonly CheckPropertyPrivacyAccessQueryHandler _checkPropertyPrivacyAccess;
     private readonly ILogger<PropertyPrivacyController> _logger;
 
-    public PropertyPrivacyController(IMediator mediator, ILogger<PropertyPrivacyController> logger)
+    public PropertyPrivacyController(
+        CheckPropertyPrivacyAccessQueryHandler checkPropertyPrivacyAccess,
+        ILogger<PropertyPrivacyController> logger)
     {
-        _mediator = mediator;
+        _checkPropertyPrivacyAccess = checkPropertyPrivacyAccess;
         _logger = logger;
     }
 
@@ -76,7 +77,7 @@ public class PropertyPrivacyController : DatumControllerBase
             UserIp = request.UserIp
         };
 
-        var result = await _mediator.Send(query, ct);
+        var result = await _checkPropertyPrivacyAccess.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
 

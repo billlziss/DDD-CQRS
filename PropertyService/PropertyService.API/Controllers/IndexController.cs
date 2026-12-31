@@ -1,7 +1,6 @@
 using PropertyService.API.Authorization;
 using PropertyService.Application.Commands.Index;
 using Datum.Shared.Api;
-using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -17,12 +16,17 @@ namespace PropertyService.API.Controllers;
 [Route("api/v1/index")]
 public class IndexController : DatumControllerBase
 {
-    private readonly IMediator _mediator;
+    private readonly UploadPropertiesIndexCommandHandler _uploadPropertiesIndex;
+    private readonly UploadUsersIndexCommandHandler _uploadUsersIndex;
     private readonly ILogger<IndexController> _logger;
 
-    public IndexController(IMediator mediator, ILogger<IndexController> logger)
+    public IndexController(
+        UploadPropertiesIndexCommandHandler uploadPropertiesIndex,
+        UploadUsersIndexCommandHandler uploadUsersIndex,
+        ILogger<IndexController> logger)
     {
-        _mediator = mediator;
+        _uploadPropertiesIndex = uploadPropertiesIndex;
+        _uploadUsersIndex = uploadUsersIndex;
         _logger = logger;
     }
 
@@ -34,7 +38,7 @@ public class IndexController : DatumControllerBase
     public async Task<IActionResult> UploadPropertiesToIndex(CancellationToken ct)
     {
         var command = new UploadPropertiesIndexCommand();
-        var result = await _mediator.Send(command, ct);
+        var result = await _uploadPropertiesIndex.HandleAsync(command, ct);
 
         if (!result.IsSuccess)
         {
@@ -58,7 +62,7 @@ public class IndexController : DatumControllerBase
     public async Task<IActionResult> UploadUsersToIndex(CancellationToken ct)
     {
         var command = new UploadUsersIndexCommand();
-        var result = await _mediator.Send(command, ct);
+        var result = await _uploadUsersIndex.HandleAsync(command, ct);
 
         if (!result.IsSuccess)
         {

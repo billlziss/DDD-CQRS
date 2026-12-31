@@ -1,7 +1,6 @@
 using Datum.Shared.Api;
 using Datum.Shared.Application;
 using PropertyService.Domain.Interfaces;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace PropertyService.Application.Queries.Property;
@@ -9,7 +8,7 @@ namespace PropertyService.Application.Queries.Property;
 /// <summary>
 /// Handler for getting total count of properties matching filter criteria.
 /// </summary>
-public class GetTotalByFilterQueryHandler : IRequestHandler<GetTotalByFilterQuery, Result<int>>
+public class GetTotalByFilterQueryHandler
 {
     private readonly IPropertyRepository _propertyRepository;
     private readonly ILogger<GetTotalByFilterQueryHandler> _logger;
@@ -22,7 +21,7 @@ public class GetTotalByFilterQueryHandler : IRequestHandler<GetTotalByFilterQuer
         _logger = logger;
     }
 
-    public async Task<Result<int>> Handle(GetTotalByFilterQuery request, CancellationToken ct)
+    public virtual async Task<Result<int>> HandleAsync(GetTotalByFilterQuery request, CancellationToken ct)
     {
         try
         {

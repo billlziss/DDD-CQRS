@@ -38,6 +38,6 @@ public class RemoveFavoriteCommandHandlerTests
     }
 
     private async Task<bool> RemoveAsync() =>
-        (await new RemoveFavoriteCommandHandler(_properties.Object, _favorites.Object, NullLogger<RemoveFavoriteCommandHandler>.Instance)
-            .Handle(new RemoveFavoriteCommand { PropertyId = 1, UserId = 2 }, CancellationToken.None)).IsSuccess;
+        (await new RemoveFavoriteCommandHandler(new RemoveFavoriteCommandValidator(), _properties.Object, _favorites.Object, NullLogger<RemoveFavoriteCommandHandler>.Instance)
+            .HandleAsync(new RemoveFavoriteCommand { PropertyId = 1, UserId = 2 }, CancellationToken.None)).IsSuccess;
 }

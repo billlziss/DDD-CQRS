@@ -3,7 +3,7 @@ using Datum.Shared.Application;
 using PropertyService.Application.Models;
 using PropertyService.Domain.Interfaces;
 using PropertyService.Domain.ValueObjects;
-using MediatR;
+using FluentValidation;
 using Microsoft.Extensions.Logging;
 
 namespace PropertyService.Application.Queries.Property;
@@ -11,24 +11,29 @@ namespace PropertyService.Application.Queries.Property;
 /// <summary>
 /// Handler for getting user's favorite properties.
 /// </summary>
-public class GetFavoritePropertiesQueryHandler : IRequestHandler<GetFavoritePropertiesQuery, Result<PagedResult<PropertyResponseModel>>>
+public class GetFavoritePropertiesQueryHandler
 {
+    private readonly IValidator<GetFavoritePropertiesQuery> _validator;
     private readonly IFavoritePropertyRepository _favoriteRepository;
     private readonly IPropertyRepository _propertyRepository;
     private readonly ILogger<GetFavoritePropertiesQueryHandler> _logger;
 
     public GetFavoritePropertiesQueryHandler(
+        IValidator<GetFavoritePropertiesQuery> validator,
         IFavoritePropertyRepository favoriteRepository,
         IPropertyRepository propertyRepository,
         ILogger<GetFavoritePropertiesQueryHandler> logger)
     {
+        _validator = validator;
         _favoriteRepository = favoriteRepository;
         _propertyRepository = propertyRepository;
         _logger = logger;
     }
 
-    public async Task<Result<PagedResult<PropertyResponseModel>>> Handle(GetFavoritePropertiesQuery request, CancellationToken ct)
+    public virtual async Task<Result<PagedResult<PropertyResponseModel>>> HandleAsync(GetFavoritePropertiesQuery request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         // Get favorite property IDs for the user
         var favoritePropertyIds = await _favoriteRepository.GetFavoritePropertyIdsAsync(
             request.UserId, request.ConfigurationId, ct);

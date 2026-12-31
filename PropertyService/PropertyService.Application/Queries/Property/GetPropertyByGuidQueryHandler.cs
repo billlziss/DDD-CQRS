@@ -2,7 +2,7 @@ using Datum.Shared.Api;
 using Datum.Shared.Application;
 using PropertyService.Application.Models;
 using PropertyService.Domain.Interfaces;
-using MediatR;
+using FluentValidation;
 using Microsoft.Extensions.Logging;
 
 namespace PropertyService.Application.Queries.Property;
@@ -10,21 +10,26 @@ namespace PropertyService.Application.Queries.Property;
 /// <summary>
 /// Handler for getting a property by GUID.
 /// </summary>
-public class GetPropertyByGuidQueryHandler : IRequestHandler<GetPropertyByGuidQuery, Result<PropertyResponseModel>>
+public class GetPropertyByGuidQueryHandler
 {
+    private readonly IValidator<GetPropertyByGuidQuery> _validator;
     private readonly IPropertyRepository _propertyRepository;
     private readonly ILogger<GetPropertyByGuidQueryHandler> _logger;
 
     public GetPropertyByGuidQueryHandler(
+        IValidator<GetPropertyByGuidQuery> validator,
         IPropertyRepository propertyRepository,
         ILogger<GetPropertyByGuidQueryHandler> logger)
     {
+        _validator = validator;
         _propertyRepository = propertyRepository;
         _logger = logger;
     }
 
-    public async Task<Result<PropertyResponseModel>> Handle(GetPropertyByGuidQuery request, CancellationToken ct)
+    public virtual async Task<Result<PropertyResponseModel>> HandleAsync(GetPropertyByGuidQuery request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         try
         {
             var property = await _propertyRepository.GetByGuidAsync(request.Guid, ct);

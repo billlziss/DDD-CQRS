@@ -1,7 +1,6 @@
 using PropertyService.Application.Models;
 using PropertyService.Domain.Interfaces;
 using Datum.Shared.Api;
-using MediatR;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 
@@ -10,7 +9,7 @@ namespace PropertyService.Application.Queries.Agent;
 /// <summary>
 /// Handler for GetAgentsQuery.
 /// </summary>
-public class GetAgentsQueryHandler : IRequestHandler<GetAgentsQuery, Result<AgentListResponseModel>>
+public class GetAgentsQueryHandler
 {
     private readonly IAgentRepository _agentRepository;
     private readonly ITeamSubCategoryRepository _teamSubCategoryRepository;
@@ -29,7 +28,7 @@ public class GetAgentsQueryHandler : IRequestHandler<GetAgentsQuery, Result<Agen
         _logger = logger;
     }
 
-    public async Task<Result<AgentListResponseModel>> Handle(GetAgentsQuery request, CancellationToken ct)
+    public virtual async Task<Result<AgentListResponseModel>> HandleAsync(GetAgentsQuery request, CancellationToken ct)
     {
         var azureStorageCdnUrl = _configuration["AzureStorage:CdnUrl"] ?? "https://datumdoc.azureedge.net";
         var profilePicturePath = _configuration["AzureStorage:UserProfilePictureLgContainer"] ?? "datumfilecontainer/user/lg";

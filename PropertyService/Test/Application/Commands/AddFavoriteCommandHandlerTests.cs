@@ -21,6 +21,7 @@ public class AddFavoriteCommandHandlerTests
         _favoriteRepositoryMock = new Mock<IFavoritePropertyRepository>();
 
         _handler = new AddFavoriteCommandHandler(
+            new AddFavoriteCommandValidator(),
             _propertyRepositoryMock.Object,
             _favoriteRepositoryMock.Object,
             Mock.Of<ILogger<AddFavoriteCommandHandler>>());
@@ -37,7 +38,7 @@ public class AddFavoriteCommandHandlerTests
             .ReturnsAsync((Property?)null);
 
         // Act
-        var result = await _handler.Handle(command, CancellationToken.None);
+        var result = await _handler.HandleAsync(command, CancellationToken.None);
 
         // Assert
         result.IsSuccess.Should().BeFalse();
@@ -64,7 +65,7 @@ public class AddFavoriteCommandHandlerTests
             .Returns(Task.CompletedTask);
 
         // Act
-        var result = await _handler.Handle(command, CancellationToken.None);
+        var result = await _handler.HandleAsync(command, CancellationToken.None);
 
         // Assert
         result.IsSuccess.Should().BeTrue();
@@ -93,7 +94,7 @@ public class AddFavoriteCommandHandlerTests
             .Returns(Task.CompletedTask);
 
         // Act
-        var result = await _handler.Handle(command, CancellationToken.None);
+        var result = await _handler.HandleAsync(command, CancellationToken.None);
 
         // Assert
         result.IsSuccess.Should().BeTrue();
@@ -123,7 +124,7 @@ public class AddFavoriteCommandHandlerTests
             .Returns(Task.CompletedTask);
 
         // Act
-        var result = await _handler.Handle(command, CancellationToken.None);
+        var result = await _handler.HandleAsync(command, CancellationToken.None);
 
         // Assert
         result.IsSuccess.Should().BeTrue();

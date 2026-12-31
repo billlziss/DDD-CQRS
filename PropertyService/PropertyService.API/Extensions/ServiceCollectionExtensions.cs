@@ -1,21 +1,25 @@
-using PropertyService.API.Authorization;
-using PropertyService.Application.Commands.Property;
-using PropertyService.Infrastructure.Context;
-using PropertyService.Infrastructure.Extensions;
 using Datum.Shared.Api;
 using ZissCorp.Shared.Gateway.Authentication;
 using ZissCorp.Shared.Gateway.Configuration;
 using ZissCorp.Shared.Gateway.CorrelationId;
 using ZissCorp.Shared.Gateway.Cors;
 using Datum.Shared.Api.Errors;
-using Datum.Shared.Behaviors;
+using Datum.Shared.Api.Filters;
 using Datum.Shared.Domain;
 using Datum.Shared.Infrastructure;
 using FluentValidation;
-using MediatR;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.OpenApi.Models;
+using PropertyService.API.Authorization;
+using PropertyService.Application.Commands.Index;
+using PropertyService.Application.Commands.Property;
+using PropertyService.Application.Queries.Agent;
+using PropertyService.Application.Queries.Property;
+using PropertyService.Application.Queries.PropertyPrivacyAccess;
+using PropertyService.Application.Queries.UserAccess;
+using PropertyService.Infrastructure.Context;
+using PropertyService.Infrastructure.Extensions;
 
 namespace PropertyService.API.Extensions;
 
@@ -61,7 +65,7 @@ public static class ServiceCollectionExtensions
         });
 
         // Application services
-        services.AddMediatRWithValidation();
+        services.AddPropertyHandlers();
         services.AddHttpContextAccessor();
 
         // API infrastructure
@@ -72,7 +76,7 @@ public static class ServiceCollectionExtensions
                 "authservice-dependency",
                 failureStatus: Microsoft.Extensions.Diagnostics.HealthChecks.HealthStatus.Degraded,
                 tags: new[] { "dependencies" });
-        services.AddControllers()
+        services.AddControllers(options => options.Filters.Add<RequestLoggingFilter>())
             .AddJsonOptions(options =>
             {
                 options.JsonSerializerOptions.PropertyNameCaseInsensitive = true;
@@ -84,22 +88,38 @@ public static class ServiceCollectionExtensions
     }
 
     /// <summary>
-    /// Adds MediatR and FluentValidation services.
+    /// Adds the command and query handlers, which are injected directly into the classes that use them, and their validators.
     /// </summary>
-    public static IServiceCollection AddMediatRWithValidation(this IServiceCollection services)
+    public static IServiceCollection AddPropertyHandlers(this IServiceCollection services)
     {
-        // Register FluentValidation validators from Application assembly
         services.AddValidatorsFromAssemblyContaining<AddFavoriteCommand>();
 
-        // Register MediatR for CQRS pattern (includes both Property and Agent queries)
-        // Both handlers are in the same Application assembly
-        services.AddMediatR(cfg =>
-        {
-            cfg.RegisterServicesFromAssembly(typeof(AddFavoriteCommandHandler).Assembly);
-        });
-
-        // Register shared MediatR pipeline behaviors (validation and logging)
-        services.AddSharedBehaviors();
+        services.AddTransient<UploadPropertiesIndexCommandHandler>();
+        services.AddTransient<UploadUsersIndexCommandHandler>();
+        services.AddTransient<AddFavoriteCommandHandler>();
+        services.AddTransient<AddPressReleaseHistoryCommandHandler>();
+        services.AddTransient<ContactPropertyCommandHandler>();
+        services.AddTransient<CreatePropertyCommandHandler>();
+        services.AddTransient<DeletePropertyCommandHandler>();
+        services.AddTransient<RecordPageViewCommandHandler>();
+        services.AddTransient<RemoveFavoriteCommandHandler>();
+        services.AddTransient<RequestInquireCommandHandler>();
+        services.AddTransient<SharePropertyCommandHandler>();
+        services.AddTransient<TourSharingPropertyCommandHandler>();
+        services.AddTransient<UpdatePropertyCommandHandler>();
+        services.AddTransient<GetAgentByUsernameQueryHandler>();
+        services.AddTransient<GetAgentsChildSiteQueryHandler>();
+        services.AddTransient<GetAgentsQueryHandler>();
+        services.AddTransient<GetFavoritePropertiesQueryHandler>();
+        services.AddTransient<GetFeaturedListingsQueryHandler>();
+        services.AddTransient<GetPropertyByGuidQueryHandler>();
+        services.AddTransient<GetPropertyHighlightsQueryHandler>();
+        services.AddTransient<GetPropertyPreviewQueryHandler>();
+        services.AddTransient<GetPropertyQueryHandler>();
+        services.AddTransient<GetTotalByFilterQueryHandler>();
+        services.AddTransient<SearchPropertiesQueryHandler>();
+        services.AddTransient<CheckPropertyPrivacyAccessQueryHandler>();
+        services.AddTransient<CheckUserPageAccessQueryHandler>();
 
         return services;
     }

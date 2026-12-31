@@ -3,7 +3,6 @@ using PropertyService.Domain.Interfaces;
 using PropertyService.Domain.Services;
 using PropertyService.Domain.ValueObjects;
 using FluentValidation;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace PropertyService.Application.Commands.Property;
@@ -12,7 +11,7 @@ namespace PropertyService.Application.Commands.Property;
 /// Command to contact property owner/agent.
 /// Sends an inquiry email to all property agents with notifications enabled.
 /// </summary>
-public class ContactPropertyCommand : IRequest<Result<bool>>
+public class ContactPropertyCommand
 {
     public int PropertyId { get; set; }
     public string Subject { get; set; } = string.Empty;
@@ -36,8 +35,9 @@ public class ContactPropertyCommandValidator : AbstractValidator<ContactProperty
 /// <summary>
 /// Handler for contacting property agents.
 /// </summary>
-public class ContactPropertyCommandHandler : IRequestHandler<ContactPropertyCommand, Result<bool>>
+public class ContactPropertyCommandHandler
 {
+    private readonly IValidator<ContactPropertyCommand> _validator;
     private readonly IPropertyRepository _propertyRepository;
     private readonly IPropertyAgentRepository _propertyAgentRepository;
     private readonly IUserInfoService _userInfoService;
@@ -45,12 +45,14 @@ public class ContactPropertyCommandHandler : IRequestHandler<ContactPropertyComm
     private readonly ILogger<ContactPropertyCommandHandler> _logger;
 
     public ContactPropertyCommandHandler(
+        IValidator<ContactPropertyCommand> validator,
         IPropertyRepository propertyRepository,
         IPropertyAgentRepository propertyAgentRepository,
         IUserInfoService userInfoService,
         IEmailService emailService,
         ILogger<ContactPropertyCommandHandler> logger)
     {
+        _validator = validator;
         _propertyRepository = propertyRepository;
         _propertyAgentRepository = propertyAgentRepository;
         _userInfoService = userInfoService;
@@ -58,8 +60,10 @@ public class ContactPropertyCommandHandler : IRequestHandler<ContactPropertyComm
         _logger = logger;
     }
 
-    public async Task<Result<bool>> Handle(ContactPropertyCommand request, CancellationToken ct)
+    public virtual async Task<Result<bool>> HandleAsync(ContactPropertyCommand request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         var propertyId = PropertyId.From(request.PropertyId);
         var property = await _propertyRepository.GetByIdAsync(propertyId, ct);
 

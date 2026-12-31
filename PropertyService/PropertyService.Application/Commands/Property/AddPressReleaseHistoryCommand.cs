@@ -1,6 +1,5 @@
 using Datum.Shared.Api;
 using FluentValidation;
-using MediatR;
 using Microsoft.Extensions.Logging;
 using PropertyService.Domain.Interfaces;
 using PropertyService.Domain.ValueObjects;
@@ -11,7 +10,7 @@ namespace PropertyService.Application.Commands.Property;
 /// Command to add press release history for a property.
 /// datum_child_api: POST /v1/add-pressrelease
 /// </summary>
-public class AddPressReleaseHistoryCommand : IRequest<Result<AddPressReleaseHistoryResponse>>
+public class AddPressReleaseHistoryCommand
 {
     public int PropertyId { get; set; }
     public int? UserId { get; set; }
@@ -42,24 +41,29 @@ public class AddPressReleaseHistoryCommandValidator : AbstractValidator<AddPress
 /// <summary>
 /// Handler for adding press release history.
 /// </summary>
-public class AddPressReleaseHistoryCommandHandler : IRequestHandler<AddPressReleaseHistoryCommand, Result<AddPressReleaseHistoryResponse>>
+public class AddPressReleaseHistoryCommandHandler
 {
+    private readonly IValidator<AddPressReleaseHistoryCommand> _validator;
     private readonly IPressReleaseService _pressReleaseService;
     private readonly IPropertyRepository _propertyRepository;
     private readonly ILogger<AddPressReleaseHistoryCommandHandler> _logger;
 
     public AddPressReleaseHistoryCommandHandler(
+        IValidator<AddPressReleaseHistoryCommand> validator,
         IPressReleaseService pressReleaseService,
         IPropertyRepository propertyRepository,
         ILogger<AddPressReleaseHistoryCommandHandler> logger)
     {
+        _validator = validator;
         _pressReleaseService = pressReleaseService;
         _propertyRepository = propertyRepository;
         _logger = logger;
     }
 
-    public async Task<Result<AddPressReleaseHistoryResponse>> Handle(AddPressReleaseHistoryCommand request, CancellationToken ct)
+    public virtual async Task<Result<AddPressReleaseHistoryResponse>> HandleAsync(AddPressReleaseHistoryCommand request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         try
         {
             // Get property press release info

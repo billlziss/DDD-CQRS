@@ -1,7 +1,6 @@
 using PropertyService.Application.Commands.Property;
 using PropertyService.Application.Models;
 using Datum.Shared.Api;
-using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,12 +13,26 @@ namespace PropertyService.API.Controllers;
 [Route("api/v1/properties")]
 public class PropertyInteractionController : DatumControllerBase
 {
-    private readonly IMediator _mediator;
+    private readonly SharePropertyCommandHandler _shareProperty;
+    private readonly ContactPropertyCommandHandler _contactProperty;
+    private readonly RecordPageViewCommandHandler _recordPageView;
+    private readonly RequestInquireCommandHandler _requestInquire;
+    private readonly TourSharingPropertyCommandHandler _tourSharingProperty;
     private readonly ILogger<PropertyInteractionController> _logger;
 
-    public PropertyInteractionController(IMediator mediator, ILogger<PropertyInteractionController> logger)
+    public PropertyInteractionController(
+        SharePropertyCommandHandler shareProperty,
+        ContactPropertyCommandHandler contactProperty,
+        RecordPageViewCommandHandler recordPageView,
+        RequestInquireCommandHandler requestInquire,
+        TourSharingPropertyCommandHandler tourSharingProperty,
+        ILogger<PropertyInteractionController> logger)
     {
-        _mediator = mediator;
+        _shareProperty = shareProperty;
+        _contactProperty = contactProperty;
+        _recordPageView = recordPageView;
+        _requestInquire = requestInquire;
+        _tourSharingProperty = tourSharingProperty;
         _logger = logger;
     }
 
@@ -48,7 +61,7 @@ public class PropertyInteractionController : DatumControllerBase
             PropertyUrl = request.Url
         };
 
-        var result = await _mediator.Send(command, ct);
+        var result = await _shareProperty.HandleAsync(command, ct);
         return ToApiResponse(result);
     }
 
@@ -74,7 +87,7 @@ public class PropertyInteractionController : DatumControllerBase
             UserId = request.UserId
         };
 
-        var result = await _mediator.Send(command, ct);
+        var result = await _contactProperty.HandleAsync(command, ct);
         return ToApiResponse(result);
     }
 
@@ -99,7 +112,7 @@ public class PropertyInteractionController : DatumControllerBase
             UserIpAddress = request?.UserIpAddress ?? HttpContext.Connection.RemoteIpAddress?.ToString()
         };
 
-        var result = await _mediator.Send(command, ct);
+        var result = await _recordPageView.HandleAsync(command, ct);
         return ToApiResponse(result);
     }
 
@@ -127,7 +140,7 @@ public class PropertyInteractionController : DatumControllerBase
             Message = request.Message
         };
 
-        var result = await _mediator.Send(command, ct);
+        var result = await _requestInquire.HandleAsync(command, ct);
         
         // Match datum_child_api response format
         if (result.IsSuccess)
@@ -165,7 +178,7 @@ public class PropertyInteractionController : DatumControllerBase
             ConfigurationId = GetConfigurationIdFromHeaders()
         };
 
-        var result = await _mediator.Send(command, ct);
+        var result = await _tourSharingProperty.HandleAsync(command, ct);
         
         // Match datum_child_api response format
         if (result.IsSuccess)
