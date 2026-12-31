@@ -1,4 +1,4 @@
-namespace Datum.Shared.Api.CorrelationId;
+namespace ZissCorp.Shared.Gateway.CorrelationId;
 
 /// <summary>
 /// Scoped service that holds the correlation ID for the current request.

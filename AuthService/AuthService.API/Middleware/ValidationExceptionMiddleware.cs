@@ -1,5 +1,5 @@
 using System.Text.Json;
-using Datum.Shared.Api.CorrelationId;
+using ZissCorp.Shared.Gateway.CorrelationId;
 using FluentValidation;
 
 namespace AuthService.API.Middleware;

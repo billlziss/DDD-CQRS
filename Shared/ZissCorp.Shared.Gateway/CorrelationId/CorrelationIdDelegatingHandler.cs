@@ -1,10 +1,10 @@
 using Microsoft.AspNetCore.Http;
 
-namespace PropertyService.Infrastructure.Http;
+namespace ZissCorp.Shared.Gateway.CorrelationId;
 
 /// <summary>
 /// DelegatingHandler that forwards the current request's X-Correlation-ID header
-/// to outgoing inter-service HTTP calls made from PropertyService.
+/// to outgoing inter-service HTTP calls.
 /// Falls back silently if no HttpContext is available (e.g. background jobs).
 /// </summary>
 public class CorrelationIdDelegatingHandler : DelegatingHandler
@@ -19,7 +19,7 @@ public class CorrelationIdDelegatingHandler : DelegatingHandler
         CancellationToken ct)
     {
         var correlationId = _httpContextAccessor.HttpContext
-            ?.Items["CorrelationId"]
+            ?.Items[CorrelationIdConstants.CorrelationIdKey]
             ?.ToString();
 
         if (!string.IsNullOrWhiteSpace(correlationId))

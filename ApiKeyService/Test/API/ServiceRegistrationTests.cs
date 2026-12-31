@@ -4,7 +4,6 @@ using ApiKeyService.Application;
 using ApiKeyService.Application.Services;
 using ApiKeyService.Domain.Events;
 using ApiKeyService.Domain.ValueObjects;
-using Datum.Shared.Api.Authentication;
 using Datum.Shared.Domain;
 using FluentAssertions;
 using FluentValidation;
@@ -14,6 +13,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Moq;
 using Xunit;
+using ZissCorp.Shared.Gateway.Authentication;
 
 namespace ApiKeyService.Test.API;
 
