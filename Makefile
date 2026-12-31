@@ -4,7 +4,7 @@
 .PHONY: help start stop restart logs clean build rebuild status health
 
 help: ## Show this help message
-	@echo "Datum Microservices Docker Commands"
+	@echo "ZissCorp Microservices Docker Commands"
 	@echo ""
 	@echo "Usage: make [target]"
 	@echo ""
@@ -62,10 +62,10 @@ clean: ## Stop and remove all containers, networks, and volumes
 	docker volume prune -f
 
 shell-auth: ## Open shell in AuthService container
-	docker exec -it datum-authservice /bin/bash
+	docker exec -it zisscorp-authservice /bin/bash
 
 shell-sql: ## Open SQL Server command line
-	docker exec -it datum-sqlserver /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P "$$SA_PASSWORD"
+	docker exec -it zisscorp-sqlserver /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P "$$SA_PASSWORD"
 
 up: start ## Alias for start
 down: stop ## Alias for stop

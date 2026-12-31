@@ -7,7 +7,7 @@ services:
     build:
       context: .
       dockerfile: AuthService/Dockerfile
-    container_name: datum-authservice
+    container_name: zisscorp-authservice
     ports:
       - "5058:80"
       - "7259:443"
@@ -35,7 +35,7 @@ services:
       - Jwt__RefreshLifetimeDays=14
       - Jwt__Clockskew=0
     networks:
-      - datum-network
+      - zisscorp-network
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:80/health || exit 1"]
@@ -49,7 +49,7 @@ services:
     build:
       context: .
       dockerfile: PropertyService/Dockerfile
-    container_name: datum-propertyservice
+    container_name: zisscorp-propertyservice
     ports:
       - "5281:80"
       - "7283:443"
@@ -80,7 +80,7 @@ services:
       authservice:
         condition: service_started
     networks:
-      - datum-network
+      - zisscorp-network
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:80/health || exit 1"]
@@ -94,7 +94,7 @@ services:
     build:
       context: .
       dockerfile: ContentService/Dockerfile
-    container_name: datum-contentservice
+    container_name: zisscorp-contentservice
     ports:
       - "5001:80"
       - "7001:443"
@@ -123,7 +123,7 @@ services:
       authservice:
         condition: service_started
     networks:
-      - datum-network
+      - zisscorp-network
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:80/health || exit 1"]
@@ -137,7 +137,7 @@ services:
     build:
       context: .
       dockerfile: DocumentService/Dockerfile
-    container_name: datum-documentservice
+    container_name: zisscorp-documentservice
     ports:
       - "5002:80"
       - "7002:443"
@@ -169,7 +169,7 @@ services:
       authservice:
         condition: service_started
     networks:
-      - datum-network
+      - zisscorp-network
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:80/health || exit 1"]
@@ -183,7 +183,7 @@ services:
     build:
       context: .
       dockerfile: ApiKeyService/Dockerfile
-    container_name: datum-apikeyservice
+    container_name: zisscorp-apikeyservice
     ports:
       - "5003:80"
       - "7003:443"
@@ -211,7 +211,7 @@ services:
       authservice:
         condition: service_started
     networks:
-      - datum-network
+      - zisscorp-network
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:80/health || exit 1"]
@@ -221,6 +221,6 @@ services:
       start_period: 40s
 
 networks:
-  datum-network:
+  zisscorp-network:
     driver: bridge
 

@@ -1,4 +1,4 @@
-# Publish Datum.Shared.* NuGet packages to Azure Artifacts
+# Publish ZissCorp.Shared.* NuGet packages to Azure Artifacts
 # Run manually or on push to main/develop under Shared/
 # Requires: Azure Artifacts feed and NuGet service connection
 
@@ -13,7 +13,7 @@ trigger:
 
 pr: none
 
-name: 'Datum.Shared NuGet Publish'
+name: 'ZissCorp.Shared NuGet Publish'
 
 pool:
   vmImage: ubuntu-24.04
@@ -33,7 +33,7 @@ variables:
 
 stages:
   - stage: PackAndPublish
-    displayName: 'Pack and push Datum.Shared packages'
+    displayName: 'Pack and push ZissCorp.Shared packages'
     jobs:
       - job: PublishNuGet
         displayName: 'Build, pack, and push to Azure Artifacts'
@@ -66,17 +66,17 @@ stages:
               SHARED="$(Build.SourcesDirectory)/$(sharedDir)"
               OUT="$SHARED/nupkgs"
               VERSION="$(PackageVersion)"
-              echo "Packing Datum.Shared.Domain $VERSION"
-              dotnet pack "$SHARED/Datum.Shared.Domain/Datum.Shared.Domain.csproj" \
+              echo "Packing ZissCorp.Shared.Domain $VERSION"
+              dotnet pack "$SHARED/ZissCorp.Shared.Domain/ZissCorp.Shared.Domain.csproj" \
                 -c $(buildConfiguration) -p:PackageVersion=$VERSION -o "$OUT"
-            displayName: 'Pack Datum.Shared.Domain'
+            displayName: 'Pack ZissCorp.Shared.Domain'
             workingDirectory: '$(Build.SourcesDirectory)'
 
           - task: NuGetCommand@2
-            displayName: 'Push Datum.Shared.Domain'
+            displayName: 'Push ZissCorp.Shared.Domain'
             inputs:
               command: 'push'
-              packagesToPush: '$(Build.SourcesDirectory)/$(sharedDir)/nupkgs/Datum.Shared.Domain.*.nupkg'
+              packagesToPush: '$(Build.SourcesDirectory)/$(sharedDir)/nupkgs/ZissCorp.Shared.Domain.*.nupkg'
               nuGetFeedType: 'internal'
               publishVstsFeed: '$(NUGET_FEED_NAME)'
               allowPackageConflicts: true
@@ -86,18 +86,18 @@ stages:
               SHARED="$(Build.SourcesDirectory)/$(sharedDir)"
               OUT="$SHARED/nupkgs"
               VERSION="$(PackageVersion)"
-              dotnet restore "$SHARED/Datum.Shared.sln"
-              echo "Packing Datum.Shared.Application $VERSION"
-              dotnet pack "$SHARED/Datum.Shared.Application/Datum.Shared.Application.csproj" \
+              dotnet restore "$SHARED/ZissCorp.Shared.sln"
+              echo "Packing ZissCorp.Shared.Application $VERSION"
+              dotnet pack "$SHARED/ZissCorp.Shared.Application/ZissCorp.Shared.Application.csproj" \
                 -c $(buildConfiguration) -p:PackageVersion=$VERSION -o "$OUT"
-            displayName: 'Restore and pack Datum.Shared.Application'
+            displayName: 'Restore and pack ZissCorp.Shared.Application'
             workingDirectory: '$(Build.SourcesDirectory)'
 
           - task: NuGetCommand@2
-            displayName: 'Push Datum.Shared.Application'
+            displayName: 'Push ZissCorp.Shared.Application'
             inputs:
               command: 'push'
-              packagesToPush: '$(Build.SourcesDirectory)/$(sharedDir)/nupkgs/Datum.Shared.Application.*.nupkg'
+              packagesToPush: '$(Build.SourcesDirectory)/$(sharedDir)/nupkgs/ZissCorp.Shared.Application.*.nupkg'
               nuGetFeedType: 'internal'
               publishVstsFeed: '$(NUGET_FEED_NAME)'
               allowPackageConflicts: true
@@ -107,18 +107,18 @@ stages:
               SHARED="$(Build.SourcesDirectory)/$(sharedDir)"
               OUT="$SHARED/nupkgs"
               VERSION="$(PackageVersion)"
-              dotnet restore "$SHARED/Datum.Shared.sln"
-              echo "Packing Datum.Shared.Infrastructure $VERSION"
-              dotnet pack "$SHARED/Datum.Shared.Infrastructure/Datum.Shared.Infrastructure.csproj" \
+              dotnet restore "$SHARED/ZissCorp.Shared.sln"
+              echo "Packing ZissCorp.Shared.Infrastructure $VERSION"
+              dotnet pack "$SHARED/ZissCorp.Shared.Infrastructure/ZissCorp.Shared.Infrastructure.csproj" \
                 -c $(buildConfiguration) -p:PackageVersion=$VERSION -o "$OUT"
-            displayName: 'Restore and pack Datum.Shared.Infrastructure'
+            displayName: 'Restore and pack ZissCorp.Shared.Infrastructure'
             workingDirectory: '$(Build.SourcesDirectory)'
 
           - task: NuGetCommand@2
-            displayName: 'Push Datum.Shared.Infrastructure'
+            displayName: 'Push ZissCorp.Shared.Infrastructure'
             inputs:
               command: 'push'
-              packagesToPush: '$(Build.SourcesDirectory)/$(sharedDir)/nupkgs/Datum.Shared.Infrastructure.*.nupkg'
+              packagesToPush: '$(Build.SourcesDirectory)/$(sharedDir)/nupkgs/ZissCorp.Shared.Infrastructure.*.nupkg'
               nuGetFeedType: 'internal'
               publishVstsFeed: '$(NUGET_FEED_NAME)'
               allowPackageConflicts: true
@@ -128,7 +128,7 @@ stages:
               SHARED="$(Build.SourcesDirectory)/$(sharedDir)"
               OUT="$SHARED/nupkgs"
               VERSION="$(PackageVersion)"
-              for proj in ZissCorp.Shared.Gateway Datum.Shared.Api Datum.Shared.KeyVault Datum.Shared.Caching; do
+              for proj in ZissCorp.Shared.Gateway ZissCorp.Shared.Api ZissCorp.Shared.KeyVault ZissCorp.Shared.Caching; do
                 echo "Packing $proj $VERSION"
                 dotnet pack "$SHARED/$proj/$proj.csproj" \
                   -c $(buildConfiguration) -p:PackageVersion=$VERSION -o "$OUT"

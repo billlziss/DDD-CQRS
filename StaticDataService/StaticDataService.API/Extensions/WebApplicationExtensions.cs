@@ -1,6 +1,6 @@
 using ZissCorp.Shared.Gateway.CorrelationId;
 using ZissCorp.Shared.Gateway.Cors;
-using Datum.Shared.Api.Errors;
+using ZissCorp.Shared.Api.Errors;
 using StaticDataService.Infrastructure.Context;
 
 namespace StaticDataService.API.Extensions;
@@ -27,7 +27,7 @@ public static class WebApplicationExtensions
     public static WebApplication ConfigureStaticDataPipeline(this WebApplication app)
     {
         app.UseCorrelationId();
-        app.UseDatumErrorHandling();
+        app.UseZissCorpErrorHandling();
 
         if (app.Environment.IsDevelopment())
         {

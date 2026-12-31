@@ -1,6 +1,6 @@
 using PropertyService.Application.Models.PropertyPrivacyAccess;
 using PropertyService.Application.Queries.PropertyPrivacyAccess;
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -13,7 +13,7 @@ namespace PropertyService.API.Controllers;
 /// </summary>
 [ApiController]
 [Route("api/v1/property-privacy")]
-public class PropertyPrivacyController : DatumControllerBase
+public class PropertyPrivacyController : ZissCorpControllerBase
 {
     private readonly CheckPropertyPrivacyAccessQueryHandler _checkPropertyPrivacyAccess;
     private readonly ILogger<PropertyPrivacyController> _logger;

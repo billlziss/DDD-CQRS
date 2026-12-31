@@ -54,9 +54,9 @@ public class AuthenticationTests : IAsyncLifetime
         },
         builder =>
         {
-            builder.Services.AddDatumAccessPolicies(builder.Configuration,
-                new DatumAccessPolicy("Read", "read:companies"),
-                new DatumAccessPolicy("Write", "write:companies", "Admin"));
+            builder.Services.AddZissCorpAccessPolicies(builder.Configuration,
+                new ZissCorpAccessPolicy("Read", "read:companies"),
+                new ZissCorpAccessPolicy("Write", "write:companies", "Admin"));
             builder.Services.AddHttpClient(nameof(JwtBearerAuthenticationHandler))
                 .ConfigurePrimaryHttpMessageHandler(() => _authService);
             builder.Services.AddHttpClient<IApiKeyValidator, HttpApiKeyValidator>()
@@ -129,7 +129,7 @@ public class AuthenticationTests : IAsyncLifetime
     [Fact]
     public void Access_policies_fail_at_startup_when_no_service_can_check_callers()
     {
-        var act = () => new ServiceCollection().AddDatumAccessPolicies(new ConfigurationBuilder().Build());
+        var act = () => new ServiceCollection().AddZissCorpAccessPolicies(new ConfigurationBuilder().Build());
 
         act.Should().Throw<InvalidOperationException>().WithMessage("*Microservices:AuthService:BaseUrl*");
     }

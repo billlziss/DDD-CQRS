@@ -19,7 +19,7 @@ These endpoints are public (decorated with `[AllowAnonymous]`) and can be called
 ### 🔑 JWT Auth APIs
 **Requires**: `Authorization: Bearer <jwt-token>` header
 
-These endpoints require a valid JWT token from AuthService. Token is validated via shared `AddDatumAuthentication` configuration.
+These endpoints require a valid JWT token from AuthService. Token is validated via shared `AddZissCorpAuthentication` configuration.
 
 ### Tenant / Configuration
 

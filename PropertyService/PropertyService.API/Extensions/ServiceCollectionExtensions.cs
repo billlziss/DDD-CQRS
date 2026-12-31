@@ -1,12 +1,12 @@
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using ZissCorp.Shared.Gateway.Authentication;
 using ZissCorp.Shared.Gateway.Configuration;
 using ZissCorp.Shared.Gateway.CorrelationId;
 using ZissCorp.Shared.Gateway.Cors;
-using Datum.Shared.Api.Errors;
-using Datum.Shared.Api.Filters;
-using Datum.Shared.Domain;
-using Datum.Shared.Infrastructure;
+using ZissCorp.Shared.Api.Errors;
+using ZissCorp.Shared.Api.Filters;
+using ZissCorp.Shared.Domain;
+using ZissCorp.Shared.Infrastructure;
 using FluentValidation;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -38,7 +38,7 @@ public static class ServiceCollectionExtensions
         // Core infrastructure
         services.AddMemoryCache();
         services.AddCorrelationIdTracking();
-        services.AddDatumErrorHandling();
+        services.AddZissCorpErrorHandling();
         services.AddPropertyServiceDbContext(configuration);
         services.AddPropertyRepositories();
         services.AddPropertyApplicationServices(configuration);
@@ -48,7 +48,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IDomainEventDispatcher, DomainEventDispatcher>();
 
         // Authentication and Authorization
-        services.AddDatumAuthentication(configuration);
+        services.AddZissCorpAuthentication(configuration);
         services.AddAuthorization(options =>
         {
             options.AddPolicy("AdminOnly", policy =>
@@ -69,10 +69,10 @@ public static class ServiceCollectionExtensions
         services.AddHttpContextAccessor();
 
         // API infrastructure
-        services.AddTransient<Datum.Shared.Api.Health.AuthServiceHealthCheck>();
+        services.AddTransient<ZissCorp.Shared.Api.Health.AuthServiceHealthCheck>();
         services.AddHealthChecks()
             .AddDbContextCheck<PropertyServiceDbContext>("database")
-            .AddCheck<Datum.Shared.Api.Health.AuthServiceHealthCheck>(
+            .AddCheck<ZissCorp.Shared.Api.Health.AuthServiceHealthCheck>(
                 "authservice-dependency",
                 failureStatus: Microsoft.Extensions.Diagnostics.HealthChecks.HealthStatus.Degraded,
                 tags: new[] { "dependencies" });
@@ -134,9 +134,9 @@ public static class ServiceCollectionExtensions
         {
             options.SwaggerDoc("v1", new OpenApiInfo
             {
-                Title = "Datum Property Service API",
+                Title = "ZissCorp Property Service API",
                 Version = "v1",
-                Description = "Property and Agent management service for Datum APIs"
+                Description = "Property and Agent management service for ZissCorp APIs"
             });
 
             // Resolve conflicting actions (same method/path combination)

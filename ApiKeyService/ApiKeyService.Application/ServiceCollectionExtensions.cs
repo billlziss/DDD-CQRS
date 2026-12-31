@@ -4,7 +4,7 @@ using ApiKeyService.Application.Queries.Handlers;
 using ApiKeyService.Application.Services;
 using ApiKeyService.Domain.Events;
 using ApiKeyService.Domain.Interfaces;
-using Datum.Shared.Domain;
+using ZissCorp.Shared.Domain;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace ApiKeyService.Application;

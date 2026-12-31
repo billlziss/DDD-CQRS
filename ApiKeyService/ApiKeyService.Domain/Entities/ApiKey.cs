@@ -1,9 +1,9 @@
 using ApiKeyService.Domain.Events;
 using ApiKeyService.Domain.Exceptions;
 using ApiKeyService.Domain.ValueObjects;
-using Datum.Shared.Domain;
-using Datum.Shared.Domain.Abstractions;
-using Datum.Shared.Domain.Auditing;
+using ZissCorp.Shared.Domain;
+using ZissCorp.Shared.Domain.Abstractions;
+using ZissCorp.Shared.Domain.Auditing;
 
 namespace ApiKeyService.Domain.Entities;
 

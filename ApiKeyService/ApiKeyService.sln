@@ -15,19 +15,19 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Test", "Test", "{0C88DD14-F
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApiKeyService.Tests", "Test\ApiKeyService.Tests.csproj", "{305C7FE4-B8A4-4645-A6D4-9E7CD23AD464}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.Domain", "..\Shared\Datum.Shared.Domain\Datum.Shared.Domain.csproj", "{4705E96C-2AE3-40FF-9F43-CFB8540587C0}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZissCorp.Shared.Domain", "..\Shared\ZissCorp.Shared.Domain\ZissCorp.Shared.Domain.csproj", "{4705E96C-2AE3-40FF-9F43-CFB8540587C0}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.Application", "..\Shared\Datum.Shared.Application\Datum.Shared.Application.csproj", "{B7B1395A-CE97-41A9-9BE8-5D207C6807F3}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZissCorp.Shared.Application", "..\Shared\ZissCorp.Shared.Application\ZissCorp.Shared.Application.csproj", "{B7B1395A-CE97-41A9-9BE8-5D207C6807F3}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.Api", "..\Shared\Datum.Shared.Api\Datum.Shared.Api.csproj", "{BA8FAF2D-2800-494A-96EB-D43A7ABF0C17}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZissCorp.Shared.Api", "..\Shared\ZissCorp.Shared.Api\ZissCorp.Shared.Api.csproj", "{BA8FAF2D-2800-494A-96EB-D43A7ABF0C17}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZissCorp.Shared.Gateway", "..\Shared\ZissCorp.Shared.Gateway\ZissCorp.Shared.Gateway.csproj", "{EFD68168-CF86-5247-A0A5-52CB974E7067}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.Infrastructure", "..\Shared\Datum.Shared.Infrastructure\Datum.Shared.Infrastructure.csproj", "{1EA6A2C6-515E-45D1-BB5E-DE9A19969F6C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZissCorp.Shared.Infrastructure", "..\Shared\ZissCorp.Shared.Infrastructure\ZissCorp.Shared.Infrastructure.csproj", "{1EA6A2C6-515E-45D1-BB5E-DE9A19969F6C}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.Caching", "..\Shared\Datum.Shared.Caching\Datum.Shared.Caching.csproj", "{1C4747C4-A6CC-4AA2-8354-E22E699114B8}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZissCorp.Shared.Caching", "..\Shared\ZissCorp.Shared.Caching\ZissCorp.Shared.Caching.csproj", "{1C4747C4-A6CC-4AA2-8354-E22E699114B8}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.KeyVault", "..\Shared\Datum.Shared.KeyVault\Datum.Shared.KeyVault.csproj", "{615234C6-D983-4DA9-84EB-15ADAE490C20}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZissCorp.Shared.KeyVault", "..\Shared\ZissCorp.Shared.KeyVault\ZissCorp.Shared.KeyVault.csproj", "{615234C6-D983-4DA9-84EB-15ADAE490C20}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Bicep", "Bicep", "{F9BE13E4-603C-486C-96F1-E501B3F34A83}"
 	ProjectSection(SolutionItems) = preProject

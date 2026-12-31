@@ -1,8 +1,8 @@
 using AuthService.Domain.Events;
 using AuthService.Domain.Exceptions;
 using AuthService.Domain.ValueObjects;
-using Datum.Shared.Domain;
-using Datum.Shared.Domain.Auditing;
+using ZissCorp.Shared.Domain;
+using ZissCorp.Shared.Domain.Auditing;
 using Microsoft.AspNetCore.Identity;
 
 namespace AuthService.Domain.Entities;

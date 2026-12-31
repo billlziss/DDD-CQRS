@@ -1,10 +1,10 @@
 using ZissCorp.Shared.Gateway.Authentication;
 using ZissCorp.Shared.Gateway.CorrelationId;
 using ZissCorp.Shared.Gateway.Cors;
-using Datum.Shared.Api.Errors;
-using Datum.Shared.Api.Filters;
-using Datum.Shared.Domain;
-using Datum.Shared.Infrastructure;
+using ZissCorp.Shared.Api.Errors;
+using ZissCorp.Shared.Api.Filters;
+using ZissCorp.Shared.Domain;
+using ZissCorp.Shared.Infrastructure;
 using DocumentService.Application.Commands.Agreement;
 using DocumentService.Application.Commands.Document;
 using DocumentService.Application.Commands.Maintenance;
@@ -34,7 +34,7 @@ public static class ServiceCollectionExtensions
         // Core infrastructure
         services.AddMemoryCache();
         services.AddCorrelationIdTracking();
-        services.AddDatumErrorHandling();
+        services.AddZissCorpErrorHandling();
         services.AddDocumentServiceDbContext(configuration);
         services.AddDocumentRepositories();
         services.AddDocumentServices(configuration);
@@ -43,7 +43,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IDomainEventDispatcher, DomainEventDispatcher>();
 
         // Authentication and Authorization via AuthService /validate endpoint
-        services.AddDatumAuthentication(configuration);
+        services.AddZissCorpAuthentication(configuration);
         services.AddAuthorization(options =>
         {
             options.AddPolicy("AdminOnly", policy =>
@@ -108,9 +108,9 @@ public static class ServiceCollectionExtensions
         {
             options.SwaggerDoc("v1", new OpenApiInfo
             {
-                Title = "Datum Document Service API",
+                Title = "ZissCorp Document Service API",
                 Version = "v1",
-                Description = "Document vault and agreement management service for Datum APIs"
+                Description = "Document vault and agreement management service for ZissCorp APIs"
             });
 
             options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme

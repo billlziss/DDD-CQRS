@@ -1,7 +1,7 @@
 using ApiKeyService.Application.Commands;
 using ApiKeyService.Application.Models.EndpointMapping;
 using ApiKeyService.Application.Queries;
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using ApiKeyService.Application.Commands.Handlers;
 using ApiKeyService.Application.Queries.Handlers;
 using Microsoft.AspNetCore.Authorization;
@@ -11,7 +11,7 @@ namespace ApiKeyService.API.Controllers;
 
 [Route("api/v1/endpoint-mappings")]
 [Authorize(Policy = "AdminOnly")]
-public class EndpointMappingsController : DatumControllerBase
+public class EndpointMappingsController : ZissCorpControllerBase
 {
     private readonly CreateEndpointMappingCommandHandler _createEndpointMapping;
     private readonly UpdateEndpointMappingCommandHandler _updateEndpointMapping;

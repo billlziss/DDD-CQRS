@@ -1,4 +1,4 @@
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using PropertyService.Application.Models;
 
 namespace PropertyService.Application.Queries.Property;

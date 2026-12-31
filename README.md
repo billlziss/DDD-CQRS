@@ -7,9 +7,9 @@
 For details about our branching and release process, see:
 👉 [Git workflow Documentation](https://onestop.atlassian.net/wiki/spaces/ZISSCORP/pages/239108097/Git+workflow+standards)
 
-# Datum Microservices
+# ZissCorp Microservices
 
-This repository contains all Datum microservices built with .NET 8 and following clean architecture principles.
+This repository contains all ZissCorp microservices built with .NET 8 and following clean architecture principles.
 
 ## Services
 

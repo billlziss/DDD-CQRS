@@ -1,4 +1,4 @@
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using DocumentService.Application.Commands.Maintenance;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -11,7 +11,7 @@ namespace DocumentService.API.Controllers;
 /// </summary>
 [ApiController]
 [Route("api/v1/maintenance")]
-public class MaintenanceController : DatumControllerBase
+public class MaintenanceController : ZissCorpControllerBase
 {
     private readonly CleanupTempFilesCommandHandler _cleanupTempFiles;
     private readonly ILogger<MaintenanceController> _logger;

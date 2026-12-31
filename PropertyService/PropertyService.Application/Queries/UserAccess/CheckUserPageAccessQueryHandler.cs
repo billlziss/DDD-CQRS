@@ -1,6 +1,6 @@
 using PropertyService.Application.Models.UserAccess;
 using PropertyService.Domain.Interfaces;
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using FluentValidation;
 using Microsoft.Extensions.Logging;
 

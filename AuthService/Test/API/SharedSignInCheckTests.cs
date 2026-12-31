@@ -54,9 +54,9 @@ public class SharedSignInCheckTests : IAsyncLifetime
             ["Microservices:AuthService:BaseUrl"] = "http://auth",
             ["Microservices:ApiKeyService:BaseUrl"] = "http://apikeys"
         });
-        service.Services.AddDatumAccessPolicies(service.Configuration,
-            new DatumAccessPolicy("Read", "read:companies"),
-            new DatumAccessPolicy("Write", "write:companies", "Admin"));
+        service.Services.AddZissCorpAccessPolicies(service.Configuration,
+            new ZissCorpAccessPolicy("Read", "read:companies"),
+            new ZissCorpAccessPolicy("Write", "write:companies", "Admin"));
         service.Services.AddHttpClient(nameof(JwtBearerAuthenticationHandler))
             .ConfigurePrimaryHttpMessageHandler(() => _auth.GetTestServer().CreateHandler());
         service.Services.AddSingleton<IApiKeyValidator, ScopesAsKeyValidator>();
@@ -106,7 +106,7 @@ public class SharedSignInCheckTests : IAsyncLifetime
     [Fact]
     public void Startup_fails_when_nothing_can_check_callers()
     {
-        var act = () => new ServiceCollection().AddDatumAccessPolicies(new ConfigurationBuilder().Build());
+        var act = () => new ServiceCollection().AddZissCorpAccessPolicies(new ConfigurationBuilder().Build());
 
         act.Should().Throw<InvalidOperationException>().WithMessage("*Microservices:AuthService:BaseUrl*");
     }

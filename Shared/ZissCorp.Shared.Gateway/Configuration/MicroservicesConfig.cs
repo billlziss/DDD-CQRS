@@ -2,7 +2,7 @@ namespace ZissCorp.Shared.Gateway.Configuration;
 
 /// <summary>
 /// Configuration for microservice base URLs.
-/// Provides type-safe access to microservice endpoints across the Datum platform.
+/// Provides type-safe access to microservice endpoints across the ZissCorp platform.
 /// </summary>
 public class MicroservicesConfig
 {

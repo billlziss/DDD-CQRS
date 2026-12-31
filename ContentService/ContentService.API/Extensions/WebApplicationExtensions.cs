@@ -2,8 +2,8 @@ using ContentService.API.Middleware;
 using ContentService.Infrastructure.Context;
 using ZissCorp.Shared.Gateway.CorrelationId;
 using ZissCorp.Shared.Gateway.Cors;
-using Datum.Shared.Api.Errors;
-using Datum.Shared.Api.TenantResolution;
+using ZissCorp.Shared.Api.Errors;
+using ZissCorp.Shared.Api.TenantResolution;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -49,7 +49,7 @@ public static class WebApplicationExtensions
     {
         // Correlation ID middleware should be early in pipeline (before exception handling, logging, etc.)
         app.UseCorrelationId();
-        app.UseDatumErrorHandling();
+        app.UseZissCorpErrorHandling();
 
         // Tenant resolution middleware (resolves ConfigurationId from X-Site-URL and X-Activation-Key headers)
         // Should be after correlation ID but before authentication

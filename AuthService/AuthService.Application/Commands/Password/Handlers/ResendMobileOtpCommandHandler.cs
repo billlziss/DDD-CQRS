@@ -86,7 +86,7 @@ public class ResendMobileOtpCommandHandler
 
         var otp = MobileOtpRules.NewCode();
 
-        var siteName = "Datum";
+        var siteName = "ZissCorp";
         if (user.ConfigurationId.HasValue)
         {
             var cfg = await _tenantResolutionService.ResolveByIdAsync(ConfigurationId.From(user.ConfigurationId.Value), ct);

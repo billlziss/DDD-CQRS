@@ -18,8 +18,8 @@
   <ItemGroup>
     <ProjectReference Include="..\UserDirectoryService.Application\UserDirectoryService.Application.csproj" />
     <ProjectReference Include="..\UserDirectoryService.Infrastructure\UserDirectoryService.Infrastructure.csproj" />
-    <ProjectReference Include="..\..\Shared\Datum.Shared.Api\Datum.Shared.Api.csproj" />
-<ProjectReference Include="..\..\Shared\Datum.Shared.KeyVault\Datum.Shared.KeyVault.csproj" />
+    <ProjectReference Include="..\..\Shared\ZissCorp.Shared.Api\ZissCorp.Shared.Api.csproj" />
+<ProjectReference Include="..\..\Shared\ZissCorp.Shared.KeyVault\ZissCorp.Shared.KeyVault.csproj" />
   </ItemGroup>
 
 </Project>

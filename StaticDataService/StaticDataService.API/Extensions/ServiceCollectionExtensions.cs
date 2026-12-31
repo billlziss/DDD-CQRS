@@ -1,7 +1,7 @@
 using ZissCorp.Shared.Gateway.CorrelationId;
 using ZissCorp.Shared.Gateway.Cors;
-using Datum.Shared.Api.Errors;
-using Datum.Shared.Api.Filters;
+using ZissCorp.Shared.Api.Errors;
+using ZissCorp.Shared.Api.Filters;
 using Microsoft.OpenApi.Models;
 using StaticDataService.Application.Services;
 using StaticDataService.Infrastructure.Context;
@@ -17,7 +17,7 @@ public static class ServiceCollectionExtensions
     {
         services.AddMemoryCache();
         services.AddCorrelationIdTracking();
-        services.AddDatumErrorHandling();
+        services.AddZissCorpErrorHandling();
         services.AddStaticDataDbContext(configuration);
         services.AddStaticDataRepositories();
 
@@ -41,9 +41,9 @@ public static class ServiceCollectionExtensions
         {
             options.SwaggerDoc("v1", new OpenApiInfo
             {
-                Title = "Datum Static Data Service API",
+                Title = "ZissCorp Static Data Service API",
                 Version = "v1",
-                Description = "Read-only static/lookup data service for Datum APIs"
+                Description = "Read-only static/lookup data service for ZissCorp APIs"
             });
         });
 

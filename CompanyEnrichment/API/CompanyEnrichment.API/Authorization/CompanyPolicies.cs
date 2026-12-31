@@ -7,7 +7,7 @@ namespace CompanyEnrichment.API.Authorization
         public const string Read = "ReadCompanies";
         public const string Write = "WriteCompanies";
 
-        public static readonly DatumAccessPolicy[] All =
+        public static readonly ZissCorpAccessPolicy[] All =
         [
             new(Read, "read:companies"),
             new(Write, "write:companies", "Admin")

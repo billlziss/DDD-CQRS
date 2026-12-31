@@ -1,4 +1,4 @@
-using Datum.Shared.Domain.Abstractions;
+using ZissCorp.Shared.Domain.Abstractions;
 using DocumentService.Domain.ValueObjects;
 
 namespace DocumentService.Domain.Entities;

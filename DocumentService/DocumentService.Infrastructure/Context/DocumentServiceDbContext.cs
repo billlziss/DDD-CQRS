@@ -1,4 +1,4 @@
-using Datum.Shared.Domain;
+using ZissCorp.Shared.Domain;
 using DocumentService.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 

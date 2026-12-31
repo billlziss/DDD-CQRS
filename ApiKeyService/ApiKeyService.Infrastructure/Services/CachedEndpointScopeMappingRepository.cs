@@ -1,7 +1,7 @@
 using ApiKeyService.Domain.Entities;
 using ApiKeyService.Domain.Interfaces;
 using ApiKeyService.Domain.ValueObjects;
-using Datum.Shared.Caching;
+using ZissCorp.Shared.Caching;
 using Microsoft.Extensions.Logging;
 
 namespace ApiKeyService.Infrastructure.Services;

@@ -1,4 +1,4 @@
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using PropertyService.Domain.Interfaces;
 
 namespace PropertyService.Application.Commands.Index;

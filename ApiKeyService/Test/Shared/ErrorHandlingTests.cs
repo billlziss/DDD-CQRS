@@ -2,10 +2,10 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using ZissCorp.Shared.Gateway.CorrelationId;
-using Datum.Shared.Api.Errors;
-using Datum.Shared.Api.Exceptions;
+using ZissCorp.Shared.Api.Errors;
+using ZissCorp.Shared.Api.Exceptions;
 using FluentAssertions;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Mvc;
@@ -25,12 +25,12 @@ public class ErrorHandlingTests : IAsyncLifetime
         var builder = WebApplication.CreateBuilder();
         builder.WebHost.UseTestServer();
         builder.Services.AddCorrelationIdTracking();
-        builder.Services.AddDatumErrorHandling();
+        builder.Services.AddZissCorpErrorHandling();
         builder.Services.AddControllers().AddApplicationPart(typeof(ErrorProbeController).Assembly);
 
         _app = builder.Build();
         _app.UseCorrelationId();
-        _app.UseDatumErrorHandling(typeof(FormatException));
+        _app.UseZissCorpErrorHandling(typeof(FormatException));
         _app.MapControllers();
         await _app.StartAsync();
         _client = _app.GetTestClient();
@@ -121,7 +121,7 @@ public class ErrorHandlingTests : IAsyncLifetime
 }
 
 [Route("probe")]
-public class ErrorProbeController : DatumControllerBase
+public class ErrorProbeController : ZissCorpControllerBase
 {
     [HttpGet("throw/{kind}")]
     public IActionResult Throw(string kind) => throw (kind switch

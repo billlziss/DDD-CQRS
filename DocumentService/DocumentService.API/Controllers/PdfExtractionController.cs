@@ -1,4 +1,4 @@
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using DocumentService.Application.Commands.PdfExtraction;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -12,7 +12,7 @@ namespace DocumentService.API.Controllers;
 /// </summary>
 [ApiController]
 [Route("api/v1/pdf")]
-public class PdfExtractionController : DatumControllerBase
+public class PdfExtractionController : ZissCorpControllerBase
 {
     private readonly ExtractPropertyDataCommandHandler _extractPropertyData;
     private readonly ILogger<PdfExtractionController> _logger;

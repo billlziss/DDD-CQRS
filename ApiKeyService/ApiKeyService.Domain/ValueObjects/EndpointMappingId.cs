@@ -1,5 +1,5 @@
 using ApiKeyService.Domain.Exceptions;
-using Datum.Shared.Domain.Abstractions;
+using ZissCorp.Shared.Domain.Abstractions;
 
 namespace ApiKeyService.Domain.ValueObjects;
 

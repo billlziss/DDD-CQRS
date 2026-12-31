@@ -3,7 +3,7 @@ using ApiKeyService.Application.Commands;
 using ApiKeyService.Application.Models.ApiKey;
 using ApiKeyService.Application.Models.Auth;
 using ApiKeyService.Application.Queries;
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using ApiKeyService.Application.Services;
 using ApiKeyService.Application.Commands.Handlers;
 using ApiKeyService.Application.Queries.Handlers;
@@ -18,7 +18,7 @@ namespace ApiKeyService.API.Controllers;
 /// </summary>
 [Route("api/v1/apikeys")]
 [Authorize]
-public class ApiKeysController : DatumControllerBase
+public class ApiKeysController : ZissCorpControllerBase
 {
     private readonly CreateApiKeyCommandHandler _createApiKey;
     private readonly GetApiKeysByUserIdQueryHandler _getApiKeysByUserId;

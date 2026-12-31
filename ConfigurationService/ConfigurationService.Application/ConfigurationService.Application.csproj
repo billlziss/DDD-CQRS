@@ -12,7 +12,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ConfigurationService.Domain\ConfigurationService.Domain.csproj" />
-    <ProjectReference Include="..\..\Shared\Datum.Shared.Api\Datum.Shared.Api.csproj" />
+    <ProjectReference Include="..\..\Shared\ZissCorp.Shared.Api\ZissCorp.Shared.Api.csproj" />
   </ItemGroup>
 
 </Project>

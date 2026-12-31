@@ -6,7 +6,7 @@ using AuthService.Application.Models;
 using AuthService.Application.Models.Auth;
 using AuthService.Application.Models.Password;
 using AuthService.Application.Queries;
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using AuthService.Application.Commands.Handlers;
 using AuthService.Application.Commands.Password.Handlers;
 using AuthService.Application.Queries.Handlers;
@@ -17,7 +17,7 @@ namespace AuthService.API.Controllers;
 
 [ApiController]
 [Route("api/v1")]
-public class AuthController : DatumControllerBase
+public class AuthController : ZissCorpControllerBase
 {
     private readonly RegisterCommandHandler _register;
     private readonly LoginCommandHandler _login;

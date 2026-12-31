@@ -66,7 +66,7 @@ public class CompaniesAccessTests : IAsyncLifetime
             ["Microservices:AuthService:BaseUrl"] = "http://auth",
             ["Microservices:ApiKeyService:BaseUrl"] = "http://apikeys"
         });
-        builder.Services.AddDatumAccessPolicies(builder.Configuration, CompanyPolicies.All);
+        builder.Services.AddZissCorpAccessPolicies(builder.Configuration, CompanyPolicies.All);
         builder.Services.AddHttpClient(nameof(JwtBearerAuthenticationHandler))
             .ConfigurePrimaryHttpMessageHandler(() => new RoleAsTokenAuthService());
         builder.Services.AddSingleton<IApiKeyValidator, ScopeAsKeyValidator>();

@@ -1,6 +1,6 @@
 using AuthService.Application.Models;
 using AuthService.Application.Services;
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -8,7 +8,7 @@ namespace AuthService.API.Controllers;
 
 [ApiController]
 [Route("api/v1/configuration")]
-public class ConfigurationController : DatumControllerBase
+public class ConfigurationController : ZissCorpControllerBase
 {
     private readonly ITenantResolutionService _tenantResolutionService;
 

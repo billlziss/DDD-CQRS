@@ -2,7 +2,7 @@ using ApiKeyService.API.Extensions;
 using ApiKeyService.Infrastructure.Context;
 using ApiKeyService.Infrastructure.Seeding;
 using ApiKeyService.Infrastructure.Services;
-using Datum.Shared.KeyVault;
+using ZissCorp.Shared.KeyVault;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
@@ -14,7 +14,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Configure Azure Key Vault for all environments (shared extension method)
 // Base config and Development use datum-keyvault-dev; overridden per env by appsettings.{Environment}.json or App Service settings
 // Staging uses datum-keyvault-staging; Production uses datum-keyvault-prod
-builder.Configuration.AddDatumKeyVault();
+builder.Configuration.AddZissCorpKeyVault();
 
 // Add all API layer services
 builder.Services.AddApiLayer(builder.Configuration);

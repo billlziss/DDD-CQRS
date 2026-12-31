@@ -1,6 +1,6 @@
 using PropertyService.Application.Commands.Property;
 using PropertyService.Application.Queries.Property;
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -11,7 +11,7 @@ namespace PropertyService.API.Controllers;
 /// </summary>
 [ApiController]
 [Route("api/v1/properties")]
-public class PropertyFavoriteController : DatumControllerBase
+public class PropertyFavoriteController : ZissCorpControllerBase
 {
     private readonly AddFavoriteCommandHandler _addFavorite;
     private readonly RemoveFavoriteCommandHandler _removeFavorite;

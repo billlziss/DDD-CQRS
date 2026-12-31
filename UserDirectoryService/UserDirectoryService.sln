@@ -11,13 +11,13 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UserDirectoryService.Applic
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UserDirectoryService.Infrastructure", "UserDirectoryService.Infrastructure\UserDirectoryService.Infrastructure.csproj", "{4D5E6F7A-1111-2222-3333-444455556669}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.Api", "..\Shared\Datum.Shared.Api\Datum.Shared.Api.csproj", "{F434D97F-B84A-4C58-9F1A-434EBFB3E93F}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZissCorp.Shared.Api", "..\Shared\ZissCorp.Shared.Api\ZissCorp.Shared.Api.csproj", "{F434D97F-B84A-4C58-9F1A-434EBFB3E93F}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZissCorp.Shared.Gateway", "..\Shared\ZissCorp.Shared.Gateway\ZissCorp.Shared.Gateway.csproj", "{EFD68168-CF86-5247-A0A5-52CB974E7067}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.Domain", "..\Shared\Datum.Shared.Domain\Datum.Shared.Domain.csproj", "{9F5ED492-38F2-46A6-98EC-A7129A9DC00A}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZissCorp.Shared.Domain", "..\Shared\ZissCorp.Shared.Domain\ZissCorp.Shared.Domain.csproj", "{9F5ED492-38F2-46A6-98EC-A7129A9DC00A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.KeyVault", "..\Shared\Datum.Shared.KeyVault\Datum.Shared.KeyVault.csproj", "{6F9F63E0-3728-4AA1-B402-0B6C25B53644}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZissCorp.Shared.KeyVault", "..\Shared\ZissCorp.Shared.KeyVault\ZissCorp.Shared.KeyVault.csproj", "{6F9F63E0-3728-4AA1-B402-0B6C25B53644}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UserDirectoryService.Tests", "Test\UserDirectoryService.Tests.csproj", "{7A9B2C41-1111-2222-3333-444455556670}"
 EndProject

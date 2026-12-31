@@ -4,7 +4,7 @@ using ApiKeyService.Application;
 using ApiKeyService.Application.Services;
 using ApiKeyService.Domain.Events;
 using ApiKeyService.Domain.ValueObjects;
-using Datum.Shared.Domain;
+using ZissCorp.Shared.Domain;
 using FluentAssertions;
 using FluentValidation;
 using Microsoft.AspNetCore.Builder;

@@ -1,6 +1,6 @@
 using PropertyService.Application.Models;
 using PropertyService.Domain.Interfaces;
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 

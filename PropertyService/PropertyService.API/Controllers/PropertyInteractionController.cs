@@ -1,6 +1,6 @@
 using PropertyService.Application.Commands.Property;
 using PropertyService.Application.Models;
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -11,7 +11,7 @@ namespace PropertyService.API.Controllers;
 /// </summary>
 [ApiController]
 [Route("api/v1/properties")]
-public class PropertyInteractionController : DatumControllerBase
+public class PropertyInteractionController : ZissCorpControllerBase
 {
     private readonly SharePropertyCommandHandler _shareProperty;
     private readonly ContactPropertyCommandHandler _contactProperty;

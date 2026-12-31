@@ -1,5 +1,5 @@
 using ContentService.Application.Queries.Common;
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -11,7 +11,7 @@ namespace ContentService.API.Controllers;
 /// </summary>
 [ApiController]
 [Route("api/v1/common")]
-public class CommonController : DatumControllerBase
+public class CommonController : ZissCorpControllerBase
 {
     private readonly GetStaticDataQueryHandler _getStaticData;
     private readonly GetRegionCriteriaQueryHandler _getRegionCriteria;

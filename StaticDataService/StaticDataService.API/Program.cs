@@ -1,9 +1,9 @@
-using Datum.Shared.KeyVault;
+using ZissCorp.Shared.KeyVault;
 using StaticDataService.API.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Configuration.AddDatumKeyVault();
+builder.Configuration.AddZissCorpKeyVault();
 builder.Services.AddStaticDataApiLayer(builder.Configuration);
 
 var app = builder.Build();

@@ -1,6 +1,6 @@
 using ContentService.Domain.Entities;
 using ContentService.Domain.Interfaces;
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using FluentValidation;
 
 namespace ContentService.Application.Commands.Insights;

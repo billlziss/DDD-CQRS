@@ -1,18 +1,18 @@
-# Datum.Shared NuGet Packages
+# ZissCorp.Shared NuGet Packages
 
-Shared libraries for Datum microservices, published as NuGet packages to Azure Artifacts.
+Shared libraries for ZissCorp microservices, published as NuGet packages to Azure Artifacts.
 
 ## Packages
 
 | Package | Description |
 |---------|-------------|
-| **Datum.Shared.Domain** | DDD building blocks (domain events, aggregate roots, unit of work) |
-| **Datum.Shared.Application** | Application layer (pagination). Depends on Domain. |
-| **Datum.Shared.Infrastructure** | Infrastructure (e.g. domain event dispatcher). Depends on Application, Domain. |
+| **ZissCorp.Shared.Domain** | DDD building blocks (domain events, aggregate roots, unit of work) |
+| **ZissCorp.Shared.Application** | Application layer (pagination). Depends on Domain. |
+| **ZissCorp.Shared.Infrastructure** | Infrastructure (e.g. domain event dispatcher). Depends on Application, Domain. |
 | **ZissCorp.Shared.Gateway** | CORS, correlation IDs, and sign-in and API key checks |
-| **Datum.Shared.Api** | API infrastructure (Result pattern, base controller, request logging). Depends on ZissCorp.Shared.Gateway. |
-| **Datum.Shared.KeyVault** | Azure Key Vault configuration extensions |
-| **Datum.Shared.Caching** | Caching abstraction and IMemoryCache |
+| **ZissCorp.Shared.Api** | API infrastructure (Result pattern, base controller, request logging). Depends on ZissCorp.Shared.Gateway. |
+| **ZissCorp.Shared.KeyVault** | Azure Key Vault configuration extensions |
+| **ZissCorp.Shared.Caching** | Caching abstraction and IMemoryCache |
 
 ### Turning CORS off behind Azure API Management
 
@@ -87,21 +87,21 @@ mkdir -p nupkgs
 # 3. Pack and push in order (use 1.0.0 or your version)
 V=1.0.0
 
-dotnet pack Datum.Shared.Domain/Datum.Shared.Domain.csproj -c Release -p:PackageVersion=$V -o nupkgs
-dotnet nuget push nupkgs/Datum.Shared.Domain.*.nupkg --source DatumFeed --api-key az --skip-duplicate
+dotnet pack ZissCorp.Shared.Domain/ZissCorp.Shared.Domain.csproj -c Release -p:PackageVersion=$V -o nupkgs
+dotnet nuget push nupkgs/ZissCorp.Shared.Domain.*.nupkg --source DatumFeed --api-key az --skip-duplicate
 
-dotnet restore Datum.Shared.sln
-dotnet pack Datum.Shared.Application/Datum.Shared.Application.csproj -c Release -p:PackageVersion=$V -o nupkgs
-dotnet nuget push nupkgs/Datum.Shared.Application.*.nupkg --source DatumFeed --api-key az --skip-duplicate
+dotnet restore ZissCorp.Shared.sln
+dotnet pack ZissCorp.Shared.Application/ZissCorp.Shared.Application.csproj -c Release -p:PackageVersion=$V -o nupkgs
+dotnet nuget push nupkgs/ZissCorp.Shared.Application.*.nupkg --source DatumFeed --api-key az --skip-duplicate
 
-dotnet restore Datum.Shared.sln
-dotnet pack Datum.Shared.Infrastructure/Datum.Shared.Infrastructure.csproj -c Release -p:PackageVersion=$V -o nupkgs
-dotnet nuget push nupkgs/Datum.Shared.Infrastructure.*.nupkg --source DatumFeed --api-key az --skip-duplicate
+dotnet restore ZissCorp.Shared.sln
+dotnet pack ZissCorp.Shared.Infrastructure/ZissCorp.Shared.Infrastructure.csproj -c Release -p:PackageVersion=$V -o nupkgs
+dotnet nuget push nupkgs/ZissCorp.Shared.Infrastructure.*.nupkg --source DatumFeed --api-key az --skip-duplicate
 
 dotnet pack ZissCorp.Shared.Gateway/ZissCorp.Shared.Gateway.csproj -c Release -p:PackageVersion=$V -o nupkgs
-dotnet pack Datum.Shared.Api/Datum.Shared.Api.csproj -c Release -p:PackageVersion=$V -o nupkgs
-dotnet pack Datum.Shared.KeyVault/Datum.Shared.KeyVault.csproj -c Release -p:PackageVersion=$V -o nupkgs
-dotnet pack Datum.Shared.Caching/Datum.Shared.Caching.csproj -c Release -p:PackageVersion=$V -o nupkgs
+dotnet pack ZissCorp.Shared.Api/ZissCorp.Shared.Api.csproj -c Release -p:PackageVersion=$V -o nupkgs
+dotnet pack ZissCorp.Shared.KeyVault/ZissCorp.Shared.KeyVault.csproj -c Release -p:PackageVersion=$V -o nupkgs
+dotnet pack ZissCorp.Shared.Caching/ZissCorp.Shared.Caching.csproj -c Release -p:PackageVersion=$V -o nupkgs
 dotnet nuget push nupkgs/*.nupkg --source DatumFeed --api-key az --skip-duplicate
 ```
 
@@ -120,21 +120,21 @@ dotnet nuget add source "https://pkgs.dev.azure.com/<Org>/<Project>/_packaging/<
 **Install packages:**
 
 ```bash
-dotnet add package Datum.Shared.Domain --version 1.0.0
-dotnet add package Datum.Shared.Application --version 1.0.0
-dotnet add package Datum.Shared.Api --version 1.0.0
-# add others as needed: Datum.Shared.KeyVault, Datum.Shared.Caching, Datum.Shared.Infrastructure
+dotnet add package ZissCorp.Shared.Domain --version 1.0.0
+dotnet add package ZissCorp.Shared.Application --version 1.0.0
+dotnet add package ZissCorp.Shared.Api --version 1.0.0
+# add others as needed: ZissCorp.Shared.KeyVault, ZissCorp.Shared.Caching, ZissCorp.Shared.Infrastructure
 ```
 
 Or in the `.csproj`:
 
 ```xml
-<PackageReference Include="Datum.Shared.Api" Version="1.0.0" />
-<PackageReference Include="Datum.Shared.KeyVault" Version="1.0.0" />
-<PackageReference Include="Datum.Shared.Application" Version="1.0.0" />
-<PackageReference Include="Datum.Shared.Domain" Version="1.0.0" />
-<PackageReference Include="Datum.Shared.Infrastructure" Version="1.0.0" />
-<PackageReference Include="Datum.Shared.Caching" Version="1.0.0" />
+<PackageReference Include="ZissCorp.Shared.Api" Version="1.0.0" />
+<PackageReference Include="ZissCorp.Shared.KeyVault" Version="1.0.0" />
+<PackageReference Include="ZissCorp.Shared.Application" Version="1.0.0" />
+<PackageReference Include="ZissCorp.Shared.Domain" Version="1.0.0" />
+<PackageReference Include="ZissCorp.Shared.Infrastructure" Version="1.0.0" />
+<PackageReference Include="ZissCorp.Shared.Caching" Version="1.0.0" />
 ```
 
 **Pipeline:** Ensure the feed is available (e.g. `nuget.config` in repo with correct feed URL and a step like `NuGetAuthenticate@1` or restore that uses the feed).
@@ -155,13 +155,13 @@ From `Microservices/Shared`:
 
 ```bash
 # Restore (needs feed with Domain already published for Application/Infrastructure)
-dotnet restore Datum.Shared.sln
+dotnet restore ZissCorp.Shared.sln
 
 # Build
-dotnet build Datum.Shared.sln -c Release
+dotnet build ZissCorp.Shared.sln -c Release
 
 # Pack all (output in nupkgs/)
-dotnet pack Datum.Shared.sln -c Release -o nupkgs
+dotnet pack ZissCorp.Shared.sln -c Release -o nupkgs
 ```
 
-**Note:** `Datum.Shared.Application` and `Datum.Shared.Infrastructure` depend on other Datum.Shared packages via NuGet. So the feed must already contain `Datum.Shared.Domain` (and for Infrastructure, `Datum.Shared.Application`) before restore will succeed. Publish Domain (and then Application) once using the steps above.
+**Note:** `ZissCorp.Shared.Application` and `ZissCorp.Shared.Infrastructure` depend on other ZissCorp.Shared packages via NuGet. So the feed must already contain `ZissCorp.Shared.Domain` (and for Infrastructure, `ZissCorp.Shared.Application`) before restore will succeed. Publish Domain (and then Application) once using the steps above.

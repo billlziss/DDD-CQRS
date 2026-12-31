@@ -15,8 +15,8 @@ using AuthService.Infrastructure.Repositories;
 using AuthService.Infrastructure.Services;
 using ZissCorp.Shared.Gateway.CorrelationId;
 using ZissCorp.Shared.Gateway.Cors;
-using Datum.Shared.Api.Errors;
-using Datum.Shared.Api.Filters;
+using ZissCorp.Shared.Api.Errors;
+using ZissCorp.Shared.Api.Filters;
 using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
@@ -208,9 +208,9 @@ public static class ServiceCollectionExtensions
         {
             options.SwaggerDoc("v1", new OpenApiInfo
             {
-                Title = "Datum Auth Service API",
+                Title = "ZissCorp Auth Service API",
                 Version = "v1",
-                Description = "Authentication and identity management for Datum APIs"
+                Description = "Authentication and identity management for ZissCorp APIs"
             });
 
             options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
@@ -250,7 +250,7 @@ public static class ServiceCollectionExtensions
     {
         services.AddMemoryCache();
         services.AddCorrelationIdTracking();
-        services.AddDatumErrorHandling();
+        services.AddZissCorpErrorHandling();
         services.AddAuthDbContext(configuration);
 
         services.AddJwtConfiguration(configuration);

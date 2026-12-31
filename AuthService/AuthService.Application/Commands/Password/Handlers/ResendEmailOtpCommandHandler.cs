@@ -111,7 +111,7 @@ public class ResendEmailOtpCommandHandler
         var retry = existing?.RetryCount >= 3 ? 1 : (existing?.RetryCount ?? 0) + 1;
         var otp = Generate6DigitOtp();
 
-        var siteName = "Datum";
+        var siteName = "ZissCorp";
         if (user.ConfigurationId.HasValue)
         {
             var cfg = await _tenantResolutionService.ResolveByIdAsync(ConfigurationId.From(user.ConfigurationId.Value), ct);

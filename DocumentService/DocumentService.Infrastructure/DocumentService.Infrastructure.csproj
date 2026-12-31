@@ -19,7 +19,7 @@
   <ItemGroup>
     <ProjectReference Include="..\DocumentService.Application\DocumentService.Application.csproj" />
     <ProjectReference Include="..\DocumentService.Domain\DocumentService.Domain.csproj" />
-    <ProjectReference Include="..\..\Shared\Datum.Shared.Infrastructure\Datum.Shared.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Shared\ZissCorp.Shared.Infrastructure\ZissCorp.Shared.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

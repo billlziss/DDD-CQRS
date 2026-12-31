@@ -13,20 +13,20 @@ WORKDIR /src
 
 # Copy solution and project files for restore
 COPY ["Microservices/Shared/ZissCorp.Shared.Gateway/ZissCorp.Shared.Gateway.csproj", "Microservices/Shared/ZissCorp.Shared.Gateway/"]
-COPY ["Microservices/Shared/Datum.Shared.Api/Datum.Shared.Api.csproj", "Microservices/Shared/Datum.Shared.Api/"]
-COPY ["Microservices/Shared/Datum.Shared.KeyVault/Datum.Shared.KeyVault.csproj", "Microservices/Shared/Datum.Shared.KeyVault/"]
-COPY ["Microservices/Shared/Datum.Shared.Domain/Datum.Shared.Domain.csproj", "Microservices/Shared/Datum.Shared.Domain/"]
-COPY ["Microservices/Shared/Datum.Shared.Infrastructure/Datum.Shared.Infrastructure.csproj", "Microservices/Shared/Datum.Shared.Infrastructure/"]
-COPY ["Microservices/Shared/Datum.Shared.Application/Datum.Shared.Application.csproj", "Microservices/Shared/Datum.Shared.Application/"]
-COPY ["Microservices/Shared/Datum.Shared.Caching/Datum.Shared.Caching.csproj", "Microservices/Shared/Datum.Shared.Caching/"]
+COPY ["Microservices/Shared/ZissCorp.Shared.Api/ZissCorp.Shared.Api.csproj", "Microservices/Shared/ZissCorp.Shared.Api/"]
+COPY ["Microservices/Shared/ZissCorp.Shared.KeyVault/ZissCorp.Shared.KeyVault.csproj", "Microservices/Shared/ZissCorp.Shared.KeyVault/"]
+COPY ["Microservices/Shared/ZissCorp.Shared.Domain/ZissCorp.Shared.Domain.csproj", "Microservices/Shared/ZissCorp.Shared.Domain/"]
+COPY ["Microservices/Shared/ZissCorp.Shared.Infrastructure/ZissCorp.Shared.Infrastructure.csproj", "Microservices/Shared/ZissCorp.Shared.Infrastructure/"]
+COPY ["Microservices/Shared/ZissCorp.Shared.Application/ZissCorp.Shared.Application.csproj", "Microservices/Shared/ZissCorp.Shared.Application/"]
+COPY ["Microservices/Shared/ZissCorp.Shared.Caching/ZissCorp.Shared.Caching.csproj", "Microservices/Shared/ZissCorp.Shared.Caching/"]
 
 # Restore shared projects
-RUN dotnet restore "Microservices/Shared/Datum.Shared.Api/Datum.Shared.Api.csproj"
-RUN dotnet restore "Microservices/Shared/Datum.Shared.KeyVault/Datum.Shared.KeyVault.csproj"
-RUN dotnet restore "Microservices/Shared/Datum.Shared.Domain/Datum.Shared.Domain.csproj"
-RUN dotnet restore "Microservices/Shared/Datum.Shared.Infrastructure/Datum.Shared.Infrastructure.csproj"
-RUN dotnet restore "Microservices/Shared/Datum.Shared.Application/Datum.Shared.Application.csproj"
-RUN dotnet restore "Microservices/Shared/Datum.Shared.Caching/Datum.Shared.Caching.csproj"
+RUN dotnet restore "Microservices/Shared/ZissCorp.Shared.Api/ZissCorp.Shared.Api.csproj"
+RUN dotnet restore "Microservices/Shared/ZissCorp.Shared.KeyVault/ZissCorp.Shared.KeyVault.csproj"
+RUN dotnet restore "Microservices/Shared/ZissCorp.Shared.Domain/ZissCorp.Shared.Domain.csproj"
+RUN dotnet restore "Microservices/Shared/ZissCorp.Shared.Infrastructure/ZissCorp.Shared.Infrastructure.csproj"
+RUN dotnet restore "Microservices/Shared/ZissCorp.Shared.Application/ZissCorp.Shared.Application.csproj"
+RUN dotnet restore "Microservices/Shared/ZissCorp.Shared.Caching/ZissCorp.Shared.Caching.csproj"
 
 # Copy everything else and build
 COPY . .

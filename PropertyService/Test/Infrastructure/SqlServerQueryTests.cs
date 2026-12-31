@@ -1,6 +1,6 @@
 using System.Data;
 using System.Data.Common;
-using Datum.Shared.Domain;
+using ZissCorp.Shared.Domain;
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;

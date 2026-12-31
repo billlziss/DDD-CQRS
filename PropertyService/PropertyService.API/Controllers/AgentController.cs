@@ -1,5 +1,5 @@
 using PropertyService.Application.Queries.Agent;
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -11,7 +11,7 @@ namespace PropertyService.API.Controllers;
 /// </summary>
 [ApiController]
 [Route("api/v1/agents")]
-public class AgentController : DatumControllerBase
+public class AgentController : ZissCorpControllerBase
 {
     private readonly GetAgentsQueryHandler _getAgents;
     private readonly GetAgentByUsernameQueryHandler _getAgentByUsername;

@@ -1,5 +1,5 @@
 using PropertyService.API.Extensions;
-using Datum.Shared.KeyVault;
+using ZissCorp.Shared.KeyVault;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,7 +15,7 @@ var builder = WebApplication.CreateBuilder(args);
 // - "ConnectionStrings--DefaultConnection" -> "ConnectionStrings:DefaultConnection"
 // - "Authentication--JwtKey" -> "Authentication:JwtKey"
 // Azure Key Vault automatically maps double dashes (--) to colons (:) in config paths
-builder.Configuration.AddDatumKeyVault();
+builder.Configuration.AddZissCorpKeyVault();
 
 // Add all API layer services
 builder.Services.AddPropertyApiLayer(builder.Configuration);

@@ -1,7 +1,7 @@
 using PropertyService.Domain.Entities;
 using PropertyService.Domain.Interfaces;
-using Datum.Shared.Domain;
-using Datum.Shared.Domain.Abstractions;
+using ZissCorp.Shared.Domain;
+using ZissCorp.Shared.Domain.Abstractions;
 using Microsoft.EntityFrameworkCore;
 
 namespace PropertyService.Infrastructure.Context;

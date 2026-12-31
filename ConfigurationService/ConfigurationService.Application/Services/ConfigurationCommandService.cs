@@ -1,7 +1,7 @@
 using ConfigurationService.Application.Caching;
 using ConfigurationService.Application.Models;
 using ConfigurationService.Domain.Interfaces;
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging;
 using ConfigurationEntity = ConfigurationService.Domain.Entities.Configuration;

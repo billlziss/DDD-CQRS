@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document provides a comprehensive summary of each microservice in the Datum platform, including features, completed work, current work, and planned work.
+This document provides a comprehensive summary of each microservice in the ZissCorp platform, including features, completed work, current work, and planned work.
 
 ---
 
@@ -61,7 +61,7 @@ This document provides a comprehensive summary of each microservice in the Datum
 2. **Multi-Tenancy Support**
    - Configuration management
    - Tenant resolution service
-   - Shared tenant resolution middleware (moved to `Datum.Shared.Api`)
+   - Shared tenant resolution middleware (moved to `ZissCorp.Shared.Api`)
    - Support for `X-Activation-Key` and `X-Site-URL` headers
 
 3. **User Management**
@@ -86,7 +86,7 @@ This document provides a comprehensive summary of each microservice in the Datum
 ### 🔄 Currently Working On
 
 1. **Event-Driven Architecture** (In Progress)
-   - Message bus infrastructure created (`Datum.Shared.Infrastructure/MessageBus`)
+   - Message bus infrastructure created (`ZissCorp.Shared.Infrastructure/MessageBus`)
    - `IIntegrationEvent` interface defined
    - `IMessageBus` interface defined
    - `AzureServiceBusMessageBus` implementation created
@@ -589,7 +589,7 @@ Nothing specific - service is stable and production-ready.
 - **Configuration**
   - Microservices configuration models
 
-### Datum.Shared.Api
+### ZissCorp.Shared.Api
 
 **Features:**
 - **Tenant Resolution**
@@ -601,19 +601,19 @@ Nothing specific - service is stable and production-ready.
   - AuthService health check
   - Database health checks
 
-### Datum.Shared.Application
+### ZissCorp.Shared.Application
 
 **Features:**
 - Pagination models
 
-### Datum.Shared.Domain
+### ZissCorp.Shared.Domain
 
 **Features:**
 - Domain event interfaces (`IDomainEvent`, `IDomainEventHandler<T>`, `IDomainEventDispatcher`)
 - Aggregate root base class
 - Auditing interfaces
 
-### Datum.Shared.Infrastructure
+### ZissCorp.Shared.Infrastructure
 
 **Features:**
 - Domain event dispatcher
@@ -623,13 +623,13 @@ Nothing specific - service is stable and production-ready.
   - `AzureServiceBusMessageBus` implementation
   - `IntegrationEventPublisher` (domain event handler)
 
-### Datum.Shared.KeyVault
+### ZissCorp.Shared.KeyVault
 
 **Features:**
 - Azure Key Vault configuration provider
 - Shared Key Vault extension methods
 
-### Datum.Shared.Caching
+### ZissCorp.Shared.Caching
 
 **Features:**
 - Caching abstractions and implementations
@@ -756,7 +756,7 @@ Nothing specific - service is stable and production-ready.
 4. **Multi-Tenancy**
    - Header-based tenant resolution (`X-Activation-Key` + `X-Site-URL`)
    - Cached tenant resolution
-   - Shared middleware in `Datum.Shared.Api`
+   - Shared middleware in `ZissCorp.Shared.Api`
 
 5. **Authentication**
    - JWT authentication via AuthService (shared handler)

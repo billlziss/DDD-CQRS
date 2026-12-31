@@ -1,5 +1,5 @@
 using PropertyService.Domain.Exceptions;
-using Datum.Shared.Domain.Abstractions;
+using ZissCorp.Shared.Domain.Abstractions;
 
 namespace PropertyService.Domain.ValueObjects;
 

@@ -1,4 +1,4 @@
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using UserDirectoryService.API.Authorization;
@@ -16,7 +16,7 @@ namespace UserDirectoryService.API.Controllers;
 [ApiController]
 [Route("api/v1/agents")]
 [Authorize(Policy = DirectoryPolicies.Read)]
-public class AgentsController : DatumControllerBase
+public class AgentsController : ZissCorpControllerBase
 {
     private readonly IAgentQueryRepository _repository;
     private readonly ILogger<AgentsController> _logger;

@@ -2,7 +2,7 @@ using AuthService.Application.Constants;
 using AuthService.Application.Models;
 using AuthService.Application.Services;
 using AuthService.Domain.ValueObjects;
-using Datum.Shared.Api.Results;
+using ZissCorp.Shared.Api.Results;
 using FluentValidation;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;

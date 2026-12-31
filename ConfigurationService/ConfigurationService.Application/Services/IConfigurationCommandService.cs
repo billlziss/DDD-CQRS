@@ -1,5 +1,5 @@
 using ConfigurationService.Application.Models;
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 
 namespace ConfigurationService.Application.Services;
 

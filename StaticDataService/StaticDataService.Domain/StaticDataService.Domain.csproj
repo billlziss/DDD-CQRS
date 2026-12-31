@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Shared\Datum.Shared.Domain\Datum.Shared.Domain.csproj" />
+    <ProjectReference Include="..\..\Shared\ZissCorp.Shared.Domain\ZissCorp.Shared.Domain.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

@@ -1,6 +1,6 @@
 using ZissCorp.Shared.Gateway.CorrelationId;
 using ZissCorp.Shared.Gateway.Cors;
-using Datum.Shared.Api.Errors;
+using ZissCorp.Shared.Api.Errors;
 using DocumentService.API.Middleware;
 using DocumentService.Domain.Exceptions;
 using DocumentService.Infrastructure.Context;
@@ -19,7 +19,7 @@ public static class ApplicationBuilderExtensions
     {
         // Correlation ID and error handling come first so that they cover everything after them
         app.UseCorrelationId();
-        app.UseDatumErrorHandling(typeof(DocumentDomainException));
+        app.UseZissCorpErrorHandling(typeof(DocumentDomainException));
 
         // Development configuration
         if (app.Environment.IsDevelopment())
@@ -27,7 +27,7 @@ public static class ApplicationBuilderExtensions
             app.UseSwagger();
             app.UseSwaggerUI(c =>
             {
-                c.SwaggerEndpoint("/swagger/v1/swagger.json", "Datum Document Service API v1");
+                c.SwaggerEndpoint("/swagger/v1/swagger.json", "ZissCorp Document Service API v1");
             });
         }
 

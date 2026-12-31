@@ -1,4 +1,4 @@
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using StaticDataService.Application.Models;
 
 namespace StaticDataService.Application.Services;

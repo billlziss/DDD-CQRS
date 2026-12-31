@@ -1,6 +1,6 @@
 using ContentService.Application.Commands.ContactForm;
 using ContentService.Domain.Interfaces;
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using Microsoft.Extensions.Logging;
 
 namespace ContentService.Application.Commands.Insights;

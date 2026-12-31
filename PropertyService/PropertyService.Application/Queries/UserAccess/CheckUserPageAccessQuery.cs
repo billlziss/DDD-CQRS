@@ -1,6 +1,6 @@
 using FluentValidation;
 using PropertyService.Application.Models.UserAccess;
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 
 namespace PropertyService.Application.Queries.UserAccess;
 

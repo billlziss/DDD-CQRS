@@ -1,7 +1,7 @@
 using PropertyService.Application.Commands.Property;
 using PropertyService.Application.Models;
 using PropertyService.Application.Queries.Property;
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,7 +14,7 @@ namespace PropertyService.API.Controllers;
 /// </summary>
 [ApiController]
 [Route("api/v1/properties")]
-public class PropertyController : DatumControllerBase
+public class PropertyController : ZissCorpControllerBase
 {
     private readonly SearchPropertiesQueryHandler _searchProperties;
     private readonly GetTotalByFilterQueryHandler _getTotalByFilter;

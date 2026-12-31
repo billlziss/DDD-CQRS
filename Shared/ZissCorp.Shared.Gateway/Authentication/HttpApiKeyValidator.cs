@@ -80,7 +80,7 @@ public class HttpApiKeyValidator : IApiKeyValidator
     }
 
     /// <summary>
-    /// The parts of Datum.Shared.Api's ApiResponse that are read here. That library references this one.
+    /// The parts of ZissCorp.Shared.Api's ApiResponse that are read here. That library references this one.
     /// </summary>
     private class ApiKeyServiceResponse
     {

@@ -1,6 +1,6 @@
 using PropertyService.Application.Models.UserAccess;
 using PropertyService.Application.Queries.UserAccess;
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -13,7 +13,7 @@ namespace PropertyService.API.Controllers;
 /// </summary>
 [ApiController]
 [Route("api/v1/user-access")]
-public class UserAccessController : DatumControllerBase
+public class UserAccessController : ZissCorpControllerBase
 {
     private readonly CheckUserPageAccessQueryHandler _checkUserPageAccess;
     private readonly ILogger<UserAccessController> _logger;

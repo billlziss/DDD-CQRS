@@ -38,7 +38,7 @@ public class SendGridEmailService : IEmailService
         }
 
         var fromEmail = _configuration["SendGrid:FromEmail"] ?? "noreply@datum.com";
-        var defaultFromName = _configuration["SendGrid:FromName"] ?? "Datum";
+        var defaultFromName = _configuration["SendGrid:FromName"] ?? "ZissCorp";
 
         var client = new SendGridClient(apiKey);
         var from = new EmailAddress(fromEmail, fromName ?? defaultFromName);

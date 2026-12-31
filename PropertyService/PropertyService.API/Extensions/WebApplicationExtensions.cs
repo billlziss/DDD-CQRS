@@ -4,7 +4,7 @@ using PropertyService.Infrastructure.Seeding;
 using PropertyService.Domain.Exceptions;
 using ZissCorp.Shared.Gateway.CorrelationId;
 using ZissCorp.Shared.Gateway.Cors;
-using Datum.Shared.Api.Errors;
+using ZissCorp.Shared.Api.Errors;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -58,7 +58,7 @@ public static class WebApplicationExtensions
     {
         // Correlation ID middleware should be early in pipeline (before exception handling, logging, etc.)
         app.UseCorrelationId();
-        app.UseDatumErrorHandling(typeof(PropertyDomainException));
+        app.UseZissCorpErrorHandling(typeof(PropertyDomainException));
 
         if (app.Environment.IsDevelopment())
         {

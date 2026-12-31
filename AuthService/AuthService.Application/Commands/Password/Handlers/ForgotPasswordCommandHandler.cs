@@ -96,7 +96,7 @@ public class ForgotPasswordCommandHandler
             await _passwordResetRepository.UpsertAsync(reset, ct);
         }
 
-        var siteName = tenant?.SiteName ?? "Datum";
+        var siteName = tenant?.SiteName ?? "ZissCorp";
         var subject = "Your ZissCorp Password Has Been Reset";
         var html = $"<p>We've sent a one-time password to {email}. Please enter it below.</p><p><b>{oneTimePassword}</b></p>";
         await _notificationSender.SendEmailAsync(email, $"{user.FirstName} {user.LastName}".Trim(), subject, html, ct);
