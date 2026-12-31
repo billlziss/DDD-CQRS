@@ -3,9 +3,10 @@ using PropertyService.Application.Commands.Property;
 using PropertyService.Infrastructure.Context;
 using PropertyService.Infrastructure.Extensions;
 using Datum.Shared.Api;
-using Datum.Shared.Api.Authentication;
-using Datum.Shared.Api.Configuration;
-using Datum.Shared.Api.CorrelationId;
+using ZissCorp.Shared.Gateway.Authentication;
+using ZissCorp.Shared.Gateway.Configuration;
+using ZissCorp.Shared.Gateway.CorrelationId;
+using ZissCorp.Shared.Gateway.Cors;
 using Datum.Shared.Api.Errors;
 using Datum.Shared.Behaviors;
 using Datum.Shared.Domain;
@@ -77,7 +78,7 @@ public static class ServiceCollectionExtensions
                 options.JsonSerializerOptions.PropertyNameCaseInsensitive = true;
             });
         services.AddPropertySwagger();
-        services.AddPropertyCors(configuration);
+        services.AddGatewayCors(configuration);
 
         return services;
     }
@@ -143,31 +144,6 @@ public static class ServiceCollectionExtensions
                         }
                     },
                     Array.Empty<string>()
-                }
-            });
-        });
-
-        return services;
-    }
-
-    /// <summary>
-    /// Adds CORS policy for Datum APIs.
-    /// </summary>
-    public static IServiceCollection AddPropertyCors(
-        this IServiceCollection services,
-        IConfiguration configuration)
-    {
-        services.AddCors(options =>
-        {
-            options.AddPolicy("AllowDatumApis", policy =>
-            {
-                var allowedOrigins = configuration.GetSection("Cors:AllowedOrigins").Get<string[]>();
-                if (allowedOrigins != null && allowedOrigins.Length > 0)
-                {
-                    policy.WithOrigins(allowedOrigins)
-                        .AllowAnyMethod()
-                        .AllowAnyHeader()
-                        .AllowCredentials();
                 }
             });
         });

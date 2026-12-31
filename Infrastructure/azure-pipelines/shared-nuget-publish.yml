@@ -128,12 +128,12 @@ stages:
               SHARED="$(Build.SourcesDirectory)/$(sharedDir)"
               OUT="$SHARED/nupkgs"
               VERSION="$(PackageVersion)"
-              for proj in Datum.Shared.Api Datum.Shared.Behaviors Datum.Shared.KeyVault Datum.Shared.Caching; do
+              for proj in ZissCorp.Shared.Gateway Datum.Shared.Api Datum.Shared.Behaviors Datum.Shared.KeyVault Datum.Shared.Caching; do
                 echo "Packing $proj $VERSION"
                 dotnet pack "$SHARED/$proj/$proj.csproj" \
                   -c $(buildConfiguration) -p:PackageVersion=$VERSION -o "$OUT"
               done
-            displayName: 'Pack Api, Behaviors, KeyVault, Caching'
+            displayName: 'Pack Gateway, Api, Behaviors, KeyVault, Caching'
             workingDirectory: '$(Build.SourcesDirectory)'
 
           - task: NuGetCommand@2

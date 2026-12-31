@@ -2,7 +2,8 @@ using ConfigurationService.Application.Services;
 using ConfigurationService.Domain.Interfaces;
 using ConfigurationService.Infrastructure.Extensions;
 using ConfigurationService.Infrastructure.Repositories;
-using Datum.Shared.Api.CorrelationId;
+using ZissCorp.Shared.Gateway.CorrelationId;
+using ZissCorp.Shared.Gateway.Cors;
 using Datum.Shared.Api.Errors;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -52,31 +53,6 @@ public static class ServiceCollectionExtensions
     }
 
     /// <summary>
-    /// Adds CORS policy for Datum APIs.
-    /// </summary>
-    public static IServiceCollection AddConfigurationCors(
-        this IServiceCollection services,
-        IConfiguration configuration)
-    {
-        services.AddCors(options =>
-        {
-            options.AddPolicy("AllowDatumApis", policy =>
-            {
-                var allowedOrigins = configuration.GetSection("Cors:AllowedOrigins").Get<string[]>();
-                if (allowedOrigins != null && allowedOrigins.Length > 0)
-                {
-                    policy.WithOrigins(allowedOrigins)
-                        .AllowAnyMethod()
-                        .AllowAnyHeader()
-                        .AllowCredentials();
-                }
-            });
-        });
-
-        return services;
-    }
-
-    /// <summary>
     /// Adds all ConfigurationService API layer services.
     /// </summary>
     public static IServiceCollection AddConfigurationApiLayer(
@@ -101,7 +77,7 @@ public static class ServiceCollectionExtensions
                 options.JsonSerializerOptions.PropertyNameCaseInsensitive = true;
             });
         services.AddConfigurationSwagger();
-        services.AddConfigurationCors(configuration);
+        services.AddGatewayCors(configuration);
 
         return services;
     }

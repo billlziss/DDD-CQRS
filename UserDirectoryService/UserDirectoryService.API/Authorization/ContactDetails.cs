@@ -1,5 +1,5 @@
 using System.Security.Claims;
-using Datum.Shared.Api.Authentication;
+using ZissCorp.Shared.Gateway.Authentication;
 using UserDirectoryService.Application.Models;
 
 namespace UserDirectoryService.API.Authorization;
