@@ -8,18 +8,20 @@ namespace PropertyService.Application.Commands.Property;
 
 /// <summary>
 /// Handler for removing a property from user favorites.
-/// TODO: Implement FavoriteProperty entity and repository.
 /// </summary>
 public class RemoveFavoriteCommandHandler : IRequestHandler<RemoveFavoriteCommand, Result<bool>>
 {
     private readonly IPropertyRepository _propertyRepository;
+    private readonly IFavoritePropertyRepository _favoriteRepository;
     private readonly ILogger<RemoveFavoriteCommandHandler> _logger;
 
     public RemoveFavoriteCommandHandler(
         IPropertyRepository propertyRepository,
+        IFavoritePropertyRepository favoriteRepository,
         ILogger<RemoveFavoriteCommandHandler> logger)
     {
         _propertyRepository = propertyRepository;
+        _favoriteRepository = favoriteRepository;
         _logger = logger;
     }
 
@@ -34,10 +36,12 @@ public class RemoveFavoriteCommandHandler : IRequestHandler<RemoveFavoriteComman
             return Result<bool>.NotFound("Property not found");
         }
 
-        // TODO: Implement FavoriteProperty entity and repository
-        // var favorite = await _favoriteRepository.GetByPropertyAndUserAsync(propertyId, UserId.From(request.UserId), ct);
-        // if (favorite != null)
-        //     await _favoriteRepository.DeleteAsync(favorite, ct);
+        var favorite = await _favoriteRepository.GetByUserAndPropertyAsync(request.UserId, request.PropertyId, ct);
+        if (favorite is { Favorite: true })
+        {
+            favorite.SetFavorite(false);
+            await _favoriteRepository.UpdateAsync(favorite, ct);
+        }
 
         _logger.LogInformation("Property removed from favorites: PropertyId={PropertyId}, UserId={UserId}", 
             request.PropertyId, request.UserId);

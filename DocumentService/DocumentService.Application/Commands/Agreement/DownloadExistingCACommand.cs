@@ -1,6 +1,7 @@
 using Datum.Shared.Api;
 using DocumentService.Domain.Interfaces;
 using DocumentService.Domain.Services;
+using FluentValidation;
 using MediatR;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
@@ -16,6 +17,14 @@ public class DownloadExistingCACommand : IRequest<Result<DownloadExistingCARespo
     public int UserId { get; set; }
     public string DocId { get; set; } = string.Empty;
     public string? UserIpAddress { get; set; }
+}
+
+public class DownloadExistingCACommandValidator : AbstractValidator<DownloadExistingCACommand>
+{
+    public DownloadExistingCACommandValidator()
+    {
+        RuleFor(x => x.DocId).NotEmpty().WithMessage("DocId is required");
+    }
 }
 
 public class DownloadExistingCAResponse

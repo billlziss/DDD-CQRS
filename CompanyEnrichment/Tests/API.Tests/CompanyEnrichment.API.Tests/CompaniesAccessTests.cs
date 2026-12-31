@@ -136,7 +136,7 @@ public class CompaniesAccessTests : IAsyncLifetime
         return response.StatusCode;
     }
 
-    private sealed class RoleAsTokenAuthService : HttpMessageHandler
+    private class RoleAsTokenAuthService : HttpMessageHandler
     {
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
         {
@@ -152,7 +152,7 @@ public class CompaniesAccessTests : IAsyncLifetime
         }
     }
 
-    private sealed class ScopeAsKeyValidator : IApiKeyValidator
+    private class ScopeAsKeyValidator : IApiKeyValidator
     {
         public Task<ApiKeyValidationResult> ValidateAsync(string apiKey, CancellationToken cancellationToken = default) =>
             Task.FromResult(ApiKeyValidationResult.Success(1, "1", [apiKey]));

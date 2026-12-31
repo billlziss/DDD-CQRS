@@ -31,7 +31,7 @@ public class GetPropertyByGuidQueryHandler : IRequestHandler<GetPropertyByGuidQu
             
             if (property == null)
             {
-                return Result<PropertyResponseModel>.Failure("Property not found");
+                return Result<PropertyResponseModel>.NotFound("Property not found");
             }
 
             var model = new PropertyResponseModel

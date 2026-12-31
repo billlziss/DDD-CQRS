@@ -4,7 +4,7 @@ namespace PropertyService.Infrastructure.Http;
 /// Sends agent directory calls to UserDirectoryService with PropertyService's API key.
 /// Other calls on the same client, and the key itself, are left alone.
 /// </summary>
-public sealed class UserDirectoryHandler : DelegatingHandler
+public class UserDirectoryHandler : DelegatingHandler
 {
     private const string AgentsPath = "/api/v1/agents";
 

@@ -1,6 +1,7 @@
 using Datum.Shared.Api;
 using DocumentService.Domain.Interfaces;
 using DocumentService.Domain.ValueObjects;
+using FluentValidation;
 using MediatR;
 
 namespace DocumentService.Application.Queries.Agreement;
@@ -15,6 +16,25 @@ public class GetAccessRequestsQuery : IRequest<Result<AccessRequestsResponse>>
     public string? Status { get; set; } // "Requested", "Approved", "Rejected", or null for all
     public int Page { get; set; } = 1;
     public int PageSize { get; set; } = 20;
+}
+
+public class GetAccessRequestsQueryValidator : AbstractValidator<GetAccessRequestsQuery>
+{
+    private static readonly string[] AccessTypes = ["OM", "DD"];
+    private static readonly string[] Statuses = ["Requested", "Approved", "Rejected"];
+
+    public GetAccessRequestsQueryValidator()
+    {
+        RuleFor(x => x.PropertyId).GreaterThan(0).WithMessage("PropertyId must be greater than 0");
+        RuleFor(x => x.AccessType)
+            .Must(type => type == null || AccessTypes.Contains(type, StringComparer.OrdinalIgnoreCase))
+            .WithMessage("AccessType must be OM or DD");
+        RuleFor(x => x.Status)
+            .Must(status => status == null || Statuses.Contains(status, StringComparer.OrdinalIgnoreCase))
+            .WithMessage("Status must be Requested, Approved or Rejected");
+        RuleFor(x => x.Page).GreaterThanOrEqualTo(1).WithMessage("Page must be 1 or more");
+        RuleFor(x => x.PageSize).InclusiveBetween(1, 100).WithMessage("PageSize must be between 1 and 100");
+    }
 }
 
 public class AccessRequestsResponse

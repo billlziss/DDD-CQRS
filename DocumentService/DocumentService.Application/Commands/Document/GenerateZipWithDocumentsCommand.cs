@@ -1,4 +1,6 @@
 using Datum.Shared.Api;
+using DocumentService.Application.Queries.Document;
+using DocumentService.Domain.Interfaces;
 using DocumentService.Domain.Services;
 using MediatR;
 using Microsoft.Extensions.Configuration;
@@ -27,15 +29,27 @@ public class GenerateZipWithDocumentsResponse
 
 public class GenerateZipWithDocumentsCommandHandler : IRequestHandler<GenerateZipWithDocumentsCommand, Result<GenerateZipWithDocumentsResponse>>
 {
+    private readonly IDirectoryFileRepository _fileRepository;
+    private readonly IDirectoryRepository _directoryRepository;
+    private readonly IDocumentOMAccessRepository _omAccessRepository;
+    private readonly IUserPropertyRelationshipRepository _relationshipRepository;
     private readonly IBlobStorageService _blobStorageService;
     private readonly IConfiguration _configuration;
     private readonly ILogger<GenerateZipWithDocumentsCommandHandler> _logger;
 
     public GenerateZipWithDocumentsCommandHandler(
+        IDirectoryFileRepository fileRepository,
+        IDirectoryRepository directoryRepository,
+        IDocumentOMAccessRepository omAccessRepository,
+        IUserPropertyRelationshipRepository relationshipRepository,
         IBlobStorageService blobStorageService,
         IConfiguration configuration,
         ILogger<GenerateZipWithDocumentsCommandHandler> logger)
     {
+        _fileRepository = fileRepository;
+        _directoryRepository = directoryRepository;
+        _omAccessRepository = omAccessRepository;
+        _relationshipRepository = relationshipRepository;
         _blobStorageService = blobStorageService;
         _configuration = configuration;
         _logger = logger;
@@ -55,6 +69,19 @@ public class GenerateZipWithDocumentsCommandHandler : IRequestHandler<GenerateZi
                 return Result<GenerateZipWithDocumentsResponse>.Failure("At least one file path is required");
             }
 
+            // The slug becomes part of the zip file's path
+            if (!request.PropertyUrlSlug.All(ch => char.IsAsciiLetterOrDigit(ch) || ch is '-' or '_'))
+            {
+                return Result<GenerateZipWithDocumentsResponse>.Failure("Property URL slug is invalid");
+            }
+
+            var blobPaths = await GetAllowedBlobPathsAsync(request, ct);
+            if (blobPaths == null)
+            {
+                _logger.LogWarning("Zip refused: UserId={UserId} asked for a document they may not open", request.UserId);
+                return Result<GenerateZipWithDocumentsResponse>.Forbidden("You don't have access to one or more of these documents");
+            }
+
             // Get container name from configuration
             var containerName = _configuration["AzureStorage:DocumentContainer"]
                 ?? _configuration["AzureStorage:ContainerName"]
@@ -67,7 +94,7 @@ public class GenerateZipWithDocumentsCommandHandler : IRequestHandler<GenerateZi
             // Create zip file from blob paths
             var zipStream = await _blobStorageService.CreateZipAsync(
                 containerName,
-                request.FilePaths,
+                blobPaths,
                 ct);
 
             // Generate unique zip filename
@@ -107,5 +134,39 @@ public class GenerateZipWithDocumentsCommandHandler : IRequestHandler<GenerateZi
                 "An error occurred while generating the zip file. Please try again later.");
         }
     }
-}
 
+    /// <summary>
+    /// Returns the stored paths of the requested files, or null when any of them is unknown or closed to the user.
+    /// </summary>
+    private async Task<List<string>?> GetAllowedBlobPathsAsync(GenerateZipWithDocumentsCommand request, CancellationToken ct)
+    {
+        var requestedPaths = request.FilePaths.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        var files = (await _fileRepository.GetByBlobPathsAsync(requestedPaths, ct)).ToList();
+
+        if (requestedPaths.Any(path => !files.Any(f => string.Equals(f.BlobPath, path, StringComparison.OrdinalIgnoreCase))))
+        {
+            return null;
+        }
+
+        var directoryIds = files.Select(f => f.DirectoryId).Distinct().ToList();
+        var omAccess = (await _omAccessRepository.GetByUserAndDirectoriesAsync(request.UserId, directoryIds, ct)).ToList();
+
+        foreach (var directoryId in directoryIds)
+        {
+            var directory = await _directoryRepository.GetByIdAsync(directoryId, ct);
+            if (directory == null || directory.IsDeleted)
+            {
+                return null;
+            }
+
+            var relationship = await _relationshipRepository.GetByUserAndPropertyAsync(request.UserId, directory.PropertyId, ct);
+            if (!DirectoryAccess.IsAllowed(
+                    directory, omAccess.FirstOrDefault(a => a.DirectoryId == directoryId), relationship?.DdApproved ?? false))
+            {
+                return null;
+            }
+        }
+
+        return files.Select(f => f.BlobPath!).Distinct().ToList();
+    }
+}

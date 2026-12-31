@@ -1,3 +1,4 @@
+using FluentValidation;
 using PropertyService.Application.Models.UserAccess;
 using Datum.Shared.Api;
 using MediatR;
@@ -14,4 +15,12 @@ public class CheckUserPageAccessQuery : IRequest<Result<UserPageAccessResponse>>
     public int? IndustryRoleId { get; set; }
     public int ConfigurationId { get; set; }
     public bool IsRequest { get; set; }
+}
+
+public class CheckUserPageAccessQueryValidator : AbstractValidator<CheckUserPageAccessQuery>
+{
+    public CheckUserPageAccessQueryValidator()
+    {
+        RuleFor(x => x.ConfigurationId).GreaterThan(0).WithMessage("ConfigurationId must be greater than 0");
+    }
 }

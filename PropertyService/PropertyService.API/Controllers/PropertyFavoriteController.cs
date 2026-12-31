@@ -25,16 +25,16 @@ public class PropertyFavoriteController : DatumControllerBase
 
     /// <summary>
     /// Add/remove a property to/from user favorites (datum_child_api: POST /v1/favorite).
-    /// Public endpoint (APIToken middleware equivalent).
+    /// Always applies to the signed-in user.
     /// </summary>
     [HttpPost("favorite")] // Matches POST /v1/favorite
     [HttpPost("{id:int}/favorite")] // Alternative route
-    [AllowAnonymous] // Public like datum_child_api (APIToken middleware, not auth:api)
+    [Authorize]
     public async Task<IActionResult> Favorite([FromBody] FavoriteRequestModel request, CancellationToken ct)
     {
-        if (!request.UserId.HasValue)
+        if (!TryGetUserId(request.UserId, out var userId, out var error))
         {
-            return BadRequest("User ID is required");
+            return error!;
         }
 
         if (request.Action == "add" || request.Action == null)
@@ -42,7 +42,7 @@ public class PropertyFavoriteController : DatumControllerBase
             var command = new AddFavoriteCommand
             {
                 PropertyId = request.PropertyId,
-                UserId = request.UserId.Value
+                UserId = userId
             };
             var result = await _mediator.Send(command, ct);
             return ToApiResponse(result);
@@ -52,7 +52,7 @@ public class PropertyFavoriteController : DatumControllerBase
             var command = new RemoveFavoriteCommand
             {
                 PropertyId = request.PropertyId,
-                UserId = request.UserId.Value
+                UserId = userId
             };
             var result = await _mediator.Send(command, ct);
             return ToApiResponse(result);
@@ -61,26 +61,44 @@ public class PropertyFavoriteController : DatumControllerBase
 
     /// <summary>
     /// Get user's favorite properties (datum_child_api: POST /v1/get-favorite-property).
-    /// Requires authentication.
+    /// Always returns the signed-in user's favorites.
     /// </summary>
     [HttpPost("get-favorite-property")] // Matches POST /v1/get-favorite-property
     [Authorize]
     public async Task<IActionResult> GetFavorites([FromBody] GetFavoritePropertyRequestModel? request, CancellationToken ct = default)
     {
-        if (request == null || !request.UserId.HasValue)
+        if (!TryGetUserId(request?.UserId, out var userId, out var error))
         {
-            return BadRequest("User ID is required");
+            return error!;
         }
 
         var query = new GetFavoritePropertiesQuery
         {
-            UserId = request.UserId.Value,
-            PageNumber = request.PageNumber,
-            PageSize = request.PageSize
+            UserId = userId,
+            PageNumber = request?.PageNumber ?? 1,
+            PageSize = request?.PageSize ?? 20
         };
 
         var result = await _mediator.Send(query, ct);
         return ToApiResponse(result);
+    }
+
+    /// <summary>
+    /// The request may still name a user, as older clients do, but only the signed-in one.
+    /// </summary>
+    private bool TryGetUserId(int? requestedUserId, out int userId, out IActionResult? error)
+    {
+        error = null;
+        if (!int.TryParse(User.FindFirst("id")?.Value, out userId))
+        {
+            error = ApiError("User ID not found in token", ResultErrorType.Unauthorized);
+        }
+        else if (requestedUserId.HasValue && requestedUserId != userId)
+        {
+            error = ApiError("You can only use your own favorites", ResultErrorType.Forbidden);
+        }
+
+        return error == null;
     }
 }
 
@@ -90,7 +108,7 @@ public class PropertyFavoriteController : DatumControllerBase
 public class FavoriteRequestModel
 {
     public int PropertyId { get; set; }
-    public int? UserId { get; set; }
+    public int? UserId { get; set; } // Optional; must be the signed-in user
     public string? Action { get; set; } // "add" or "remove"
 }
 
@@ -99,7 +117,7 @@ public class FavoriteRequestModel
 /// </summary>
 public class GetFavoritePropertyRequestModel
 {
-    public int? UserId { get; set; }
+    public int? UserId { get; set; } // Optional; must be the signed-in user
     public int PageNumber { get; set; } = 1;
     public int PageSize { get; set; } = 20;
 }
