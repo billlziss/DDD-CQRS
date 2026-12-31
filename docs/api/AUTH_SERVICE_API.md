@@ -170,11 +170,13 @@ site_url: https://example.com
 
 ### 2.2 Get Configuration by ID
 
-Get configuration by ID.
+Get configuration by ID.  The tenant headers are required and must be valid, or the answer is 401.  A tenant gets its own full details, but only `configurationId`, `siteName` and `siteUrl` of another tenant.
 
 **Postman Example**:
 ```
 GET {{baseUrl}}/api/v1/configuration/1
+X-Activation-Key: {{activationKey}}
+X-Site-URL: {{siteUrl}}
 ```
 
 ---

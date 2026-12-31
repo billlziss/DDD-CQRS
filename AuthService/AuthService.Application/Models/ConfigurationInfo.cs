@@ -22,6 +22,11 @@ public class ConfigurationInfo
 }
 
 /// <summary>
+/// The part of a tenant's configuration that other tenants may see.
+/// </summary>
+public record PublicConfigurationInfo(int ConfigurationId, string SiteName, string SiteUrl);
+
+/// <summary>
 /// Request model for tenant resolution by activation key and site URL.
 /// </summary>
 public class TenantResolutionRequest

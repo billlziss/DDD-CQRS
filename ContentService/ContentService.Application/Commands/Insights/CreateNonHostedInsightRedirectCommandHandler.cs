@@ -55,7 +55,8 @@ public class CreateNonHostedInsightRedirectCommandHandler : IRequestHandler<Crea
         if (insight.ConfigurationId.HasValue)
         {
             var config = await _authServiceConfigurationClient.GetByIdAsync(insight.ConfigurationId.Value, ct);
-            siteUrl = config?.SiteUrl ?? "";
+            // Some sites are saved with https:// in front, some without
+            siteUrl = (config?.SiteUrl ?? "").Split("://").Last().TrimEnd('/');
         }
 
         var url = $"https://{siteUrl}/insight/{insight.UrlSlug}/{insight.HashId}?string={token}";
