@@ -3,7 +3,6 @@ using ContentService.Application.Models;
 using ContentService.Application.Queries.Insights;
 using Datum.Shared.Api;
 using Datum.Shared.Api.TenantResolution;
-using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -18,12 +17,47 @@ namespace ContentService.API.Controllers;
 [RequiresTenant]
 public class InsightController : DatumControllerBase
 {
-    private readonly IMediator _mediator;
+    private readonly GetInsightListingQueryHandler _getInsightListing;
+    private readonly GetInsightCategoriesQueryHandler _getInsightCategories;
+    private readonly GetInsightPageQueryHandler _getInsightPage;
+    private readonly TrackInsightDocumentCommandHandler _trackInsightDocument;
+    private readonly GetRelatedInsightsQueryHandler _getRelatedInsights;
+    private readonly GetFeaturedInsightsQueryHandler _getFeaturedInsights;
+    private readonly CreateNonHostedInsightRedirectCommandHandler _createNonHostedInsightRedirect;
+    private readonly CheckInsightPageTokenQueryHandler _checkInsightPageToken;
+    private readonly TrackInsightPageViewCommandHandler _trackInsightPageView;
+    private readonly CheckInsightPageAccessQueryHandler _checkInsightPageAccess;
+    private readonly GetPreviewInsightQueryHandler _getPreviewInsight;
+    private readonly ShareInsightEmailCommandHandler _shareInsightEmail;
     private readonly ILogger<InsightController> _logger;
 
-    public InsightController(IMediator mediator, ILogger<InsightController> logger)
+    public InsightController(
+        GetInsightListingQueryHandler getInsightListing,
+        GetInsightCategoriesQueryHandler getInsightCategories,
+        GetInsightPageQueryHandler getInsightPage,
+        TrackInsightDocumentCommandHandler trackInsightDocument,
+        GetRelatedInsightsQueryHandler getRelatedInsights,
+        GetFeaturedInsightsQueryHandler getFeaturedInsights,
+        CreateNonHostedInsightRedirectCommandHandler createNonHostedInsightRedirect,
+        CheckInsightPageTokenQueryHandler checkInsightPageToken,
+        TrackInsightPageViewCommandHandler trackInsightPageView,
+        CheckInsightPageAccessQueryHandler checkInsightPageAccess,
+        GetPreviewInsightQueryHandler getPreviewInsight,
+        ShareInsightEmailCommandHandler shareInsightEmail,
+        ILogger<InsightController> logger)
     {
-        _mediator = mediator;
+        _getInsightListing = getInsightListing;
+        _getInsightCategories = getInsightCategories;
+        _getInsightPage = getInsightPage;
+        _trackInsightDocument = trackInsightDocument;
+        _getRelatedInsights = getRelatedInsights;
+        _getFeaturedInsights = getFeaturedInsights;
+        _createNonHostedInsightRedirect = createNonHostedInsightRedirect;
+        _checkInsightPageToken = checkInsightPageToken;
+        _trackInsightPageView = trackInsightPageView;
+        _checkInsightPageAccess = checkInsightPageAccess;
+        _getPreviewInsight = getPreviewInsight;
+        _shareInsightEmail = shareInsightEmail;
         _logger = logger;
     }
 
@@ -44,7 +78,7 @@ public class InsightController : DatumControllerBase
             PageSize = request?.PageSize ?? 9
         };
 
-        var result = await _mediator.Send(query, ct);
+        var result = await _getInsightListing.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
 
@@ -58,7 +92,7 @@ public class InsightController : DatumControllerBase
         var configurationId = GetConfigurationIdFromHeaders();
 
         var query = new GetInsightCategoriesQuery { ConfigurationId = configurationId };
-        var result = await _mediator.Send(query, ct);
+        var result = await _getInsightCategories.HandleAsync(query, ct);
 
         if (!result.IsSuccess)
         {
@@ -89,7 +123,7 @@ public class InsightController : DatumControllerBase
             UserId = userId
         };
 
-        var result = await _mediator.Send(query, ct);
+        var result = await _getInsightPage.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
 
@@ -111,7 +145,7 @@ public class InsightController : DatumControllerBase
             ConfigurationId = configurationId
         };
 
-        var result = await _mediator.Send(command, ct);
+        var result = await _trackInsightDocument.HandleAsync(command, ct);
         return ToApiResponse(result);
     }
 
@@ -131,7 +165,7 @@ public class InsightController : DatumControllerBase
             ExcludeInsightId = request?.InsightId ?? 0
         };
 
-        var result = await _mediator.Send(query, ct);
+        var result = await _getRelatedInsights.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
 
@@ -145,7 +179,7 @@ public class InsightController : DatumControllerBase
         var configurationId = GetConfigurationIdFromHeaders();
 
         var query = new GetFeaturedInsightsQuery { ConfigurationId = configurationId };
-        var result = await _mediator.Send(query, ct);
+        var result = await _getFeaturedInsights.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
 
@@ -167,7 +201,7 @@ public class InsightController : DatumControllerBase
             ConfigurationId = configurationId
         };
 
-        var result = await _mediator.Send(command, ct);
+        var result = await _createNonHostedInsightRedirect.HandleAsync(command, ct);
         return ToApiResponse(result);
     }
 
@@ -186,7 +220,7 @@ public class InsightController : DatumControllerBase
             CurrentUserId = userId
         };
 
-        var result = await _mediator.Send(query, ct);
+        var result = await _checkInsightPageToken.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
 
@@ -212,7 +246,7 @@ public class InsightController : DatumControllerBase
             IsNonHosted = request.Nonhost
         };
 
-        var result = await _mediator.Send(command, ct);
+        var result = await _trackInsightPageView.HandleAsync(command, ct);
 
         if (!result.IsSuccess)
         {
@@ -243,7 +277,7 @@ public class InsightController : DatumControllerBase
             IsRequest = request?.IsRequest ?? false
         };
 
-        var result = await _mediator.Send(query, ct);
+        var result = await _checkInsightPageAccess.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
 
@@ -262,7 +296,7 @@ public class InsightController : DatumControllerBase
             ConfigurationId = configurationId
         };
 
-        var result = await _mediator.Send(query, ct);
+        var result = await _getPreviewInsight.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
 
@@ -287,7 +321,7 @@ public class InsightController : DatumControllerBase
             ConfigurationId = configurationId
         };
 
-        var result = await _mediator.Send(command, ct);
+        var result = await _shareInsightEmail.HandleAsync(command, ct);
         
         // Match datum_child_api response format
         if (result.IsSuccess)

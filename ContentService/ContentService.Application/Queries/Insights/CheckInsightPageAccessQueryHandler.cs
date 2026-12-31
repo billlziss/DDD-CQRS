@@ -2,11 +2,10 @@ using ContentService.Application.Models;
 using ContentService.Domain.Entities;
 using ContentService.Domain.Interfaces;
 using Datum.Shared.Api;
-using MediatR;
 
 namespace ContentService.Application.Queries.Insights;
 
-public class CheckInsightPageAccessQueryHandler : IRequestHandler<CheckInsightPageAccessQuery, Result<InsightPageAccessResponseModel>>
+public class CheckInsightPageAccessQueryHandler
 {
     private readonly IInsightPageAccessRepository _accessRepository;
 
@@ -15,7 +14,7 @@ public class CheckInsightPageAccessQueryHandler : IRequestHandler<CheckInsightPa
         _accessRepository = accessRepository;
     }
 
-    public async Task<Result<InsightPageAccessResponseModel>> Handle(CheckInsightPageAccessQuery request, CancellationToken ct)
+    public virtual async Task<Result<InsightPageAccessResponseModel>> HandleAsync(CheckInsightPageAccessQuery request, CancellationToken ct)
     {
         // If no user, check default access for all industry roles
         if (!request.UserId.HasValue)

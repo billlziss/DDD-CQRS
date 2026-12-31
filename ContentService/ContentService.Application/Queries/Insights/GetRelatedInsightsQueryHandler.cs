@@ -1,12 +1,11 @@
 using ContentService.Application.Models;
 using ContentService.Domain.Interfaces;
 using Datum.Shared.Api;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace ContentService.Application.Queries.Insights;
 
-public class GetRelatedInsightsQueryHandler : IRequestHandler<GetRelatedInsightsQuery, Result<IEnumerable<InsightListingItemModel>>>
+public class GetRelatedInsightsQueryHandler
 {
     private readonly IInsightRepository _insightRepository;
     private readonly IAuthServiceConfigurationClient _authServiceConfigurationClient;
@@ -28,7 +27,7 @@ public class GetRelatedInsightsQueryHandler : IRequestHandler<GetRelatedInsights
             ?? Environment.GetEnvironmentVariable("AZURE_STORAGE_CONTAINER_INSIGHTS_IMAGES") ?? "";
     }
 
-    public async Task<Result<IEnumerable<InsightListingItemModel>>> Handle(GetRelatedInsightsQuery request, CancellationToken ct)
+    public virtual async Task<Result<IEnumerable<InsightListingItemModel>>> HandleAsync(GetRelatedInsightsQuery request, CancellationToken ct)
     {
         if (string.IsNullOrEmpty(request.Category))
         {

@@ -1,13 +1,14 @@
 using ContentService.Application.Models;
 using ContentService.Domain.Interfaces;
 using Datum.Shared.Api;
-using MediatR;
+using FluentValidation;
 using Microsoft.Extensions.Logging;
 
 namespace ContentService.Application.Queries.Insights;
 
-public class GetInsightListingQueryHandler : IRequestHandler<GetInsightListingQuery, Result<InsightListingResponseModel>>
+public class GetInsightListingQueryHandler
 {
+    private readonly IValidator<GetInsightListingQuery> _validator;
     private readonly IInsightRepository _insightRepository;
     private readonly IAuthServiceConfigurationClient _authServiceConfigurationClient;
     private readonly IHashIdService _hashIdService;
@@ -15,11 +16,13 @@ public class GetInsightListingQueryHandler : IRequestHandler<GetInsightListingQu
     private readonly string _azureInsightsImageContainer;
 
     public GetInsightListingQueryHandler(
+        IValidator<GetInsightListingQuery> validator,
         IInsightRepository insightRepository,
         IAuthServiceConfigurationClient authServiceConfigurationClient,
         IHashIdService hashIdService,
         ILogger<GetInsightListingQueryHandler> logger)
     {
+        _validator = validator;
         _insightRepository = insightRepository;
         _authServiceConfigurationClient = authServiceConfigurationClient;
         _hashIdService = hashIdService;
@@ -28,8 +31,10 @@ public class GetInsightListingQueryHandler : IRequestHandler<GetInsightListingQu
             ?? Environment.GetEnvironmentVariable("AZURE_STORAGE_CONTAINER_INSIGHTS_IMAGES") ?? "";
     }
 
-    public async Task<Result<InsightListingResponseModel>> Handle(GetInsightListingQuery request, CancellationToken ct)
+    public virtual async Task<Result<InsightListingResponseModel>> HandleAsync(GetInsightListingQuery request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         var pageSize = request.Category == "latestInsight" ? 4 : request.PageSize;
 
         var (insights, totalCount) = await _insightRepository.GetListingAsync(

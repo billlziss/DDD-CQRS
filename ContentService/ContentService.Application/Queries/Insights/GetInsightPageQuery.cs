@@ -1,13 +1,12 @@
 using ContentService.Application.Models;
 using Datum.Shared.Api;
-using MediatR;
 
 namespace ContentService.Application.Queries.Insights;
 
 /// <summary>
 /// Query to get a single insight page.
 /// </summary>
-public class GetInsightPageQuery : IRequest<Result<InsightDetailModel>>
+public class GetInsightPageQuery
 {
     public int ConfigurationId { get; set; }
     public string? InsightId { get; set; }

@@ -1,6 +1,5 @@
 using ContentService.Application.Models;
 using Datum.Shared.Api;
-using MediatR;
 
 namespace ContentService.Application.Queries.Common;
 
@@ -8,7 +7,7 @@ namespace ContentService.Application.Queries.Common;
 /// Query to get acquisition criteria types with subtypes filtered by region.
 /// Used for the getStateCityBaseOnPrefferedRegion endpoint.
 /// </summary>
-public class GetRegionCriteriaQuery : IRequest<Result<RegionCriteriaResponseModel>>
+public class GetRegionCriteriaQuery
 {
     public List<int>? RegionIds { get; set; }
 }

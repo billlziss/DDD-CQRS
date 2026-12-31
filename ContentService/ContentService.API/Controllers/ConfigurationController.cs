@@ -1,7 +1,6 @@
 using ContentService.Application.Queries.Configuration;
 using Datum.Shared.Api;
 using Datum.Shared.Api.TenantResolution;
-using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -16,12 +15,14 @@ namespace ContentService.API.Controllers;
 [RequiresTenant]
 public class ConfigurationController : DatumControllerBase
 {
-    private readonly IMediator _mediator;
+    private readonly GetConfigurationQueryHandler _getConfiguration;
     private readonly ILogger<ConfigurationController> _logger;
 
-    public ConfigurationController(IMediator mediator, ILogger<ConfigurationController> logger)
+    public ConfigurationController(
+        GetConfigurationQueryHandler getConfiguration,
+        ILogger<ConfigurationController> logger)
     {
-        _mediator = mediator;
+        _getConfiguration = getConfiguration;
         _logger = logger;
     }
 
@@ -35,7 +36,7 @@ public class ConfigurationController : DatumControllerBase
         var configurationId = GetConfigurationIdFromHeaders();
 
         var query = new GetConfigurationQuery { ConfigurationId = configurationId };
-        var result = await _mediator.Send(query, ct);
+        var result = await _getConfiguration.HandleAsync(query, ct);
         return ToApiResponse(result);
     }
 

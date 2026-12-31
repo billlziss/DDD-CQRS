@@ -2,11 +2,10 @@ using ContentService.Application.Models;
 using ContentService.Domain.Entities;
 using ContentService.Domain.Interfaces;
 using Datum.Shared.Api;
-using MediatR;
 
 namespace ContentService.Application.Commands.Insights;
 
-public class CreateNonHostedInsightRedirectCommandHandler : IRequestHandler<CreateNonHostedInsightRedirectCommand, Result<NonHostedInsightResponseModel>>
+public class CreateNonHostedInsightRedirectCommandHandler
 {
     private readonly IInsightRepository _insightRepository;
     private readonly IInsightsPageTrackHistoryRepository _historyRepository;
@@ -22,7 +21,7 @@ public class CreateNonHostedInsightRedirectCommandHandler : IRequestHandler<Crea
         _authServiceConfigurationClient = authServiceConfigurationClient;
     }
 
-    public async Task<Result<NonHostedInsightResponseModel>> Handle(CreateNonHostedInsightRedirectCommand request, CancellationToken ct)
+    public virtual async Task<Result<NonHostedInsightResponseModel>> HandleAsync(CreateNonHostedInsightRedirectCommand request, CancellationToken ct)
     {
         if (string.IsNullOrEmpty(request.HashId) || !int.TryParse(request.HashId, out int hashId))
         {

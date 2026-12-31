@@ -1,23 +1,24 @@
 using ContentService.Application.Commands.ContactForm;
 using ContentService.Application.Commands.Insights;
 using ContentService.Application.Commands.Newsletter;
+using ContentService.Application.Queries.Common;
+using ContentService.Application.Queries.Configuration;
 using ContentService.Application.Queries.Insights;
 using ContentService.Infrastructure.Context;
 using ContentService.Infrastructure.Extensions;
 using Datum.Shared.Api;
-using Datum.Shared.Api.TenantResolution;
 using Datum.Shared.Api.Authentication;
 using Datum.Shared.Api.Configuration;
 using Datum.Shared.Api.CorrelationId;
 using Datum.Shared.Api.Errors;
-using Datum.Shared.Behaviors;
+using Datum.Shared.Api.Filters;
+using Datum.Shared.Api.TenantResolution;
 using Datum.Shared.Domain;
 using Datum.Shared.Infrastructure;
 using FluentValidation;
-using MediatR;
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Caching.Memory;
 using Microsoft.OpenApi.Models;
 
 namespace ContentService.API.Extensions;
@@ -53,7 +54,7 @@ public static class ServiceCollectionExtensions
         });
 
         // Application services
-        services.AddMediatRWithValidation();
+        services.AddContentHandlers();
         services.AddHttpContextAccessor();
 
         // Tenant resolution service (calls AuthService to resolve ConfigurationId from headers)
@@ -70,6 +71,7 @@ public static class ServiceCollectionExtensions
                 tags: new[] { "dependencies" });
         services.AddControllers(options =>
             {
+                options.Filters.Add<RequestLoggingFilter>();
                 // Security: Add request size limits to prevent DoS attacks
                 options.MaxModelBindingCollectionSize = 1000; // Limit collection size
             })
@@ -92,24 +94,29 @@ public static class ServiceCollectionExtensions
     }
 
     /// <summary>
-    /// Adds MediatR and FluentValidation services.
+    /// Adds the command and query handlers, which are injected directly into the classes that use them, and their validators.
     /// </summary>
-    public static IServiceCollection AddMediatRWithValidation(this IServiceCollection services)
+    public static IServiceCollection AddContentHandlers(this IServiceCollection services)
     {
-        // Register FluentValidation validators from Application assembly
         services.AddValidatorsFromAssemblyContaining<GetInsightListingQuery>();
 
-        // Register MediatR for CQRS pattern (includes Newsletter, ContactForm, and Insights commands)
-        services.AddMediatR(cfg =>
-        {
-            cfg.RegisterServicesFromAssembly(typeof(GetInsightListingQueryHandler).Assembly);
-            cfg.RegisterServicesFromAssembly(typeof(SubscribeNewsletterCommandHandler).Assembly);
-            cfg.RegisterServicesFromAssembly(typeof(SubmitContactFormCommandHandler).Assembly);
-            cfg.RegisterServicesFromAssembly(typeof(ShareInsightEmailCommandHandler).Assembly);
-        });
-
-        // Register shared MediatR pipeline behaviors (validation and logging)
-        services.AddSharedBehaviors();
+        services.AddTransient<SubmitContactFormCommandHandler>();
+        services.AddTransient<CreateNonHostedInsightRedirectCommandHandler>();
+        services.AddTransient<ShareInsightEmailCommandHandler>();
+        services.AddTransient<TrackInsightDocumentCommandHandler>();
+        services.AddTransient<TrackInsightPageViewCommandHandler>();
+        services.AddTransient<SubscribeNewsletterCommandHandler>();
+        services.AddTransient<GetRegionCriteriaQueryHandler>();
+        services.AddTransient<GetStaticDataQueryHandler>();
+        services.AddTransient<GetConfigurationQueryHandler>();
+        services.AddTransient<CheckInsightPageAccessQueryHandler>();
+        services.AddTransient<CheckInsightPageTokenQueryHandler>();
+        services.AddTransient<GetFeaturedInsightsQueryHandler>();
+        services.AddTransient<GetInsightCategoriesQueryHandler>();
+        services.AddTransient<GetInsightListingQueryHandler>();
+        services.AddTransient<GetInsightPageQueryHandler>();
+        services.AddTransient<GetPreviewInsightQueryHandler>();
+        services.AddTransient<GetRelatedInsightsQueryHandler>();
 
         return services;
     }

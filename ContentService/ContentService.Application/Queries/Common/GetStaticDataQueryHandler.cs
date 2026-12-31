@@ -1,7 +1,6 @@
 using ContentService.Application.Models;
 using ContentService.Domain.Interfaces;
 using Datum.Shared.Api;
-using MediatR;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging;
 
@@ -13,7 +12,7 @@ namespace ContentService.Application.Queries.Common;
 /// Matches datum_child_api format (dictionaries keyed by ID).
 /// Performance: Uses caching to avoid re-fetching static data on every request.
 /// </summary>
-public class GetStaticDataQueryHandler : IRequestHandler<GetStaticDataQuery, Result<StaticDataResponseModel>>
+public class GetStaticDataQueryHandler
 {
     private readonly IStaticDataRepository _staticDataRepository;
     private readonly IMemoryCache _cache;
@@ -31,7 +30,7 @@ public class GetStaticDataQueryHandler : IRequestHandler<GetStaticDataQuery, Res
         _logger = logger;
     }
 
-    public async Task<Result<StaticDataResponseModel>> Handle(GetStaticDataQuery request, CancellationToken ct)
+    public virtual async Task<Result<StaticDataResponseModel>> HandleAsync(GetStaticDataQuery request, CancellationToken ct)
     {
         // Performance: Check cache first to avoid database queries
         if (_cache.TryGetValue(CacheKey, out StaticDataResponseModel? cachedData) && cachedData != null)

@@ -1,11 +1,10 @@
 using ContentService.Application.Models;
 using ContentService.Domain.Interfaces;
 using Datum.Shared.Api;
-using MediatR;
 
 namespace ContentService.Application.Queries.Insights;
 
-public class CheckInsightPageTokenQueryHandler : IRequestHandler<CheckInsightPageTokenQuery, Result<CheckInsightPageResponseModel>>
+public class CheckInsightPageTokenQueryHandler
 {
     private readonly IInsightsPageTrackHistoryRepository _historyRepository;
 
@@ -14,7 +13,7 @@ public class CheckInsightPageTokenQueryHandler : IRequestHandler<CheckInsightPag
         _historyRepository = historyRepository;
     }
 
-    public async Task<Result<CheckInsightPageResponseModel>> Handle(CheckInsightPageTokenQuery request, CancellationToken ct)
+    public virtual async Task<Result<CheckInsightPageResponseModel>> HandleAsync(CheckInsightPageTokenQuery request, CancellationToken ct)
     {
         if (string.IsNullOrEmpty(request.Token))
         {

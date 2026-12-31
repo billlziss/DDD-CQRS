@@ -1,6 +1,5 @@
 using ContentService.Application.Commands.Newsletter;
 using Datum.Shared.Api;
-using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,12 +13,14 @@ namespace ContentService.API.Controllers;
 [Route("api/v1/newsletter")]
 public class NewsletterController : DatumControllerBase
 {
-    private readonly IMediator _mediator;
+    private readonly SubscribeNewsletterCommandHandler _subscribeNewsletter;
     private readonly ILogger<NewsletterController> _logger;
 
-    public NewsletterController(IMediator mediator, ILogger<NewsletterController> logger)
+    public NewsletterController(
+        SubscribeNewsletterCommandHandler subscribeNewsletter,
+        ILogger<NewsletterController> logger)
     {
-        _mediator = mediator;
+        _subscribeNewsletter = subscribeNewsletter;
         _logger = logger;
     }
 
@@ -73,7 +74,7 @@ public class NewsletterController : DatumControllerBase
             RequestIp = requestIp
         };
 
-        var result = await _mediator.Send(command, ct);
+        var result = await _subscribeNewsletter.HandleAsync(command, ct);
 
         if (result.IsSuccess)
         {

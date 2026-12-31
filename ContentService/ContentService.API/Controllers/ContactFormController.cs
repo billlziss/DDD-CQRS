@@ -1,6 +1,5 @@
 using ContentService.Application.Commands.ContactForm;
 using Datum.Shared.Api;
-using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,12 +13,14 @@ namespace ContentService.API.Controllers;
 [Route("api/v1/contact-form")]
 public class ContactFormController : DatumControllerBase
 {
-    private readonly IMediator _mediator;
+    private readonly SubmitContactFormCommandHandler _submitContactForm;
     private readonly ILogger<ContactFormController> _logger;
 
-    public ContactFormController(IMediator mediator, ILogger<ContactFormController> logger)
+    public ContactFormController(
+        SubmitContactFormCommandHandler submitContactForm,
+        ILogger<ContactFormController> logger)
     {
-        _mediator = mediator;
+        _submitContactForm = submitContactForm;
         _logger = logger;
     }
 
@@ -60,7 +61,7 @@ public class ContactFormController : DatumControllerBase
             ConfigurationId = request.ConfigurationId
         };
 
-        var result = await _mediator.Send(command, ct);
+        var result = await _submitContactForm.HandleAsync(command, ct);
 
         if (result.IsSuccess)
         {

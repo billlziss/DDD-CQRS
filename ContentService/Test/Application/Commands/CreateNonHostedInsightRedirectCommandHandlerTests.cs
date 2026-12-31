@@ -23,7 +23,7 @@ public class CreateNonHostedInsightRedirectCommandHandlerTests
 
         var result = await new CreateNonHostedInsightRedirectCommandHandler(
                 insights.Object, Mock.Of<IInsightsPageTrackHistoryRepository>(), configurations.Object)
-            .Handle(new CreateNonHostedInsightRedirectCommand { HashId = "5" }, CancellationToken.None);
+            .HandleAsync(new CreateNonHostedInsightRedirectCommand { HashId = "5" }, CancellationToken.None);
 
         result.Value!.Url.Should().StartWith("https://two.example.com/insight/");
     }

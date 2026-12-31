@@ -1,12 +1,11 @@
 using ContentService.Application.Models;
 using ContentService.Domain.Interfaces;
 using Datum.Shared.Api;
-using MediatR;
 using System.Web;
 
 namespace ContentService.Application.Queries.Configuration;
 
-public class GetConfigurationQueryHandler : IRequestHandler<GetConfigurationQuery, Result<ConfigurationResponseModel>>
+public class GetConfigurationQueryHandler
 {
     private readonly IAuthServiceConfigurationClient _authServiceConfigurationClient;
 
@@ -15,7 +14,7 @@ public class GetConfigurationQueryHandler : IRequestHandler<GetConfigurationQuer
         _authServiceConfigurationClient = authServiceConfigurationClient;
     }
 
-    public async Task<Result<ConfigurationResponseModel>> Handle(GetConfigurationQuery request, CancellationToken ct)
+    public virtual async Task<Result<ConfigurationResponseModel>> HandleAsync(GetConfigurationQuery request, CancellationToken ct)
     {
         var configuration = await _authServiceConfigurationClient.GetByIdAsync(request.ConfigurationId, ct);
 

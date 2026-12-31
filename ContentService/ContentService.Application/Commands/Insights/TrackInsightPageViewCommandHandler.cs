@@ -1,21 +1,25 @@
 using ContentService.Domain.Entities;
 using ContentService.Domain.Interfaces;
 using Datum.Shared.Api;
-using MediatR;
+using FluentValidation;
 
 namespace ContentService.Application.Commands.Insights;
 
-public class TrackInsightPageViewCommandHandler : IRequestHandler<TrackInsightPageViewCommand, Result<bool>>
+public class TrackInsightPageViewCommandHandler
 {
+    private readonly IValidator<TrackInsightPageViewCommand> _validator;
     private readonly IInsightPageTrackingRepository _trackingRepository;
 
-    public TrackInsightPageViewCommandHandler(IInsightPageTrackingRepository trackingRepository)
+    public TrackInsightPageViewCommandHandler(IValidator<TrackInsightPageViewCommand> validator, IInsightPageTrackingRepository trackingRepository)
     {
+        _validator = validator;
         _trackingRepository = trackingRepository;
     }
 
-    public async Task<Result<bool>> Handle(TrackInsightPageViewCommand request, CancellationToken ct)
+    public virtual async Task<Result<bool>> HandleAsync(TrackInsightPageViewCommand request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         var deviceCode = ParseDevice(request.Device);
 
         var tracking = InsightPageTracking.Create(
