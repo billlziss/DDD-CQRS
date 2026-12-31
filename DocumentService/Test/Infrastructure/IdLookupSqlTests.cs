@@ -54,14 +54,14 @@ public class IdLookupSqlTests
         _recorder.Commands.Should().ContainSingle().Which.Should().Equal("[3,4]");
     }
 
-    private sealed class NoConnectionInterceptor : DbConnectionInterceptor
+    private class NoConnectionInterceptor : DbConnectionInterceptor
     {
         public override ValueTask<InterceptionResult> ConnectionOpeningAsync(
             DbConnection connection, ConnectionEventData eventData, InterceptionResult result, CancellationToken cancellationToken = default) =>
             ValueTask.FromResult(InterceptionResult.Suppress());
     }
 
-    private sealed class RecordingInterceptor : DbCommandInterceptor
+    private class RecordingInterceptor : DbCommandInterceptor
     {
         public List<object?[]> Commands { get; } = new();
 

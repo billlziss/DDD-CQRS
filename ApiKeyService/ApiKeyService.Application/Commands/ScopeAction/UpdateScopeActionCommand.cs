@@ -6,7 +6,7 @@ namespace ApiKeyService.Application.Commands.ScopeAction;
 /// Command to update a scope action.
 /// Returns Unit per CQRS - use GetScopeActions query for updated data.
 /// </summary>
-public sealed record UpdateScopeActionCommand(
+public record UpdateScopeActionCommand(
     int Id,
     string Name,
     string? Description,

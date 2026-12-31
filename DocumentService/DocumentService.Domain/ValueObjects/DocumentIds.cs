@@ -7,7 +7,7 @@ namespace DocumentService.Domain.ValueObjects;
 /// Strongly-typed identifier for Document Directory.
 /// Maps to DatumDirectory table.
 /// </summary>
-public sealed record DirectoryId : StronglyTypedIntId
+public record DirectoryId : StronglyTypedIntId
 {
     private DirectoryId(int value) : base(value) { }
 
@@ -25,7 +25,7 @@ public sealed record DirectoryId : StronglyTypedIntId
 /// Strongly-typed identifier for Document File.
 /// Maps to DatumDirectoryFile table.
 /// </summary>
-public sealed record DirectoryFileId : StronglyTypedIntId
+public record DirectoryFileId : StronglyTypedIntId
 {
     private DirectoryFileId(int value) : base(value) { }
 
@@ -43,7 +43,7 @@ public sealed record DirectoryFileId : StronglyTypedIntId
 /// Strongly-typed identifier for Document Vault Download tracking.
 /// Maps to DocumentVault table.
 /// </summary>
-public sealed record DocumentDownloadId : StronglyTypedIntId
+public record DocumentDownloadId : StronglyTypedIntId
 {
     private DocumentDownloadId(int value) : base(value) { }
 
@@ -61,7 +61,7 @@ public sealed record DocumentDownloadId : StronglyTypedIntId
 /// Strongly-typed identifier for NDA/Agreement tracking.
 /// Maps to NDATracker table.
 /// </summary>
-public sealed record AgreementId : StronglyTypedIntId
+public record AgreementId : StronglyTypedIntId
 {
     private AgreementId(int value) : base(value) { }
 
@@ -79,7 +79,7 @@ public sealed record AgreementId : StronglyTypedIntId
 /// Strongly-typed identifier for Document OM Access.
 /// Maps to DocumentVaultOMAccess table.
 /// </summary>
-public sealed record DocumentOMAccessId : StronglyTypedIntId
+public record DocumentOMAccessId : StronglyTypedIntId
 {
     private DocumentOMAccessId(int value) : base(value) { }
 
@@ -97,7 +97,7 @@ public sealed record DocumentOMAccessId : StronglyTypedIntId
 /// Strongly-typed identifier for User-Property Relationship.
 /// Maps to WPOsdUserPropertiesRelations table.
 /// </summary>
-public sealed record UserPropertyRelationshipId : StronglyTypedIntId
+public record UserPropertyRelationshipId : StronglyTypedIntId
 {
     private UserPropertyRelationshipId(int value) : base(value) { }
 
@@ -115,7 +115,7 @@ public sealed record UserPropertyRelationshipId : StronglyTypedIntId
 /// Strongly-typed identifier for Document OM Access History.
 /// Maps to DocumentVaultOMAccessHistory table.
 /// </summary>
-public sealed record DocumentOMAccessHistoryId : StronglyTypedIntId
+public record DocumentOMAccessHistoryId : StronglyTypedIntId
 {
     private DocumentOMAccessHistoryId(int value) : base(value) { }
 

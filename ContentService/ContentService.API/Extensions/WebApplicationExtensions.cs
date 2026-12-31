@@ -1,6 +1,7 @@
 using ContentService.API.Middleware;
 using ContentService.Infrastructure.Context;
 using Datum.Shared.Api.CorrelationId;
+using Datum.Shared.Api.Errors;
 using Datum.Shared.Api.TenantResolution;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.EntityFrameworkCore;
@@ -47,6 +48,7 @@ public static class WebApplicationExtensions
     {
         // Correlation ID middleware should be early in pipeline (before exception handling, logging, etc.)
         app.UseCorrelationId();
+        app.UseDatumErrorHandling();
 
         // Tenant resolution middleware (resolves ConfigurationId from X-Site-URL and X-Activation-Key headers)
         // Should be after correlation ID but before authentication

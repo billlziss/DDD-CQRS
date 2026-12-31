@@ -12,7 +12,6 @@ namespace AuthService.Application.Commands.Password.Handlers;
 public class ForgotPasswordCommandHandler : IRequestHandler<ForgotPasswordCommand, PasswordResponse>
 {
     private readonly IUserRepository _userRepository;
-    private readonly IUserVerificationRepository _userVerificationRepository;
     private readonly IPasswordResetRepository _passwordResetRepository;
     private readonly ITenantResolutionService _tenantResolutionService;
     private readonly IHttpContextAccessor _httpContextAccessor;
@@ -21,7 +20,6 @@ public class ForgotPasswordCommandHandler : IRequestHandler<ForgotPasswordComman
 
     public ForgotPasswordCommandHandler(
         IUserRepository userRepository,
-        IUserVerificationRepository userVerificationRepository,
         IPasswordResetRepository passwordResetRepository,
         ITenantResolutionService tenantResolutionService,
         IHttpContextAccessor httpContextAccessor,
@@ -29,7 +27,6 @@ public class ForgotPasswordCommandHandler : IRequestHandler<ForgotPasswordComman
         ILogger<ForgotPasswordCommandHandler> logger)
     {
         _userRepository = userRepository;
-        _userVerificationRepository = userVerificationRepository;
         _passwordResetRepository = passwordResetRepository;
         _tenantResolutionService = tenantResolutionService;
         _httpContextAccessor = httpContextAccessor;
@@ -58,22 +55,20 @@ public class ForgotPasswordCommandHandler : IRequestHandler<ForgotPasswordComman
             return PasswordResponse.Fail("An account with that email address does not exist.", 404);
         }
 
-        var oneTimePassword = Generate6DigitOtp();
+        var oneTimePassword = PasswordResetRules.NewOneTimePassword();
         var existing = await _passwordResetRepository.GetByUserIdAsync(user.Id, ct);
 
         var now = DateTime.UtcNow;
         if (existing != null)
         {
-            var validUntil = existing.OneTimePasswordExpiryDate.AddMinutes(30);
+            var validUntil = existing.OneTimePasswordExpiryDate.Add(PasswordResetRules.Lifetime);
             if (now > validUntil)
             {
                 existing.Attempt = 0;
                 existing.ResendAttempts = 0;
             }
 
-            var verification = await _userVerificationRepository.GetByUserIdAsync(user.Id, ct);
-            var verifiedUser = verification?.IsEmailVerified ?? false;
-            if (!verifiedUser && existing.Attempt >= 3)
+            if (existing.Attempt >= PasswordResetRules.MaxAttempts)
             {
                 return PasswordResponse.Fail("Your account has been temporarily locked, please try again after 30 minutes.", 404);
             }
@@ -81,7 +76,7 @@ public class ForgotPasswordCommandHandler : IRequestHandler<ForgotPasswordComman
             existing.IsForgot = true;
             existing.OneTimePasswordExpiryDate = now;
             existing.OneTimePassword = oneTimePassword;
-            existing.Attempt = 0;
+            existing.Token = null;
             existing.ResendAttempts = 0;
             existing.UpdatedDate = now;
             await _passwordResetRepository.UpsertAsync(existing, ct);
@@ -131,9 +126,6 @@ public class ForgotPasswordCommandHandler : IRequestHandler<ForgotPasswordComman
 
         return await _tenantResolutionService.ResolveByActivationKeyAndSiteUrlAsync(activationKey!, siteUrl!, ct);
     }
-
-    private static string Generate6DigitOtp()
-        => Random.Shared.Next(100000, 999999).ToString("D6");
 }
 
 

@@ -1,4 +1,6 @@
+using ConfigurationService.Domain.Exceptions;
 using Datum.Shared.Api.CorrelationId;
+using Datum.Shared.Api.Errors;
 using Microsoft.EntityFrameworkCore;
 using ConfigurationService.Infrastructure.Context;
 
@@ -34,6 +36,7 @@ public static class WebApplicationExtensions
     public static WebApplication ConfigureConfigurationPipeline(this WebApplication app)
     {
         app.UseCorrelationId();
+        app.UseDatumErrorHandling(typeof(ConfigurationDomainException));
 
         if (app.Environment.IsDevelopment())
         {

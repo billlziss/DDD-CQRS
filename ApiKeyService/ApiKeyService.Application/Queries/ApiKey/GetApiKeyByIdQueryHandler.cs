@@ -4,7 +4,7 @@ using MediatR;
 
 namespace ApiKeyService.Application.Queries.Handlers;
 
-public sealed class GetApiKeyByIdQueryHandler : IRequestHandler<GetApiKeyByIdQuery, Result<ApiKeyMetadataResponseModel>>
+public class GetApiKeyByIdQueryHandler : IRequestHandler<GetApiKeyByIdQuery, Result<ApiKeyMetadataResponseModel>>
 {
     private readonly IApiKeyAuthorizationService _authorizationService;
 

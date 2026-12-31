@@ -13,6 +13,7 @@ using AuthService.Infrastructure.Extensions;
 using AuthService.Infrastructure.Repositories;
 using AuthService.Infrastructure.Services;
 using Datum.Shared.Api.CorrelationId;
+using Datum.Shared.Api.Errors;
 using Datum.Shared.Behaviors;
 using FluentValidation;
 using MediatR;
@@ -263,6 +264,7 @@ public static class ServiceCollectionExtensions
     {
         services.AddMemoryCache();
         services.AddCorrelationIdTracking();
+        services.AddDatumErrorHandling();
         services.AddAuthDbContext(configuration);
 
         services.AddJwtConfiguration(configuration);

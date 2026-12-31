@@ -6,7 +6,7 @@ namespace AuthService.Domain.ValueObjects;
 /// <summary>
 /// Strongly-typed identifier for authentication tokens.
 /// </summary>
-public sealed record AuthTokenId : StronglyTypedIntId
+public record AuthTokenId : StronglyTypedIntId
 {
     private AuthTokenId(int value) : base(value)
     {

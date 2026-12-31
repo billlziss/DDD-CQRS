@@ -13,7 +13,7 @@ namespace ApiKeyService.Domain.Entities;
 /// - Name is required
 /// - Code must be unique (enforced at database level)
 /// </summary>
-public sealed class ScopeAction : AggregateRoot<ScopeActionId>, IAuditable
+public class ScopeAction : AggregateRoot<ScopeActionId>, IAuditable
 {
     /// <summary>
     /// Action code (e.g., "read", "write", "list", "delete", "admin").

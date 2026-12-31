@@ -78,7 +78,7 @@ public class ChangePasswordCommandHandler : IRequestHandler<ChangePasswordComman
             Status = "success",
             Message = "Password has been update successfully!!",
             Errors = Array.Empty<string>(),
-            Data = user
+            Data = new { Id = user.Id, Email = user.Email }
         };
     }
 }

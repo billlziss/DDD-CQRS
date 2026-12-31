@@ -6,6 +6,7 @@ using ApiKeyService.Infrastructure;
 using Datum.Shared.Api.Authentication;
 using Datum.Shared.Api.Configuration;
 using Datum.Shared.Api.CorrelationId;
+using Datum.Shared.Api.Errors;
 using Datum.Shared.Behaviors;
 using FluentValidation;
 using MediatR;
@@ -41,7 +42,7 @@ public static class ServiceCollectionExtensions
 
     /// <summary>
     /// Adds authentication services (API Key required, JWT Bearer optional).
-    /// JWT Bearer authentication validates tokens by calling AuthService's /api/auth/validate endpoint.
+    /// JWT Bearer authentication validates tokens by calling AuthService's /api/v1/auth/validate endpoint.
     /// This maintains proper microservice boundaries - AuthService is the authority for JWT tokens.
     /// </summary>
     public static IServiceCollection AddApiAuthentication(this IServiceCollection services, IConfiguration configuration)
@@ -130,8 +131,16 @@ public static class ServiceCollectionExtensions
             options.DefaultPolicy = policyBuilder.Build();
 
             // Admin-only policy
-            options.AddPolicy("AdminOnly", policy =>
-                policy.RequireRole("Admin"));
+            options.AddPolicy("AdminOnly", policy => policy
+                .AddAuthenticationSchemes(schemes.ToArray())
+                .RequireRole("Admin"));
+
+            // A new key can hold any scope, so an ordinary signed-in user must not issue one
+            var issueKeys = new DatumAccessPolicy(ApiKeyPolicies.IssueKeys, "write:apikeys", "Admin");
+            options.AddPolicy(issueKeys.Name, policy => policy
+                .AddAuthenticationSchemes(schemes.ToArray())
+                .RequireAuthenticatedUser()
+                .RequireAssertion(context => issueKeys.IsSatisfiedBy(context.User)));
         });
 
         return services;
@@ -155,6 +164,7 @@ public static class ServiceCollectionExtensions
     public static IServiceCollection AddApiLayer(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddCorrelationIdTracking();
+        services.AddDatumErrorHandling();
         services.AddMediatRWithValidation();
         services.AddInfrastructure(configuration);
         services.AddApplication();

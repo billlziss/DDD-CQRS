@@ -6,7 +6,7 @@ namespace ApiKeyService.Domain.ValueObjects;
 /// <summary>
 /// Strongly-typed identifier for scope resources.
 /// </summary>
-public sealed record ScopeResourceId : StronglyTypedIntId
+public record ScopeResourceId : StronglyTypedIntId
 {
     private ScopeResourceId(int value) : base(value)
     {

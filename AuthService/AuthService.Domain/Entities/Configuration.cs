@@ -18,7 +18,7 @@ namespace AuthService.Domain.Entities;
 /// - ExpiredDate can be used to enforce subscription expiration
 ///
 /// </summary>
-public sealed class Configuration : Entity<ConfigurationId>, IAggregateRoot, IAuditable
+public class Configuration : Entity<ConfigurationId>, IAggregateRoot, IAuditable
 {
     public string SiteName { get; private set; } = string.Empty;
     public string SiteUrl { get; private set; } = string.Empty;

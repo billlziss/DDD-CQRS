@@ -62,7 +62,7 @@ public class EnrichmentOrchestratorTests
     private Task<bool> Enrich(params IEnrichmentProvider[] providers) =>
         new EnrichmentOrchestrator(providers, NullLogger<EnrichmentOrchestrator>.Instance).EnrichAsync(_company);
 
-    public sealed class FakeProvider : IEnrichmentProvider
+    public class FakeProvider : IEnrichmentProvider
     {
         public FakeProvider(string name, int priority) => (ProviderName, Priority) = (name, priority);
 

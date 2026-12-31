@@ -7,7 +7,7 @@ namespace DocumentService.Domain.Entities;
 /// Represents an NDA/Confidential Agreement signed by a user for a property.
 /// Maps to NDATracker table.
 /// </summary>
-public sealed class Agreement : Entity<AgreementId>
+public class Agreement : Entity<AgreementId>
 {
     public int UserId { get; private set; }
     public int PropertyId { get; private set; }

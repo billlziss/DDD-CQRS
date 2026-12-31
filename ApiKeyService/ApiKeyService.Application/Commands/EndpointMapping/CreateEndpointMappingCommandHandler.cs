@@ -8,7 +8,7 @@ using Microsoft.Extensions.Logging;
 
 namespace ApiKeyService.Application.Commands.Handlers;
 
-public sealed class CreateEndpointMappingCommandHandler : IRequestHandler<CreateEndpointMappingCommand, Result<int>>
+public class CreateEndpointMappingCommandHandler : IRequestHandler<CreateEndpointMappingCommand, Result<int>>
 {
     private readonly IEndpointScopeMappingRepository _repository;
     private readonly IScopeValidationService _scopeValidationService;

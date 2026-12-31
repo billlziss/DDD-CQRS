@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace CompanyEnrichment.Domain.ValueObjects
 {
-    public sealed record Money
+    public record Money
     {
         public decimal Amount { get; }
         public string Currency { get; }

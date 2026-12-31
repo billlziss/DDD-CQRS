@@ -3,7 +3,7 @@ using MediatR;
 
 namespace AuthService.Application.Commands.Password;
 
-public sealed record ResendEmailOtpCommand(
+public record ResendEmailOtpCommand(
     int UserId,
     string Email,
     string? UserIp,

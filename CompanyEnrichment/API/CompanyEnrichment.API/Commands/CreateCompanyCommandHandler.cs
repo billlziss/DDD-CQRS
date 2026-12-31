@@ -8,7 +8,7 @@ using Microsoft.Extensions.Logging;
 
 namespace CompanyEnrichment.API.Commands;
 
-public sealed class CreateCompanyCommandHandler : IRequestHandler<CreateCompanyCommand, Result<CompanyModel>>
+public class CreateCompanyCommandHandler : IRequestHandler<CreateCompanyCommand, Result<CompanyModel>>
 {
     private readonly ICompanyRepository _repository;
     private readonly IEnrichmentOrchestrator _enrichmentOrchestrator;
@@ -24,7 +24,7 @@ public sealed class CreateCompanyCommandHandler : IRequestHandler<CreateCompanyC
         _logger = logger;
     }
 
-    public async Task<Result<CompanyModel>> Handle(CreateCompanyCommand request, CancellationToken ct)
+    public virtual async Task<Result<CompanyModel>> Handle(CreateCompanyCommand request, CancellationToken ct)
     {
         if (!string.IsNullOrWhiteSpace(request.Domain))
         {

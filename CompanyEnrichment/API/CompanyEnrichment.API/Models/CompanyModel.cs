@@ -1,6 +1,6 @@
 ﻿namespace CompanyEnrichment.API.Models
 {
-    public sealed record CompanyModel
+    public record CompanyModel
     {
         public Guid Id { get; init; }
         public string? Domain { get; init; }

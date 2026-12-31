@@ -1,8 +1,10 @@
 
+using CompanyEnrichment.API.Authorization;
 using CompanyEnrichment.API.Middleware;
 using CompanyEnrichment.API.Behaviors;
 using CompanyEnrichment.Infrastructure;
 using CompanyEnrichment.DataAccess;
+using Datum.Shared.Api.Authentication;
 using MediatR;
 using FluentValidation;
 
@@ -19,6 +21,9 @@ builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);
 // Infrastructure
 builder.Services.AddInfrastructure(builder.Configuration);
 
+// Access control
+builder.Services.AddDatumAccessPolicies(builder.Configuration, CompanyPolicies.All);
+
 // API
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
@@ -30,6 +35,7 @@ var app = builder.Build();
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 if (app.Environment.IsDevelopment()) { app.UseSwagger(); app.UseSwaggerUI(); }
 // app.UseHttpsRedirection();
+app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 app.MapHealthChecks("/health");

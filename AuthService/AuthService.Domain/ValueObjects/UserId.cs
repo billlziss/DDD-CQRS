@@ -6,7 +6,7 @@ namespace AuthService.Domain.ValueObjects;
 /// <summary>
 /// Strongly-typed identifier for users within the Auth bounded context.
 /// </summary>
-public sealed record UserId : StronglyTypedIntId
+public record UserId : StronglyTypedIntId
 {
     private UserId(int value) : base(value)
     {

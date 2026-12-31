@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace Datum.Shared.Api;
 
 /// <summary>
@@ -26,6 +28,12 @@ public class ApiResponse<T>
     /// List of validation or business logic errors (null on success)
     /// </summary>
     public List<ApiError>? Errors { get; set; }
+
+    /// <summary>
+    /// ID to quote when reporting an error (absent on success; the X-Correlation-ID response header always has it)
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? CorrelationId { get; set; }
 
     /// <summary>
     /// Creates a successful response with data

@@ -5,6 +5,7 @@ using Datum.Shared.Api;
 using Datum.Shared.Api.Authentication;
 using Datum.Shared.Api.Configuration;
 using Datum.Shared.Api.CorrelationId;
+using Datum.Shared.Api.Errors;
 using Datum.Shared.Behaviors;
 using Datum.Shared.Domain;
 using Datum.Shared.Infrastructure;
@@ -31,6 +32,7 @@ public static class ServiceCollectionExtensions
         // Core infrastructure
         services.AddMemoryCache();
         services.AddCorrelationIdTracking();
+        services.AddDatumErrorHandling();
         services.AddPropertyServiceDbContext(configuration);
         services.AddPropertyRepositories();
         services.AddPropertyApplicationServices(configuration);

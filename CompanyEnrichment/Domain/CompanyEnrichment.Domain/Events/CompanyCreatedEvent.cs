@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace CompanyEnrichment.Domain.Events
 {
-    public sealed record CompanyCreatedEvent(
+    public record CompanyCreatedEvent(
         CompanyId CompanyId,
         string Name,
         string? Domain) : IDomainEvent

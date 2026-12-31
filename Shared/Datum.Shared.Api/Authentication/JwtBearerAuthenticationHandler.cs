@@ -9,7 +9,7 @@ namespace Datum.Shared.Api.Authentication;
 
 /// <summary>
 /// ASP.NET Core authentication handler for JWT Bearer tokens.
-/// Validates JWT tokens by calling AuthService's /api/auth/validate endpoint.
+/// Validates JWT tokens by calling AuthService's /api/v1/auth/validate endpoint.
 /// This maintains proper microservice boundaries - AuthService is the authority for JWT tokens.
 /// </summary>
 public class JwtBearerAuthenticationHandler : AuthenticationHandler<JwtBearerAuthenticationOptions>
@@ -40,7 +40,7 @@ public class JwtBearerAuthenticationHandler : AuthenticationHandler<JwtBearerAut
         try
         {
             var request = new { AccessToken = token };
-            var response = await _httpClient.PostAsJsonAsync("/api/auth/validate", request, Context.RequestAborted);
+            var response = await _httpClient.PostAsJsonAsync("/api/v1/auth/validate", request, Context.RequestAborted);
 
             if (!response.IsSuccessStatusCode)
             {
@@ -128,7 +128,7 @@ public class JwtBearerAuthenticationHandler : AuthenticationHandler<JwtBearerAut
 }
 
 /// <summary>
-/// Response model from AuthService's /api/auth/validate endpoint.
+/// Response model from AuthService's /api/v1/auth/validate endpoint.
 /// </summary>
 internal class ValidateTokenResponse
 {

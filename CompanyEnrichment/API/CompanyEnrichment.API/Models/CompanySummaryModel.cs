@@ -1,6 +1,6 @@
 ﻿namespace CompanyEnrichment.API.Models;
 
-public sealed record CompanySummaryModel(
+public record CompanySummaryModel(
     Guid Id,
     string Name,
     string? Domain,

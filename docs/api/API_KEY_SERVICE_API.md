@@ -14,7 +14,7 @@ Complete API documentation for ApiKeyService, including API key management, scop
 ### 🔑 JWT Auth APIs
 **Requires**: `Authorization: Bearer <jwt-token>` header
 
-These endpoints require a valid JWT token for managing API keys.
+These endpoints require a valid JWT token for managing API keys.  Creating a key also requires the `Admin` role, because a key can hold any scope.
 
 
 **Endpoints**:
@@ -398,6 +398,8 @@ Authorization: Bearer {{jwtToken}}
 ---
 
 ## Error Responses
+
+Every error body also includes a `correlationId`.  See [Response Format](./README.md#response-format) for the current error format and status codes.
 
 ### 400 Bad Request
 ```json

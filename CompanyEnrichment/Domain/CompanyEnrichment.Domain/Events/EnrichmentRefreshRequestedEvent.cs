@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace CompanyEnrichment.Domain.Events
 {
-    public sealed record EnrichmentRefreshRequestedEvent(CompanyId CompanyId) : IDomainEvent
+    public record EnrichmentRefreshRequestedEvent(CompanyId CompanyId) : IDomainEvent
     {
         public DateTime OccurredAt { get; } = DateTime.UtcNow;
     }

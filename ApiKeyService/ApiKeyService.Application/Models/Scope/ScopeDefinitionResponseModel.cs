@@ -1,6 +1,6 @@
 namespace ApiKeyService.Application.Models.Scope;
 
-public sealed record ScopeDefinitionResponseModel(
+public record ScopeDefinitionResponseModel(
     int Id,
     int ActionId,
     int ResourceId,
@@ -12,7 +12,7 @@ public sealed record ScopeDefinitionResponseModel(
     ScopeResourceResponseModel? Resource = null
 );
 
-public sealed record CreateScopeDefinitionRequestModel(
+public record CreateScopeDefinitionRequestModel(
     int ActionId,
     int ResourceId,
     string? Description = null
@@ -22,7 +22,7 @@ public sealed record CreateScopeDefinitionRequestModel(
 /// Legacy request model for backwards compatibility.
 /// Accepts a scope string directly (e.g., "read:properties").
 /// </summary>
-public sealed record CreateScopeDefinitionFromStringRequestModel(
+public record CreateScopeDefinitionFromStringRequestModel(
     string ScopeString,
     string? Description = null
 );

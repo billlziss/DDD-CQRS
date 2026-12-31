@@ -54,11 +54,22 @@ public class ResendOneTimePasswordCommandHandler : IRequestHandler<ResendOneTime
         }
 
         var now = DateTime.UtcNow;
-        var oneTimePassword = Generate6DigitOtp();
+        var oneTimePassword = PasswordResetRules.NewOneTimePassword();
         var existing = await _passwordResetRepository.GetByUserIdAsync(user.Id, ct);
 
         if (existing != null)
         {
+            if (now > existing.OneTimePasswordExpiryDate.Add(PasswordResetRules.Lifetime))
+            {
+                existing.Attempt = 0;
+                existing.ResendAttempts = 0;
+            }
+
+            if (existing.Attempt >= PasswordResetRules.MaxAttempts)
+            {
+                return PasswordResponse.Fail("Your account has been temporarily locked, please try again after 30 minutes.", 404);
+            }
+
             if (existing.ResendAttempts >= 5)
             {
                 return new PasswordResponse
@@ -75,7 +86,7 @@ public class ResendOneTimePasswordCommandHandler : IRequestHandler<ResendOneTime
             existing.IsForgot = true;
             existing.OneTimePasswordExpiryDate = now;
             existing.OneTimePassword = oneTimePassword;
-            existing.Attempt = 0;
+            existing.Token = null;
             existing.ResendAttempts = existing.ResendAttempts + 1;
             existing.UpdatedDate = now;
             await _passwordResetRepository.UpsertAsync(existing, ct);
@@ -141,9 +152,6 @@ public class ResendOneTimePasswordCommandHandler : IRequestHandler<ResendOneTime
 
         return await _tenantResolutionService.ResolveByActivationKeyAndSiteUrlAsync(activationKey!, siteUrl!, ct);
     }
-
-    private static string Generate6DigitOtp()
-        => Random.Shared.Next(100000, 999999).ToString("D6");
 }
 
 

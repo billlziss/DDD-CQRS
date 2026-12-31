@@ -5,7 +5,7 @@ namespace PropertyService.Domain.ValueObjects;
 /// <summary>
 /// Strongly-typed hash identifier for properties (used for public-facing URLs).
 /// </summary>
-public sealed record PropertyHashId
+public record PropertyHashId
 {
     public string Value { get; }
 

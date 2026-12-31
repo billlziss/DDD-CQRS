@@ -8,7 +8,7 @@ using System.Net;
 
 namespace ApiKeyService.API.Services;
 
-public sealed class ExceptionMapper : IExceptionMapper
+public class ExceptionMapper : IExceptionMapper
 {
     private readonly IWebHostEnvironment _environment;
 
@@ -50,8 +50,7 @@ public sealed class ExceptionMapper : IExceptionMapper
             InvalidOperationException invalidOpEx => (
                 HttpStatusCode.InternalServerError,
                 new ErrorResponseModel(
-                    invalidOpEx.Message,
-                    ErrorType: ResultErrorType.Validation,
+                    _environment.IsDevelopment() ? invalidOpEx.Message : "An error occurred while processing your request",
                     Details: _environment.IsDevelopment() ? new Dictionary<string, object> { { "stackTrace", invalidOpEx.StackTrace ?? "" } } : null)),
             
             DbUpdateException dbEx when dbEx.InnerException != null => (

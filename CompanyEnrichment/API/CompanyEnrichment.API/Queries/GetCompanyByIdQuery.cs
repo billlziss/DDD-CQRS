@@ -4,7 +4,7 @@ using MediatR;
 
 namespace CompanyEnrichment.API.Queries
 {
-    public sealed record GetCompanyByIdQuery(Guid CompanyId) : IRequest<Result<CompanyModel>>;
+    public record GetCompanyByIdQuery(Guid CompanyId) : IRequest<Result<CompanyModel>>;
 
 
 }

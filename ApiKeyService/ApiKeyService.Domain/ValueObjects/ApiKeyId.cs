@@ -6,7 +6,7 @@ namespace ApiKeyService.Domain.ValueObjects;
 /// <summary>
 /// Strongly-typed identifier for API keys.
 /// </summary>
-public sealed record ApiKeyId : StronglyTypedIntId
+public record ApiKeyId : StronglyTypedIntId
 {
     private ApiKeyId(int value) : base(value)
     {

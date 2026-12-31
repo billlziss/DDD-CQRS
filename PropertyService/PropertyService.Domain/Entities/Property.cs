@@ -18,7 +18,7 @@ namespace PropertyService.Domain.Entities;
 /// - HashId is used for public-facing URLs
 ///
 /// </summary>
-public sealed class Property : AggregateRoot<PropertyId>, IAuditable
+public class Property : AggregateRoot<PropertyId>, IAuditable
 {
     private readonly List<IDomainEvent> _domainEvents = new();
 

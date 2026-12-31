@@ -3,7 +3,7 @@ using MediatR;
 
 namespace ApiKeyService.Application.Queries;
 
-public sealed record ValidateRequestQuery(
+public record ValidateRequestQuery(
     string ApiKey,
     string HttpMethod,
     string Route

@@ -77,14 +77,14 @@ public class SqlServerQueryTests
     private Task Search(PropertySearchFilter filter) =>
         new PropertyRepository(_context).AdvancedSearchAsync(filter, CancellationToken.None);
 
-    private sealed class NoConnectionInterceptor : DbConnectionInterceptor
+    private class NoConnectionInterceptor : DbConnectionInterceptor
     {
         public override ValueTask<InterceptionResult> ConnectionOpeningAsync(
             DbConnection connection, ConnectionEventData eventData, InterceptionResult result, CancellationToken cancellationToken = default) =>
             ValueTask.FromResult(InterceptionResult.Suppress());
     }
 
-    private sealed class RecordingInterceptor : DbCommandInterceptor
+    private class RecordingInterceptor : DbCommandInterceptor
     {
         public List<int> Commands { get; } = new();
 

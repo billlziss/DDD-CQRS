@@ -5,7 +5,7 @@ namespace DocumentService.Domain.Events;
 /// <summary>
 /// Domain event raised when a document directory is deleted.
 /// </summary>
-public sealed record DocumentDirectoryDeletedEvent : IDomainEvent
+public record DocumentDirectoryDeletedEvent : IDomainEvent
 {
     public int DirectoryId { get; init; }
     public int PropertyId { get; init; }

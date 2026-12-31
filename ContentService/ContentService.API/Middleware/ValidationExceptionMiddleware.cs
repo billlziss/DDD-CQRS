@@ -1,3 +1,4 @@
+using Datum.Shared.Api.CorrelationId;
 using FluentValidation;
 using Microsoft.AspNetCore.Http;
 using System.Text.Json;
@@ -30,7 +31,8 @@ public class ValidationExceptionMiddleware
                 status = "failed",
                 message = "Validation failed",
                 errors = errors,
-                data = (object?)null
+                data = (object?)null,
+                correlationId = context.GetCorrelationId()
             };
 
             await context.Response.WriteAsync(JsonSerializer.Serialize(response));

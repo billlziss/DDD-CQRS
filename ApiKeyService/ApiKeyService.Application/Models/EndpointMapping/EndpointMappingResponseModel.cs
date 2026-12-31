@@ -1,6 +1,6 @@
 namespace ApiKeyService.Application.Models.EndpointMapping;
 
-public sealed record EndpointMappingResponseModel(
+public record EndpointMappingResponseModel(
     int Id,
     string HttpMethod,
     string Route,

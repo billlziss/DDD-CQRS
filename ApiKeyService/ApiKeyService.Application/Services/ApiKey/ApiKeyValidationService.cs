@@ -7,7 +7,7 @@ using Microsoft.Extensions.Logging;
 
 namespace ApiKeyService.Application.Services;
 
-public sealed partial class ApiKeyValidationService : IApiKeyValidationService
+public partial class ApiKeyValidationService : IApiKeyValidationService
 {
     private readonly IApiKeyRepository _repository;
     private readonly IApiKeyHashingService _hashingService;

@@ -9,7 +9,7 @@ namespace DocumentService.Domain.Entities;
 /// Represents a document directory aggregate root for a property.
 /// Maps to DatumDirectory table.
 /// </summary>
-public sealed class DocumentDirectory : AggregateRoot<DirectoryId>, IAuditable
+public class DocumentDirectory : AggregateRoot<DirectoryId>, IAuditable
 {
     public int PropertyId { get; private set; }
     public int? ParentId { get; private set; }

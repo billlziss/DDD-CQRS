@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CompanyEnrichment.DataAccess.Tests;
 
-public sealed class CompanyRepositoryTests : IDisposable
+public class CompanyRepositoryTests : IDisposable
 {
     private readonly TestDatabase _database = new();
 

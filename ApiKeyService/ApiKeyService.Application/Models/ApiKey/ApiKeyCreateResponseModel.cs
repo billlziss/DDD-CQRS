@@ -1,6 +1,6 @@
 namespace ApiKeyService.Application.Models.ApiKey;
 
-public sealed record ApiKeyCreateResponseModel(
+public record ApiKeyCreateResponseModel(
     int Id,
     string Label,
     string PlaintextKey,

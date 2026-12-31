@@ -35,6 +35,17 @@ public class VerifyEmailOtpCommandHandler : IRequestHandler<VerifyEmailOtpComman
             return PasswordResponse.Fail("Validation error", 422, new { otp = "otp is required" });
         }
 
+        var user = await _userRepository.GetByIdWithContactMappingAsync(UserId.From(request.UserId), ct);
+        if (user == null)
+        {
+            return PasswordResponse.Fail("We can't find a user with that user id.", 404);
+        }
+
+        if (!string.Equals(user.Email, request.Email.Trim(), StringComparison.OrdinalIgnoreCase))
+        {
+            return PasswordResponse.Fail("The email doesn't match this user.", 422);
+        }
+
         var otpRecord = await _otpRepository.GetEmailOtpAsync(request.Email, ct);
         if (otpRecord == null)
         {
@@ -111,12 +122,6 @@ public class VerifyEmailOtpCommandHandler : IRequestHandler<VerifyEmailOtpComman
                 Errors = Array.Empty<string>(),
                 Data = Array.Empty<string>()
             };
-        }
-
-        var user = await _userRepository.GetByIdWithContactMappingAsync(UserId.From(request.UserId), ct);
-        if (user == null)
-        {
-            return PasswordResponse.Fail("We can't find a user with that user id.", 404);
         }
 
         var verificationUpdate = await _userVerificationRepository.GetOrCreateAsync(request.UserId, user.ConfigurationId, ct);

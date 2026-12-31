@@ -4,7 +4,7 @@ namespace ApiKeyService.Application.Models.ApiKey;
 /// Request model for API key validation endpoint.
 /// ApiKey is optional because it can be provided via X-API-Key header instead.
 /// </summary>
-public sealed record ValidateApiKeyRequestModel(
+public record ValidateApiKeyRequestModel(
     string? ApiKey
 );
 

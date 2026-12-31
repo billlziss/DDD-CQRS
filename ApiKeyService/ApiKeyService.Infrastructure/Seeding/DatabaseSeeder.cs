@@ -36,12 +36,6 @@ public class DatabaseSeeder : IDatabaseSeeder
 
     private async Task SeedScopeActionsAsync(CancellationToken ct)
     {
-        if (await _context.ScopeActions.AnyAsync(ct))
-        {
-            _logger.LogInformation("ScopeActions already seeded, skipping");
-            return;
-        }
-
         var actions = new[]
         {
             ScopeAction.Create("read", "Read", "Permission to read/view resources", 1),
@@ -50,75 +44,79 @@ public class DatabaseSeeder : IDatabaseSeeder
             ScopeAction.Create("manage", "Manage", "Full management permissions", 4)
         };
 
-        _context.ScopeActions.AddRange(actions);
-        await _context.SaveChangesAsync(ct);
-        _logger.LogInformation("Seeded {Count} scope actions", actions.Length);
+        var existing = await _context.ScopeActions.Select(a => a.Code).ToListAsync(ct);
+        var missing = actions.Where(a => !existing.Contains(a.Code)).ToList();
+
+        await AddOneByOneAsync(missing, ct);
+        _logger.LogInformation("Seeded {Count} scope actions", missing.Count);
     }
 
     private async Task SeedScopeResourcesAsync(CancellationToken ct)
     {
-        if (await _context.ScopeResources.AnyAsync(ct))
-        {
-            _logger.LogInformation("ScopeResources already seeded, skipping");
-            return;
-        }
-
         var resources = new[]
         {
             ScopeResource.Create("apikeys", "API Keys", "API key management", 1),
             ScopeResource.Create("scopes", "Scopes", "Scope definition management", 2),
             ScopeResource.Create("endpoints", "Endpoints", "Endpoint-scope mapping management", 3),
-            ScopeResource.Create("users", "Users", "User management", 4)
+            ScopeResource.Create("users", "Users", "User management", 4),
+            ScopeResource.Create("contacts", "Contacts", "Contact details of users", 5),
+            ScopeResource.Create("companies", "Companies", "Company enrichment", 6)
         };
 
-        _context.ScopeResources.AddRange(resources);
-        await _context.SaveChangesAsync(ct);
-        _logger.LogInformation("Seeded {Count} scope resources", resources.Length);
+        var existing = await _context.ScopeResources.Select(r => r.Code).ToListAsync(ct);
+        var missing = resources.Where(r => !existing.Contains(r.Code)).ToList();
+
+        await AddOneByOneAsync(missing, ct);
+        _logger.LogInformation("Seeded {Count} scope resources", missing.Count);
     }
 
     private async Task SeedScopeDefinitionsAsync(CancellationToken ct)
     {
-        if (await _context.ScopeDefinitions.AnyAsync(ct))
+        (string Action, string Resource, string Description)[] definitions =
+        [
+            ("read", "apikeys", "Read API keys"),
+            ("write", "apikeys", "Create/update API keys"),
+            ("delete", "apikeys", "Delete API keys"),
+            ("manage", "apikeys", "Full API key management"),
+
+            ("read", "scopes", "Read scope definitions"),
+            ("manage", "scopes", "Manage scope definitions"),
+
+            ("read", "endpoints", "Read endpoint mappings"),
+            ("manage", "endpoints", "Manage endpoint mappings"),
+
+            ("read", "users", "Read user information"),
+            ("manage", "users", "Manage users"),
+
+            ("read", "contacts", "Read contact details of users"),
+
+            ("read", "companies", "Read companies"),
+            ("write", "companies", "Create and enrich companies")
+        ];
+
+        var actions = await _context.ScopeActions.ToDictionaryAsync(a => a.Code, ct);
+        var resources = await _context.ScopeResources.ToDictionaryAsync(r => r.Code, ct);
+        var existing = await _context.ScopeDefinitions.Select(d => d.ScopeString).ToListAsync(ct);
+
+        var missing = definitions
+            .Where(d => !existing.Contains($"{d.Action}:{d.Resource}"))
+            .Select(d => ScopeDefinition.Create(
+                actions[d.Action].Id, resources[d.Resource].Id, d.Action, d.Resource, d.Description))
+            .ToList();
+
+        await AddOneByOneAsync(missing, ct);
+        _logger.LogInformation("Seeded {Count} scope definitions", missing.Count);
+    }
+
+    /// <summary>
+    /// New rows all have the ID 0 until they are saved, and EF Core refuses to track two rows with the same ID.
+    /// </summary>
+    private async Task AddOneByOneAsync<T>(IEnumerable<T> entities, CancellationToken ct) where T : class
+    {
+        foreach (var entity in entities)
         {
-            _logger.LogInformation("ScopeDefinitions already seeded, skipping");
-            return;
+            _context.Add(entity);
+            await _context.SaveChangesAsync(ct);
         }
-
-        // Get seeded actions and resources
-        var readAction = await _context.ScopeActions.FirstAsync(a => a.Code == "read", ct);
-        var writeAction = await _context.ScopeActions.FirstAsync(a => a.Code == "write", ct);
-        var deleteAction = await _context.ScopeActions.FirstAsync(a => a.Code == "delete", ct);
-        var manageAction = await _context.ScopeActions.FirstAsync(a => a.Code == "manage", ct);
-
-        var apiKeysResource = await _context.ScopeResources.FirstAsync(r => r.Code == "apikeys", ct);
-        var scopesResource = await _context.ScopeResources.FirstAsync(r => r.Code == "scopes", ct);
-        var endpointsResource = await _context.ScopeResources.FirstAsync(r => r.Code == "endpoints", ct);
-        var usersResource = await _context.ScopeResources.FirstAsync(r => r.Code == "users", ct);
-
-        var definitions = new[]
-        {
-            // API Keys scopes
-            ScopeDefinition.Create(readAction.Id, apiKeysResource.Id, "read", "apikeys", "Read API keys", null),
-            ScopeDefinition.Create(writeAction.Id, apiKeysResource.Id, "write", "apikeys", "Create/update API keys", null),
-            ScopeDefinition.Create(deleteAction.Id, apiKeysResource.Id, "delete", "apikeys", "Delete API keys", null),
-            ScopeDefinition.Create(manageAction.Id, apiKeysResource.Id, "manage", "apikeys", "Full API key management", null),
-            
-            // Scopes scopes
-            ScopeDefinition.Create(readAction.Id, scopesResource.Id, "read", "scopes", "Read scope definitions", null),
-            ScopeDefinition.Create(manageAction.Id, scopesResource.Id, "manage", "scopes", "Manage scope definitions", null),
-            
-            // Endpoints scopes
-            ScopeDefinition.Create(readAction.Id, endpointsResource.Id, "read", "endpoints", "Read endpoint mappings", null),
-            ScopeDefinition.Create(manageAction.Id, endpointsResource.Id, "manage", "endpoints", "Manage endpoint mappings", null),
-            
-            // Users scopes
-            ScopeDefinition.Create(readAction.Id, usersResource.Id, "read", "users", "Read user information", null),
-            ScopeDefinition.Create(manageAction.Id, usersResource.Id, "manage", "users", "Manage users", null)
-        };
-
-        _context.ScopeDefinitions.AddRange(definitions);
-        await _context.SaveChangesAsync(ct);
-        _logger.LogInformation("Seeded {Count} scope definitions", definitions.Length);
     }
 }
-

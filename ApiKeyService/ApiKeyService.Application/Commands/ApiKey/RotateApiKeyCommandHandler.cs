@@ -8,7 +8,7 @@ using Microsoft.Extensions.Logging;
 
 namespace ApiKeyService.Application.Commands.Handlers;
 
-public sealed class RotateApiKeyCommandHandler : IRequestHandler<RotateApiKeyCommand, Result<ApiKeyCreatedResult>>
+public class RotateApiKeyCommandHandler : IRequestHandler<RotateApiKeyCommand, Result<ApiKeyCreatedResult>>
 {
     private readonly IApiKeyAuthorizationService _authorizationService;
     private readonly IApiKeyRepository _repository;

@@ -10,7 +10,7 @@ namespace ApiKeyService.API.Controllers;
 
 [Route("api/v1/scope-actions")]
 [Authorize(Policy = "AdminOnly")]
-public sealed class ScopeActionsController : DatumControllerBase
+public class ScopeActionsController : DatumControllerBase
 {
     private readonly IMediator _mediator;
 

@@ -6,7 +6,7 @@ using Microsoft.Extensions.Logging;
 
 namespace ApiKeyService.Application.Commands.Handlers;
 
-public sealed class DeleteApiKeyCommandHandler : IRequestHandler<DeleteApiKeyCommand, Result<Unit>>
+public class DeleteApiKeyCommandHandler : IRequestHandler<DeleteApiKeyCommand, Result<Unit>>
 {
     private readonly IApiKeyAuthorizationService _authorizationService;
     private readonly IApiKeyRepository _repository;

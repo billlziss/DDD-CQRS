@@ -3,10 +3,11 @@ using MediatR;
 
 namespace AuthService.Application.Commands.Password;
 
-public sealed record ResetPasswordCommand(
+public record ResetPasswordCommand(
     int UserId,
     string Password,
     string ReenterPassword,
+    string? ResetToken,
     string? UserIp,
     string? UserAgent) : IRequest<PasswordResponse>;
 

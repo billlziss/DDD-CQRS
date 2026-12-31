@@ -60,7 +60,7 @@ public class ResetPasswordCommandHandler : IRequestHandler<ResetPasswordCommand,
         }
 
         var now = DateTime.UtcNow;
-        var validUntil = passwordReset.OneTimePasswordExpiryDate.AddMinutes(30);
+        var validUntil = passwordReset.OneTimePasswordExpiryDate.Add(PasswordResetRules.Lifetime);
         if (now > validUntil)
         {
             passwordReset.Attempt = 0;
@@ -70,8 +70,7 @@ public class ResetPasswordCommandHandler : IRequestHandler<ResetPasswordCommand,
         }
 
         var verification = await _userVerificationRepository.GetByUserIdAsync(user.Id, ct);
-        var verifiedUser = verification?.IsEmailVerified ?? false;
-        if (!verifiedUser && passwordReset.Attempt >= 3)
+        if (passwordReset.Attempt >= PasswordResetRules.MaxAttempts)
         {
             return PasswordResponse.Fail("Your account has been temporarily locked, please try again after 30 minutes.", 404);
         }
@@ -79,6 +78,11 @@ public class ResetPasswordCommandHandler : IRequestHandler<ResetPasswordCommand,
         if (now > validUntil)
         {
             return PasswordResponse.Fail("One-Time Password has expired.", 404);
+        }
+
+        if (!PasswordResetRules.Matches(passwordReset.Token, request.ResetToken))
+        {
+            return PasswordResponse.Fail("Verify the one-time password first.", 401, new { reset_token = "reset_token is missing or not valid" });
         }
 
         // For legacy MD5 accounts, prevent reusing the exact same MD5 hash
@@ -96,6 +100,9 @@ public class ResetPasswordCommandHandler : IRequestHandler<ResetPasswordCommand,
         var newHash = _passwordService.HashPassword(user, request.Password);
         user.UpdatePassword(newHash, 2);
         await _userRepository.UpdateAsync(user, ct);
+
+        passwordReset.Token = null;
+        await _passwordResetRepository.UpsertAsync(passwordReset, ct);
 
         // If not verified (email and mobile), return message prompting verification (legacy behavior)
         if (verification != null && verification.IsEmailVerified != true && verification.IsMobileVerified != true)

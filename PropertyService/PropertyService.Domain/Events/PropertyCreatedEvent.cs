@@ -5,7 +5,7 @@ namespace PropertyService.Domain.Events;
 /// <summary>
 /// Domain event raised when a property is created.
 /// </summary>
-public sealed record PropertyCreatedEvent : IDomainEvent
+public record PropertyCreatedEvent : IDomainEvent
 {
     public int PropertyId { get; init; }
     public string Name { get; init; } = string.Empty;

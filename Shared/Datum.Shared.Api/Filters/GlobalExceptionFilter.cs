@@ -7,7 +7,7 @@ using Datum.Shared.Api.Exceptions;
 
 namespace Datum.Shared.Api.Filters;
 
-public sealed class GlobalExceptionFilter : IExceptionFilter
+public class GlobalExceptionFilter : IExceptionFilter
 {
     private readonly ILogger<GlobalExceptionFilter> _logger;
     private readonly IHostEnvironment _environment;

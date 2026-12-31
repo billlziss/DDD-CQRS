@@ -20,7 +20,7 @@ namespace AuthService.Domain.Entities;
 /// - Cannot refresh an expired token
 ///
 /// </summary>
-public sealed class AuthToken : Entity<AuthTokenId>, IAuditable
+public class AuthToken : Entity<AuthTokenId>, IAuditable
 {
     public int UserId { get; private set; }
     public string RefreshToken { get; private set; } = string.Empty;

@@ -9,7 +9,7 @@ using Microsoft.Extensions.Logging;
 
 namespace ApiKeyService.Application.Commands.Handlers;
 
-public sealed class CreateApiKeyCommandHandler : IRequestHandler<CreateApiKeyCommand, Result<ApiKeyCreatedResult>>
+public class CreateApiKeyCommandHandler : IRequestHandler<CreateApiKeyCommand, Result<ApiKeyCreatedResult>>
 {
     private readonly IApiKeyRepository _repository;
     private readonly IApiKeyHashingService _hashingService;

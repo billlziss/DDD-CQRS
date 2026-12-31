@@ -6,7 +6,7 @@ namespace ApiKeyService.Application.Queries;
 /// <summary>
 /// Validator for ValidateApiKeyQuery.
 /// </summary>
-public sealed class ValidateApiKeyQueryValidator : AbstractValidator<ValidateApiKeyQuery>
+public class ValidateApiKeyQueryValidator : AbstractValidator<ValidateApiKeyQuery>
 {
     public ValidateApiKeyQueryValidator()
     {

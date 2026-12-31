@@ -1,6 +1,6 @@
 namespace ApiKeyService.Application.Models.ApiKey;
 
-public sealed record ApiKeyValidationResponseModel(
+public record ApiKeyValidationResponseModel(
     bool IsValid,
     int? UserId,
     int ApiKeyId,

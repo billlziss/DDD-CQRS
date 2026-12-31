@@ -3,7 +3,7 @@ using MediatR;
 
 namespace AuthService.Application.Commands.Password;
 
-public sealed record ChangePasswordCommand(
+public record ChangePasswordCommand(
     string CurrentPassword,
     string NewPassword,
     string ReenterPassword) : IRequest<PasswordResponse>;

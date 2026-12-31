@@ -10,7 +10,7 @@ namespace ApiKeyService.API.Controllers;
 
 [Route("api/v1/endpoint-mappings")]
 [Authorize(Policy = "AdminOnly")]
-public sealed class EndpointMappingsController : DatumControllerBase
+public class EndpointMappingsController : DatumControllerBase
 {
     private readonly IMediator _mediator;
 

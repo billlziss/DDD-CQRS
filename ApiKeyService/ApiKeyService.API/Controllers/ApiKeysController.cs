@@ -1,3 +1,4 @@
+using ApiKeyService.API.Authorization;
 using ApiKeyService.Application.Commands;
 using ApiKeyService.Application.Models.ApiKey;
 using ApiKeyService.Application.Models.Auth;
@@ -16,7 +17,7 @@ namespace ApiKeyService.API.Controllers;
 /// </summary>
 [Route("api/v1/apikeys")]
 [Authorize]
-public sealed class ApiKeysController : DatumControllerBase
+public class ApiKeysController : DatumControllerBase
 {
     private readonly IMediator _mediator;
     private readonly IUserContextService _userContext;
@@ -33,12 +34,13 @@ public sealed class ApiKeysController : DatumControllerBase
     }
 
     /// <summary>
-    /// Creates a new API key for the current user.
+    /// Creates a new API key for the current user. Signed-in callers must be admins.
     /// </summary>
     /// <param name="request">API key creation request</param>
     /// <param name="ct">Cancellation token</param>
     /// <returns>Created API key with ID and plaintext key (shown only once)</returns>
     [HttpPost]
+    [Authorize(Policy = ApiKeyPolicies.IssueKeys)]
     [ProducesResponseType(typeof(ApiResponse<ApiKeyCreatedResult>), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ApiResponse), StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> Create([FromBody] ApiKeyCreateRequestModel request, CancellationToken ct)

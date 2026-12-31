@@ -6,7 +6,7 @@ namespace ApiKeyService.Application.Queries;
 /// Validator for ValidateRequestQuery.
 /// Enforces payload constraints: required fields and maximum Route length to prevent abuse.
 /// </summary>
-public sealed class ValidateRequestQueryValidator : AbstractValidator<ValidateRequestQuery>
+public class ValidateRequestQueryValidator : AbstractValidator<ValidateRequestQuery>
 {
     /// <summary>
     /// Maximum allowed length for the Route property (e.g. path + query).

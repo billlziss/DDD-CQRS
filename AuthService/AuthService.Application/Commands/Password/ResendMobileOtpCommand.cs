@@ -3,11 +3,12 @@ using MediatR;
 
 namespace AuthService.Application.Commands.Password;
 
-public sealed record ResendMobileOtpCommand(
+public record ResendMobileOtpCommand(
     int UserId,
     string MobilePhone,
     string? UserIp,
-    string? UserAgent) : IRequest<PasswordResponse>;
+    string? UserAgent,
+    int? SignedInUserId = null) : IRequest<PasswordResponse>;
 
 
 

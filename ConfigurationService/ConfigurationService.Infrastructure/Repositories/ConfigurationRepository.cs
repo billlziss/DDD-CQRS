@@ -138,6 +138,14 @@ public class ConfigurationRepository : IConfigurationRepository
         return configuration;
     }
 
+    public async Task SaveActiveDateAsync(Configuration configuration, CancellationToken ct = default)
+    {
+        var entry = _context.Attach(configuration);
+        entry.Property(c => c.ActiveDate).IsModified = true;
+        entry.Property(c => c.UpdatedAt).IsModified = true;
+        await _context.SaveChangesAsync(ct);
+    }
+
     public async Task UpdateAsync(Configuration configuration, CancellationToken ct = default)
     {
         // All read methods use AsNoTracking(), so entities arriving here are detached.

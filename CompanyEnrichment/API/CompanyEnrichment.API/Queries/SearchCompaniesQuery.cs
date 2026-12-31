@@ -5,7 +5,7 @@ using MediatR;
 
 namespace CompanyEnrichment.API.Queries;
 
-public sealed record SearchCompaniesQuery(
+public record SearchCompaniesQuery(
     string? SearchTerm,
     string? Industry,
     EnrichmentStatus? Status,

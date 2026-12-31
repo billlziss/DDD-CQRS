@@ -9,18 +9,15 @@ namespace AuthService.Application.Commands.Password.Handlers;
 public class VerifyOneTimePasswordCommandHandler : IRequestHandler<VerifyOneTimePasswordCommand, PasswordResponse>
 {
     private readonly IUserRepository _userRepository;
-    private readonly IUserVerificationRepository _userVerificationRepository;
     private readonly IPasswordResetRepository _passwordResetRepository;
     private readonly ILogger<VerifyOneTimePasswordCommandHandler> _logger;
 
     public VerifyOneTimePasswordCommandHandler(
         IUserRepository userRepository,
-        IUserVerificationRepository userVerificationRepository,
         IPasswordResetRepository passwordResetRepository,
         ILogger<VerifyOneTimePasswordCommandHandler> logger)
     {
         _userRepository = userRepository;
-        _userVerificationRepository = userVerificationRepository;
         _passwordResetRepository = passwordResetRepository;
         _logger = logger;
     }
@@ -40,7 +37,7 @@ public class VerifyOneTimePasswordCommandHandler : IRequestHandler<VerifyOneTime
         }
 
         var now = DateTime.UtcNow;
-        var validUntil = passwordReset.OneTimePasswordExpiryDate.AddMinutes(30);
+        var validUntil = passwordReset.OneTimePasswordExpiryDate.Add(PasswordResetRules.Lifetime);
         if (now > validUntil)
         {
             passwordReset.Attempt = 0;
@@ -49,25 +46,20 @@ public class VerifyOneTimePasswordCommandHandler : IRequestHandler<VerifyOneTime
             await _passwordResetRepository.UpsertAsync(passwordReset, ct);
         }
 
-        if (!string.Equals(passwordReset.OneTimePassword, request.OneTimePassword, StringComparison.Ordinal))
+        if (passwordReset.Attempt >= PasswordResetRules.MaxAttempts)
+        {
+            return Locked();
+        }
+
+        if (!PasswordResetRules.Matches(passwordReset.OneTimePassword, request.OneTimePassword))
         {
             passwordReset.Attempt += 1;
             passwordReset.UpdatedDate = now;
             await _passwordResetRepository.UpsertAsync(passwordReset, ct);
 
-            var verification = await _userVerificationRepository.GetByUserIdAsync(request.UserId, ct);
-            var verifiedUser = verification?.IsEmailVerified ?? false;
-            if (!verifiedUser && passwordReset.Attempt >= 3)
+            if (passwordReset.Attempt >= PasswordResetRules.MaxAttempts)
             {
-                return new PasswordResponse
-                {
-                    Status = "failed",
-                    Message = "Your account has been temporarily locked, please try again after 30 minutes.",
-                    HttpStatusCode = 404,
-                    Errors = Array.Empty<string>(),
-                    Data = Array.Empty<string>(),
-                    RemoveResend = true
-                };
+                return Locked();
             }
 
             return new PasswordResponse
@@ -94,14 +86,28 @@ public class VerifyOneTimePasswordCommandHandler : IRequestHandler<VerifyOneTime
             };
         }
 
+        // reset-password requires this token, which proves that the caller knew the one-time password
+        passwordReset.Token = PasswordResetRules.NewResetToken();
+        passwordReset.Attempt = 0;
+        passwordReset.UpdatedDate = now;
+        await _passwordResetRepository.UpsertAsync(passwordReset, ct);
+
         return new PasswordResponse
         {
             Status = "success",
             Message = "Authentication successfully",
             Errors = Array.Empty<string>(),
-            Data = new { Id = user.Id }
+            Data = new { Id = user.Id, reset_token = passwordReset.Token }
         };
     }
+
+    private static PasswordResponse Locked() => new()
+    {
+        Status = "failed",
+        Message = "Your account has been temporarily locked, please try again after 30 minutes.",
+        HttpStatusCode = 404,
+        RemoveResend = true
+    };
 }
 
 

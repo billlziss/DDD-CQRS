@@ -1,21 +1,22 @@
 namespace AuthService.Application.Models.Password;
 
-public sealed record ForgotPasswordRequestModel(string email);
+public record ForgotPasswordRequestModel(string email);
 
-public sealed record VerifyOneTimePasswordRequestModel(
+public record VerifyOneTimePasswordRequestModel(
     int user_id,
     string onetime_password);
 
-public sealed record ResendOneTimePasswordRequestModel(int user_id);
+public record ResendOneTimePasswordRequestModel(int user_id);
 
-public sealed record ResetPasswordRequestModel(
+public record ResetPasswordRequestModel(
     int user_id,
     string password,
     string reenter_password,
+    string reset_token,
     string? user_ip = null,
     string? user_agent = null);
 
-public sealed record ChangePasswordRequestModel(
+public record ChangePasswordRequestModel(
     string current_password,
     string new_password,
     string reenter_password);

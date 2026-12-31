@@ -21,7 +21,7 @@ namespace ApiKeyService.Domain.Entities;
 /// - ApiKeyCreatedEvent - Raised when API key is created
 /// - ApiKeyRevokedEvent - Raised when API key is revoked
 /// </summary>
-public sealed class ApiKey : AggregateRoot<ApiKeyId>, IAuditable
+public class ApiKey : AggregateRoot<ApiKeyId>, IAuditable
 {
     /// <summary>
     /// ID of the user who owns this API key.

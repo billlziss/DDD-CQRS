@@ -70,10 +70,11 @@ Content-Type: application/json
   "password": "SecurePassword123!",
   "fingerprint": "device-fingerprint-hash",
   "apiContext": "parent",
-  "configurationId": 1,
-  "isSocialLogin": false
+  "configurationId": 1
 }
 ```
+
+The password is always checked.  Sending `"isSocialLogin": true` returns 400, because the service cannot check a social provider's token yet.
 
 ---
 
@@ -169,86 +170,26 @@ site_url: https://example.com
 
 ### 2.2 Get Configuration by ID
 
-Get configuration by ID.
+Get configuration by ID.  The tenant headers are required and must be valid, or the answer is 401.  A tenant gets its own full details, but only `configurationId`, `siteName` and `siteUrl` of another tenant.
 
 **Postman Example**:
 ```
 GET {{baseUrl}}/api/v1/configuration/1
+X-Activation-Key: {{activationKey}}
+X-Site-URL: {{siteUrl}}
 ```
 
 ---
 
-### 2.3 Validate Tenant
+### 2.3 Validate, Activate, Add Page and Check Key
 
-Validate tenant credentials (activation key + site URL). Returns true if valid, false otherwise.
+ConfigurationService serves these.  See [CONFIGURATION_SERVICE_TESTING.md](../testing/CONFIGURATION_SERVICE_TESTING.md).
 
-**Postman Example**:
-```
-POST {{baseUrl}}/api/v1/configuration/validate
-Content-Type: application/json
-
-{
-  "activationKey": "ABC123XYZ456",
-  "siteUrl": "https://example.com"
-}
-```
-
----
-
-### 2.4 Activate Configuration
-
-Activate a configuration by updating its ActiveDate. Corresponds to the active_plugin endpoint from datum_child_api.
-
-**Postman Example**:
-```
-POST {{baseUrl}}/api/v1/activate
-Content-Type: application/json
-site_url: https://example.com
-
-{
-  "activationKey": "ABC123XYZ456",
-  "siteUrl": "https://example.com"
-}
-```
-
----
-
-### 2.5 Add Page
-
-Add page to plugin (updates ActiveDate). Corresponds to datum_child_api: POST /v1/add_page.
-
-**Postman Example**:
-```
-POST {{baseUrl}}/api/v1/add_page
-Content-Type: application/json
-
-{
-  "activationKey": "ABC123XYZ456",
-  "siteUrl": "https://example.com"
-}
-```
-
----
-
-### 2.6 Check Activation Key
-
-Check if an activation key is valid. Corresponds to the check-plugin-key endpoint from datum_child_api. Validates by activation key + site URL if both are provided, otherwise by activation key only.
-
-**Postman Example**:
-```
-GET {{baseUrl}}/api/v1/check-key?activation_key=ABC123XYZ456&site_url=https://example.com
-```
-
----
-
-### 2.7 Configuration Health Check
-
-Health check endpoint for configuration service.
-
-**Postman Example**:
-```
-GET {{baseUrl}}/api/v1/configuration/health
-```
+| Old endpoint | ConfigurationService endpoint |
+|---|---|
+| `POST /v1/active_plugin` | `POST /api/v1/configurations/activation` |
+| `POST /v1/add_page` | `POST /api/v1/pages` |
+| `check-plugin-key` | `GET /api/v1/configurations/check-key` |
 
 ---
 
@@ -305,7 +246,7 @@ Content-Type: application/json
 
 ### 3.4 Reset Password
 
-Reset password with new value.
+Reset password with new value.  `reset_token` is required.  It is in the `data` that Verify One-Time Password returns, works once, and is valid for 30 minutes after the one-time password was sent.
 
 **Postman Example**:
 ```
@@ -316,6 +257,7 @@ Content-Type: application/json
   "user_id": 123,
   "password": "NewSecurePassword123!",
   "reenter_password": "NewSecurePassword123!",
+  "reset_token": "{{resetToken}}",
   "user_ip": "192.168.1.1",
   "user_agent": "Mozilla/5.0..."
 }
@@ -348,6 +290,8 @@ Authorization: Bearer {{jwtToken}}
 
 Resend mobile OTP for verification.
 
+Without a sign-in, the code goes only to the mobile number already on file for the user.  To set the first number or change it, send the user's own `Authorization: Bearer <jwt-token>`; otherwise the response is 403.  A newly registered user signs in with their password first.
+
 **Postman Example**:
 ```
 POST {{baseUrl}}/api/v1/resend-mobile-otp
@@ -365,7 +309,9 @@ Content-Type: application/json
 
 ### 4.2 Verify Mobile OTP
 
-Verify mobile OTP code.
+Verify mobile OTP code.  A code works once, for 2 minutes.  Three wrong guesses lock the user's codes for an hour.
+
+`data.user` holds only `Id`, `Email`, `FirstName` and `LastName`.
 
 **Postman Example**:
 ```
@@ -405,7 +351,7 @@ Content-Type: application/json
 
 ### 4.4 Verify Email OTP
 
-Verify email OTP code.
+Verify email OTP code.  `email` must be the user's own address, otherwise the response is 422.  The same applies to 4.3.
 
 **Postman Example**:
 ```
@@ -493,6 +439,8 @@ if (!pm.environment.get("jwtToken")) {
 ---
 
 ## Error Responses
+
+Every error body also includes a `correlationId`.  See [Response Format](./README.md#response-format) for the current error format and status codes.
 
 All endpoints may return these error responses:
 

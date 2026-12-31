@@ -1,5 +1,7 @@
+using System.Security.Claims;
 using AuthService.Application.Commands;
 using AuthService.Application.Commands.Password;
+using AuthService.Application.Constants;
 using AuthService.Application.Models;
 using AuthService.Application.Models.Auth;
 using AuthService.Application.Models.Password;
@@ -187,6 +189,12 @@ public class AuthController : DatumControllerBase
         return Ok(new { status = "healthy", timestamp = DateTime.UtcNow });
     }
 
+    private int? SignedInUserId()
+    {
+        var claim = User.FindFirst(AuthConstants.IdClaimName) ?? User.FindFirst(ClaimTypes.NameIdentifier);
+        return int.TryParse(claim?.Value, out var id) ? id : null;
+    }
+
     #region Password & OTP Management (datum_child_api compatibility)
 
     /// <summary>
@@ -200,7 +208,8 @@ public class AuthController : DatumControllerBase
             request.user_id,
             request.mobile_phone,
             request.user_ip,
-            request.user_agent), ct);
+            request.user_agent,
+            SignedInUserId()), ct);
 
         return StatusCode(result.HttpStatusCode, result);
     }
@@ -299,6 +308,7 @@ public class AuthController : DatumControllerBase
             request.user_id,
             request.password,
             request.reenter_password,
+            request.reset_token,
             request.user_ip,
             request.user_agent), ct);
 

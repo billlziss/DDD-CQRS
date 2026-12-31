@@ -7,7 +7,7 @@ using MediatR;
 
 namespace ApiKeyService.Application.Queries.Handlers;
 
-public sealed class GetScopeResourcesQueryHandler : IRequestHandler<GetScopeResourcesQuery, Result<List<ScopeResourceResponseModel>>>
+public class GetScopeResourcesQueryHandler : IRequestHandler<GetScopeResourcesQuery, Result<List<ScopeResourceResponseModel>>>
 {
     private readonly IScopeResourceRepository _repository;
 

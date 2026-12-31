@@ -6,7 +6,7 @@ namespace ApiKeyService.Domain.ValueObjects;
 /// <summary>
 /// Strongly-typed identifier for endpoint scope mappings.
 /// </summary>
-public sealed record EndpointMappingId : StronglyTypedIntId
+public record EndpointMappingId : StronglyTypedIntId
 {
     private EndpointMappingId(int value) : base(value)
     {

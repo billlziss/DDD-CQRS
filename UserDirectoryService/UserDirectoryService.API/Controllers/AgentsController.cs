@@ -1,6 +1,7 @@
 using Datum.Shared.Api;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using UserDirectoryService.API.Authorization;
 using UserDirectoryService.Application.Interfaces;
 using UserDirectoryService.Application.Models;
 using ErrorResponse = UserDirectoryService.Application.Models.ErrorResponse;
@@ -9,11 +10,12 @@ namespace UserDirectoryService.API.Controllers;
 
 /// <summary>
 /// Controller for agent directory queries.
-/// All endpoints are anonymous — this service is for internal microservice use only.
+/// For internal microservice use: callers need an API key with read:users, or an admin sign-in.
+/// Contact details are left out unless the caller may see them (see ContactDetails).
 /// </summary>
 [ApiController]
 [Route("api/v1/agents")]
-[AllowAnonymous]
+[Authorize(Policy = DirectoryPolicies.Read)]
 public class AgentsController : DatumControllerBase
 {
     private readonly IAgentQueryRepository _repository;
@@ -39,7 +41,7 @@ public class AgentsController : DatumControllerBase
             return BadRequest(new ErrorResponse("configurationId is required"));
 
         var result = await _repository.GetByConfigurationIdAsync(configurationId, orderByTitle, orderAZRetail, ct);
-        return Ok(result);
+        return Ok(result.Select(a => a.VisibleTo(User)));
     }
 
     /// <summary>
@@ -57,7 +59,11 @@ public class AgentsController : DatumControllerBase
             return BadRequest(new ErrorResponse("configurationId is required"));
 
         var (agents, superAdmin) = await _repository.GetByChildSiteAsync(configurationId, userTypeId, limit, rikiSuperAdmin, ct);
-        return Ok(new GetAgentsByChildSiteResponse { Agents = agents, SuperAdmin = superAdmin });
+        return Ok(new GetAgentsByChildSiteResponse
+        {
+            Agents = agents.Select(a => a.VisibleTo(User)),
+            SuperAdmin = superAdmin?.VisibleTo(User)
+        });
     }
 
     /// <summary>
@@ -76,7 +82,7 @@ public class AgentsController : DatumControllerBase
         if (result == null)
             return NotFound(new ErrorResponse("Agent not found"));
 
-        return Ok(result);
+        return Ok(result.VisibleTo(User));
     }
 
     /// <summary>
@@ -91,7 +97,7 @@ public class AgentsController : DatumControllerBase
             return Ok(Enumerable.Empty<object>());
 
         var result = await _repository.GetByIdsAsync(request.UserIds, ct);
-        return Ok(result);
+        return Ok(result.Select(a => a.VisibleTo(User)));
     }
 
     /// <summary>
