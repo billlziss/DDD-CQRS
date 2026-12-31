@@ -154,4 +154,39 @@ public static class AuthenticationServiceCollectionExtensions
         services.AddDatumAuthorization(configuration);
         return services;
     }
+
+    /// <summary>
+    /// Adds sign-in and API key authentication plus the given named policies, for use with
+    /// <c>[Authorize(Policy = "...")]</c>. Fails at startup when no service that can check callers is configured.
+    /// </summary>
+    public static IServiceCollection AddDatumAccessPolicies(
+        this IServiceCollection services,
+        IConfiguration configuration,
+        params DatumAccessPolicy[] policies)
+    {
+        var schemes = new List<string>();
+        if (!string.IsNullOrEmpty(configuration["Microservices:ApiKeyService:BaseUrl"] ?? configuration["ApiKeyService:BaseUrl"]))
+            schemes.Add(ApiKeyAuthenticationOptions.DefaultScheme);
+        if (!string.IsNullOrEmpty(configuration["Microservices:AuthService:BaseUrl"] ?? configuration["AuthService:BaseUrl"]))
+            schemes.Add(JwtBearerAuthenticationOptions.DefaultScheme);
+
+        if (schemes.Count == 0)
+            throw new InvalidOperationException(
+                "No service is configured to check callers. " +
+                "Set 'Microservices:AuthService:BaseUrl', 'Microservices:ApiKeyService:BaseUrl' or both.");
+
+        services.AddDatumAuthenticationAndAuthorization(configuration);
+        services.AddAuthorization(options =>
+        {
+            foreach (var policy in policies)
+            {
+                options.AddPolicy(policy.Name, builder => builder
+                    .AddAuthenticationSchemes(schemes.ToArray())
+                    .RequireAuthenticatedUser()
+                    .RequireAssertion(context => policy.IsSatisfiedBy(context.User)));
+            }
+        });
+
+        return services;
+    }
 }
