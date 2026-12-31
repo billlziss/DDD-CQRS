@@ -1,7 +1,8 @@
 using AuthService.API.Middleware;
 using AuthService.Infrastructure.Context;
 using AuthService.Domain.Exceptions;
-using Datum.Shared.Api.CorrelationId;
+using ZissCorp.Shared.Gateway.CorrelationId;
+using ZissCorp.Shared.Gateway.Cors;
 using Datum.Shared.Api.Errors;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.EntityFrameworkCore;
@@ -57,7 +58,7 @@ public static class WebApplicationExtensions
         }
 
         // app.UseHttpsRedirection();
-        app.UseCors("AllowDatumApis");
+        app.UseGatewayCors();
         app.UseValidationExceptionHandler();
         app.UseAuthentication();
         app.UseAuthorization();

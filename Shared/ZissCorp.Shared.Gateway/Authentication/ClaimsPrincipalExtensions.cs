@@ -1,6 +1,6 @@
 using System.Security.Claims;
 
-namespace Datum.Shared.Api.Authentication;
+namespace ZissCorp.Shared.Gateway.Authentication;
 
 public static class ClaimsPrincipalExtensions
 {

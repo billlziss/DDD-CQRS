@@ -1,4 +1,4 @@
-namespace Datum.Shared.Api.Configuration;
+namespace ZissCorp.Shared.Gateway.Configuration;
 
 /// <summary>
 /// Configuration for microservice base URLs.

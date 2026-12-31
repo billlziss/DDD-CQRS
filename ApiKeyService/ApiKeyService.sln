@@ -21,6 +21,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.Application", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.Api", "..\Shared\Datum.Shared.Api\Datum.Shared.Api.csproj", "{BA8FAF2D-2800-494A-96EB-D43A7ABF0C17}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZissCorp.Shared.Gateway", "..\Shared\ZissCorp.Shared.Gateway\ZissCorp.Shared.Gateway.csproj", "{EFD68168-CF86-5247-A0A5-52CB974E7067}"
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.Infrastructure", "..\Shared\Datum.Shared.Infrastructure\Datum.Shared.Infrastructure.csproj", "{1EA6A2C6-515E-45D1-BB5E-DE9A19969F6C}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.Caching", "..\Shared\Datum.Shared.Caching\Datum.Shared.Caching.csproj", "{1C4747C4-A6CC-4AA2-8354-E22E699114B8}"
@@ -148,6 +150,18 @@ Global
 		{BA8FAF2D-2800-494A-96EB-D43A7ABF0C17}.Release|x64.Build.0 = Release|Any CPU
 		{BA8FAF2D-2800-494A-96EB-D43A7ABF0C17}.Release|x86.ActiveCfg = Release|Any CPU
 		{BA8FAF2D-2800-494A-96EB-D43A7ABF0C17}.Release|x86.Build.0 = Release|Any CPU
+		{EFD68168-CF86-5247-A0A5-52CB974E7067}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EFD68168-CF86-5247-A0A5-52CB974E7067}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EFD68168-CF86-5247-A0A5-52CB974E7067}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{EFD68168-CF86-5247-A0A5-52CB974E7067}.Debug|x64.Build.0 = Debug|Any CPU
+		{EFD68168-CF86-5247-A0A5-52CB974E7067}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{EFD68168-CF86-5247-A0A5-52CB974E7067}.Debug|x86.Build.0 = Debug|Any CPU
+		{EFD68168-CF86-5247-A0A5-52CB974E7067}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EFD68168-CF86-5247-A0A5-52CB974E7067}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EFD68168-CF86-5247-A0A5-52CB974E7067}.Release|x64.ActiveCfg = Release|Any CPU
+		{EFD68168-CF86-5247-A0A5-52CB974E7067}.Release|x64.Build.0 = Release|Any CPU
+		{EFD68168-CF86-5247-A0A5-52CB974E7067}.Release|x86.ActiveCfg = Release|Any CPU
+		{EFD68168-CF86-5247-A0A5-52CB974E7067}.Release|x86.Build.0 = Release|Any CPU
 		{1EA6A2C6-515E-45D1-BB5E-DE9A19969F6C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{1EA6A2C6-515E-45D1-BB5E-DE9A19969F6C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{1EA6A2C6-515E-45D1-BB5E-DE9A19969F6C}.Debug|x64.ActiveCfg = Debug|Any CPU

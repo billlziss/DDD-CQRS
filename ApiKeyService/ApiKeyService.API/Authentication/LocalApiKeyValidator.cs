@@ -1,6 +1,6 @@
 using ApiKeyService.Application.Queries;
-using Datum.Shared.Api.Authentication;
 using ApiKeyService.Application.Queries.Handlers;
+using ZissCorp.Shared.Gateway.Authentication;
 
 namespace ApiKeyService.API.Authentication;
 

@@ -9,10 +9,15 @@ Shared libraries for Datum microservices, published as NuGet packages to Azure A
 | **Datum.Shared.Domain** | DDD building blocks (domain events, aggregate roots, unit of work) |
 | **Datum.Shared.Application** | Application layer (pagination, domain event notifications). Depends on Domain. |
 | **Datum.Shared.Infrastructure** | Infrastructure (e.g. domain event dispatcher). Depends on Application, Domain. |
-| **Datum.Shared.Api** | API infrastructure (Result pattern, base controller) |
+| **ZissCorp.Shared.Gateway** | CORS, correlation IDs, and sign-in and API key checks |
+| **Datum.Shared.Api** | API infrastructure (Result pattern, base controller). Depends on ZissCorp.Shared.Gateway. |
 | **Datum.Shared.Behaviors** | MediatR pipeline behaviors (validation, logging) |
 | **Datum.Shared.KeyVault** | Azure Key Vault configuration extensions |
 | **Datum.Shared.Caching** | Caching abstraction and IMemoryCache |
+
+### Turning CORS off behind Azure API Management
+
+Set `Cors:Enabled` to `false` (as an environment variable, `Cors__Enabled=false`) once API Management answers CORS. It is on by default. The sign-in and API key checks have no such setting, so a request that reaches a service directly is still checked.
 
 ---
 
@@ -94,6 +99,7 @@ dotnet restore Datum.Shared.sln
 dotnet pack Datum.Shared.Infrastructure/Datum.Shared.Infrastructure.csproj -c Release -p:PackageVersion=$V -o nupkgs
 dotnet nuget push nupkgs/Datum.Shared.Infrastructure.*.nupkg --source DatumFeed --api-key az --skip-duplicate
 
+dotnet pack ZissCorp.Shared.Gateway/ZissCorp.Shared.Gateway.csproj -c Release -p:PackageVersion=$V -o nupkgs
 dotnet pack Datum.Shared.Api/Datum.Shared.Api.csproj -c Release -p:PackageVersion=$V -o nupkgs
 dotnet pack Datum.Shared.Behaviors/Datum.Shared.Behaviors.csproj -c Release -p:PackageVersion=$V -o nupkgs
 dotnet pack Datum.Shared.KeyVault/Datum.Shared.KeyVault.csproj -c Release -p:PackageVersion=$V -o nupkgs

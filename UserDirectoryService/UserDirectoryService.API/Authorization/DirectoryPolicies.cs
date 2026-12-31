@@ -1,4 +1,4 @@
-using Datum.Shared.Api.Authentication;
+using ZissCorp.Shared.Gateway.Authentication;
 
 namespace UserDirectoryService.API.Authorization;
 

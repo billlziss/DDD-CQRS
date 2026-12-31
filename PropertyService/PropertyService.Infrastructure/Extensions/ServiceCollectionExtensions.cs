@@ -106,13 +106,13 @@ public static class ServiceCollectionExtensions
                 "AuthService base URL is not configured. " +
                 "Please set 'Microservices:AuthService:BaseUrl' in configuration or Azure Key Vault.");
 
-        services.AddTransient<PropertyService.Infrastructure.Http.CorrelationIdDelegatingHandler>();
+        services.AddTransient<ZissCorp.Shared.Gateway.CorrelationId.CorrelationIdDelegatingHandler>();
         services.AddHttpClient<PropertyService.Domain.Services.IUserInfoService, PropertyService.Infrastructure.Services.AuthServiceUserInfoService>(client =>
         {
             client.BaseAddress = new Uri(authServiceBaseUrl.TrimEnd('/') + "/");
             client.Timeout = TimeSpan.FromSeconds(30);
         })
-        .AddHttpMessageHandler<PropertyService.Infrastructure.Http.CorrelationIdDelegatingHandler>()
+        .AddHttpMessageHandler<ZissCorp.Shared.Gateway.CorrelationId.CorrelationIdDelegatingHandler>()
         .AddHttpMessageHandler(() => new PropertyService.Infrastructure.Http.UserDirectoryHandler(
             configuration["Microservices:UserDirectoryService:BaseUrl"],
             configuration["Microservices:UserDirectoryService:ApiKey"]))
