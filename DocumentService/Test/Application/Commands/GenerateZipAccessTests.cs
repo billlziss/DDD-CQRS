@@ -100,5 +100,5 @@ public class GenerateZipAccessTests
         new GenerateZipWithDocumentsCommandHandler(
                 _files.Object, _directories.Object, _omAccess.Object, _relationships.Object, _blobs.Object,
                 new ConfigurationBuilder().Build(), NullLogger<GenerateZipWithDocumentsCommandHandler>.Instance)
-            .Handle(new GenerateZipWithDocumentsCommand { UserId = UserId, PropertyUrlSlug = slug, FilePaths = paths.ToList() }, CancellationToken.None);
+            .HandleAsync(new GenerateZipWithDocumentsCommand { UserId = UserId, PropertyUrlSlug = slug, FilePaths = paths.ToList() }, CancellationToken.None);
 }

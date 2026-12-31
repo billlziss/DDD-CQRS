@@ -1,6 +1,5 @@
 using Datum.Shared.Api;
 using DocumentService.Application.Commands.Maintenance;
-using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,12 +13,14 @@ namespace DocumentService.API.Controllers;
 [Route("api/v1/maintenance")]
 public class MaintenanceController : DatumControllerBase
 {
-    private readonly IMediator _mediator;
+    private readonly CleanupTempFilesCommandHandler _cleanupTempFiles;
     private readonly ILogger<MaintenanceController> _logger;
 
-    public MaintenanceController(IMediator mediator, ILogger<MaintenanceController> logger)
+    public MaintenanceController(
+        CleanupTempFilesCommandHandler cleanupTempFiles,
+        ILogger<MaintenanceController> logger)
     {
-        _mediator = mediator;
+        _cleanupTempFiles = cleanupTempFiles;
         _logger = logger;
     }
 
@@ -35,7 +36,7 @@ public class MaintenanceController : DatumControllerBase
         _logger.LogInformation("Temp file cleanup requested");
 
         var command = new CleanupTempFilesCommand();
-        var result = await _mediator.Send(command, ct);
+        var result = await _cleanupTempFiles.HandleAsync(command, ct);
 
         return ToApiResponse(result);
     }

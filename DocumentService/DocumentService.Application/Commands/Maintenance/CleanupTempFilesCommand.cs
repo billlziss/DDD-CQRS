@@ -1,6 +1,5 @@
 using Datum.Shared.Api;
 using DocumentService.Domain.Services;
-using MediatR;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 
@@ -10,7 +9,7 @@ namespace DocumentService.Application.Commands.Maintenance;
 /// Command to clean up expired temporary files from blob storage and local disk.
 /// Migrated from datum_child_api CronController::index() (GET /v1/remove-temp-folder).
 /// </summary>
-public class CleanupTempFilesCommand : IRequest<Result<CleanupTempFilesResponse>>
+public class CleanupTempFilesCommand
 {
 }
 
@@ -21,7 +20,7 @@ public class CleanupTempFilesResponse
     public List<string> Errors { get; set; } = new();
 }
 
-public class CleanupTempFilesCommandHandler : IRequestHandler<CleanupTempFilesCommand, Result<CleanupTempFilesResponse>>
+public class CleanupTempFilesCommandHandler
 {
     private readonly IBlobStorageService _blobStorageService;
     private readonly ILocalFileCleanupService _localFileCleanupService;
@@ -40,7 +39,7 @@ public class CleanupTempFilesCommandHandler : IRequestHandler<CleanupTempFilesCo
         _logger = logger;
     }
 
-    public async Task<Result<CleanupTempFilesResponse>> Handle(CleanupTempFilesCommand request, CancellationToken ct)
+    public virtual async Task<Result<CleanupTempFilesResponse>> HandleAsync(CleanupTempFilesCommand request, CancellationToken ct)
     {
         var response = new CleanupTempFilesResponse();
 

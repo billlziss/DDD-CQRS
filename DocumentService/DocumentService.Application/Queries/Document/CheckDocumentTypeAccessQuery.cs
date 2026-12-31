@@ -1,6 +1,5 @@
 using Datum.Shared.Api;
 using DocumentService.Domain.Interfaces;
-using MediatR;
 
 namespace DocumentService.Application.Queries.Document;
 
@@ -8,7 +7,7 @@ namespace DocumentService.Application.Queries.Document;
 /// Checks whether a user may open a property's Offering Memorandum or Due Diligence documents.
 /// datum_child_api: POST /v1/check-sequrity-role-access
 /// </summary>
-public class CheckDocumentTypeAccessQuery : IRequest<Result<bool>>
+public class CheckDocumentTypeAccessQuery
 {
     public const string OfferingMemorandum = "Offering Memorandum";
     public const string DueDiligence = "Due Diligence";
@@ -18,7 +17,7 @@ public class CheckDocumentTypeAccessQuery : IRequest<Result<bool>>
     public string Type { get; set; } = string.Empty;
 }
 
-public class CheckDocumentTypeAccessQueryHandler : IRequestHandler<CheckDocumentTypeAccessQuery, Result<bool>>
+public class CheckDocumentTypeAccessQueryHandler
 {
     private readonly IUserPropertyRelationshipRepository _relationshipRepository;
 
@@ -27,7 +26,7 @@ public class CheckDocumentTypeAccessQueryHandler : IRequestHandler<CheckDocument
         _relationshipRepository = relationshipRepository;
     }
 
-    public async Task<Result<bool>> Handle(CheckDocumentTypeAccessQuery request, CancellationToken ct)
+    public virtual async Task<Result<bool>> HandleAsync(CheckDocumentTypeAccessQuery request, CancellationToken ct)
     {
         if (request.Type is not (CheckDocumentTypeAccessQuery.OfferingMemorandum or CheckDocumentTypeAccessQuery.DueDiligence))
         {

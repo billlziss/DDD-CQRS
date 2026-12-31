@@ -1,7 +1,6 @@
 using Datum.Shared.Api;
 using DocumentService.Domain.Interfaces;
 using FluentValidation;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace DocumentService.Application.Commands.Agreement;
@@ -9,7 +8,7 @@ namespace DocumentService.Application.Commands.Agreement;
 /// <summary>
 /// Command to approve Due Diligence access request.
 /// </summary>
-public class ApproveDDAccessCommand : IRequest<Result<bool>>
+public class ApproveDDAccessCommand
 {
     public int UserId { get; set; }
     public int PropertyId { get; set; }
@@ -26,21 +25,26 @@ public class ApproveDDAccessCommandValidator : AbstractValidator<ApproveDDAccess
     }
 }
 
-public class ApproveDDAccessCommandHandler : IRequestHandler<ApproveDDAccessCommand, Result<bool>>
+public class ApproveDDAccessCommandHandler
 {
+    private readonly IValidator<ApproveDDAccessCommand> _validator;
     private readonly IUserPropertyRelationshipRepository _relationshipRepository;
     private readonly ILogger<ApproveDDAccessCommandHandler> _logger;
 
     public ApproveDDAccessCommandHandler(
+        IValidator<ApproveDDAccessCommand> validator,
         IUserPropertyRelationshipRepository relationshipRepository,
         ILogger<ApproveDDAccessCommandHandler> logger)
     {
+        _validator = validator;
         _relationshipRepository = relationshipRepository;
         _logger = logger;
     }
 
-    public async Task<Result<bool>> Handle(ApproveDDAccessCommand request, CancellationToken ct)
+    public virtual async Task<Result<bool>> HandleAsync(ApproveDDAccessCommand request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         var relationship = await _relationshipRepository.GetByUserAndPropertyAsync(
             request.UserId, request.PropertyId, ct);
 

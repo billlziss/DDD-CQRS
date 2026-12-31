@@ -1,14 +1,13 @@
 using Datum.Shared.Api;
 using DocumentService.Domain.Interfaces;
 using FluentValidation;
-using MediatR;
 
 namespace DocumentService.Application.Queries.Document;
 
 /// <summary>
 /// Query to get document download history.
 /// </summary>
-public class GetDocumentDownloadsQuery : IRequest<Result<PagedResult<DocumentDownloadDto>>>
+public class GetDocumentDownloadsQuery
 {
     public int? PropertyId { get; set; }
     public int? UserId { get; set; }
@@ -58,19 +57,22 @@ public class PagedResult<T>
 }
 
 public class GetDocumentDownloadsQueryHandler
-    : IRequestHandler<GetDocumentDownloadsQuery, Result<PagedResult<DocumentDownloadDto>>>
 {
+    private readonly IValidator<GetDocumentDownloadsQuery> _validator;
     private readonly IDocumentDownloadRepository _downloadRepository;
 
-    public GetDocumentDownloadsQueryHandler(IDocumentDownloadRepository downloadRepository)
+    public GetDocumentDownloadsQueryHandler(IValidator<GetDocumentDownloadsQuery> validator, IDocumentDownloadRepository downloadRepository)
     {
+        _validator = validator;
         _downloadRepository = downloadRepository;
     }
 
-    public async Task<Result<PagedResult<DocumentDownloadDto>>> Handle(
+    public virtual async Task<Result<PagedResult<DocumentDownloadDto>>> HandleAsync(
         GetDocumentDownloadsQuery request,
         CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         var (downloads, totalCount) = await _downloadRepository.GetPagedAsync(
             request.PropertyId,
             request.UserId,

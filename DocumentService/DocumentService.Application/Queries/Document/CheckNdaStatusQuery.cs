@@ -1,14 +1,13 @@
 using Datum.Shared.Api;
 using DocumentService.Domain.Interfaces;
 using FluentValidation;
-using MediatR;
 
 namespace DocumentService.Application.Queries.Document;
 
 /// <summary>
 /// Query to check if a user has signed the NDA for a property.
 /// </summary>
-public class CheckNdaStatusQuery : IRequest<Result<NdaStatusResponse>>
+public class CheckNdaStatusQuery
 {
     public int UserId { get; set; }
     public int PropertyId { get; set; }
@@ -31,21 +30,26 @@ public class NdaStatusResponse
     public string? SignedIpAddress { get; set; }
 }
 
-public class CheckNdaStatusQueryHandler : IRequestHandler<CheckNdaStatusQuery, Result<NdaStatusResponse>>
+public class CheckNdaStatusQueryHandler
 {
+    private readonly IValidator<CheckNdaStatusQuery> _validator;
     private readonly IAgreementRepository _agreementRepository;
     private readonly IUserPropertyRelationshipRepository _relationshipRepository;
 
     public CheckNdaStatusQueryHandler(
+        IValidator<CheckNdaStatusQuery> validator,
         IAgreementRepository agreementRepository,
         IUserPropertyRelationshipRepository relationshipRepository)
     {
+        _validator = validator;
         _agreementRepository = agreementRepository;
         _relationshipRepository = relationshipRepository;
     }
 
-    public async Task<Result<NdaStatusResponse>> Handle(CheckNdaStatusQuery request, CancellationToken ct)
+    public virtual async Task<Result<NdaStatusResponse>> HandleAsync(CheckNdaStatusQuery request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         var agreement = await _agreementRepository.GetByUserAndPropertyAsync(
             request.UserId, request.PropertyId, ct);
 

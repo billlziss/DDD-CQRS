@@ -1,7 +1,6 @@
 using Datum.Shared.Api;
 using DocumentService.Domain.Services;
 using FluentValidation;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace DocumentService.Application.Commands.PdfExtraction;
@@ -10,7 +9,7 @@ namespace DocumentService.Application.Commands.PdfExtraction;
 /// Command to extract property data from a PDF using AI.
 /// Corresponds to PdfAiScrapController.store2 from datum_child_api.
 /// </summary>
-public class ExtractPropertyDataCommand : IRequest<Result<PropertyExtractedData>>
+public class ExtractPropertyDataCommand
 {
     public Stream PdfStream { get; set; } = Stream.Null;
     public string FileName { get; set; } = string.Empty;
@@ -25,21 +24,26 @@ public class ExtractPropertyDataCommandValidator : AbstractValidator<ExtractProp
     }
 }
 
-public class ExtractPropertyDataCommandHandler : IRequestHandler<ExtractPropertyDataCommand, Result<PropertyExtractedData>>
+public class ExtractPropertyDataCommandHandler
 {
+    private readonly IValidator<ExtractPropertyDataCommand> _validator;
     private readonly IPdfAiExtractionService _extractionService;
     private readonly ILogger<ExtractPropertyDataCommandHandler> _logger;
 
     public ExtractPropertyDataCommandHandler(
+        IValidator<ExtractPropertyDataCommand> validator,
         IPdfAiExtractionService extractionService,
         ILogger<ExtractPropertyDataCommandHandler> logger)
     {
+        _validator = validator;
         _extractionService = extractionService;
         _logger = logger;
     }
 
-    public async Task<Result<PropertyExtractedData>> Handle(ExtractPropertyDataCommand request, CancellationToken ct)
+    public virtual async Task<Result<PropertyExtractedData>> HandleAsync(ExtractPropertyDataCommand request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         _logger.LogInformation("Extracting property data from PDF: {FileName}", request.FileName);
 
         var result = await _extractionService.ExtractPropertyDataAsync(request.PdfStream, ct);

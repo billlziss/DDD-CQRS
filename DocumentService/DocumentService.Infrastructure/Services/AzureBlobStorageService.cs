@@ -14,12 +14,19 @@ namespace DocumentService.Infrastructure.Services;
 /// </summary>
 public class AzureBlobStorageService : IBlobStorageService
 {
-    private readonly BlobServiceClient _blobServiceClient;
+    private readonly Lazy<BlobServiceClient> _blobServiceClient;
     private readonly ILogger<AzureBlobStorageService> _logger;
 
     public AzureBlobStorageService(
         IConfiguration configuration,
         ILogger<AzureBlobStorageService> logger)
+    {
+        // Created on first use, so that endpoints that don't touch blobs work without Azure Storage
+        _blobServiceClient = new Lazy<BlobServiceClient>(() => CreateClient(configuration));
+        _logger = logger;
+    }
+
+    private static BlobServiceClient CreateClient(IConfiguration configuration)
     {
         var connectionString = configuration["AzureStorage:ConnectionString"]
             ?? configuration.GetConnectionString("AzureStorage");
@@ -29,8 +36,7 @@ public class AzureBlobStorageService : IBlobStorageService
             throw new InvalidOperationException("Azure Storage connection string is not configured");
         }
 
-        _blobServiceClient = new BlobServiceClient(connectionString);
-        _logger = logger;
+        return new BlobServiceClient(connectionString);
     }
 
     public async Task<string> UploadAsync(
@@ -42,7 +48,7 @@ public class AzureBlobStorageService : IBlobStorageService
     {
         try
         {
-            var containerClient = _blobServiceClient.GetBlobContainerClient(containerName);
+            var containerClient = _blobServiceClient.Value.GetBlobContainerClient(containerName);
             await containerClient.CreateIfNotExistsAsync(cancellationToken: ct);
 
             var blobClient = containerClient.GetBlobClient(blobPath);
@@ -65,7 +71,7 @@ public class AzureBlobStorageService : IBlobStorageService
     {
         try
         {
-            var containerClient = _blobServiceClient.GetBlobContainerClient(containerName);
+            var containerClient = _blobServiceClient.Value.GetBlobContainerClient(containerName);
             var blobClient = containerClient.GetBlobClient(blobPath);
 
             if (!await blobClient.ExistsAsync(ct))
@@ -92,7 +98,7 @@ public class AzureBlobStorageService : IBlobStorageService
     {
         try
         {
-            var containerClient = _blobServiceClient.GetBlobContainerClient(containerName);
+            var containerClient = _blobServiceClient.Value.GetBlobContainerClient(containerName);
             var blobClient = containerClient.GetBlobClient(blobPath);
 
             if (!await blobClient.ExistsAsync(ct))
@@ -127,7 +133,7 @@ public class AzureBlobStorageService : IBlobStorageService
     {
         try
         {
-            var containerClient = _blobServiceClient.GetBlobContainerClient(containerName);
+            var containerClient = _blobServiceClient.Value.GetBlobContainerClient(containerName);
             var blobClient = containerClient.GetBlobClient(blobPath);
 
             var response = await blobClient.DeleteIfExistsAsync(cancellationToken: ct);
@@ -149,7 +155,7 @@ public class AzureBlobStorageService : IBlobStorageService
     {
         try
         {
-            var containerClient = _blobServiceClient.GetBlobContainerClient(containerName);
+            var containerClient = _blobServiceClient.Value.GetBlobContainerClient(containerName);
             var blobClient = containerClient.GetBlobClient(blobPath);
             return await blobClient.ExistsAsync(ct);
         }
@@ -167,7 +173,7 @@ public class AzureBlobStorageService : IBlobStorageService
     {
         try
         {
-            var containerClient = _blobServiceClient.GetBlobContainerClient(containerName);
+            var containerClient = _blobServiceClient.Value.GetBlobContainerClient(containerName);
             var blobs = new List<DomainBlobInfo>();
 
             await foreach (var blobItem in containerClient.GetBlobsAsync(prefix: prefix, cancellationToken: ct))

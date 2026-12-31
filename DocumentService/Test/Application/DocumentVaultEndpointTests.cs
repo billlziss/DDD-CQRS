@@ -77,9 +77,9 @@ public class DocumentVaultEndpointTests
 
     private Task<Result<bool>> CheckAsync(string type) =>
         new CheckDocumentTypeAccessQueryHandler(_relationships.Object)
-            .Handle(new CheckDocumentTypeAccessQuery { UserId = 1, PropertyId = 2, Type = type }, CancellationToken.None);
+            .HandleAsync(new CheckDocumentTypeAccessQuery { UserId = 1, PropertyId = 2, Type = type }, CancellationToken.None);
 
     private Task<Result<bool>> RemoveAsync(string path) =>
         new RemoveZipFileCommandHandler(_blobs.Object, new ConfigurationBuilder().Build())
-            .Handle(new RemoveZipFileCommand { BlobPath = path }, CancellationToken.None);
+            .HandleAsync(new RemoveZipFileCommand { BlobPath = path }, CancellationToken.None);
 }

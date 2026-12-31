@@ -1,6 +1,5 @@
 using Datum.Shared.Api;
 using DocumentService.Domain.Services;
-using MediatR;
 using Microsoft.Extensions.Configuration;
 
 namespace DocumentService.Application.Commands.Document;
@@ -9,12 +8,12 @@ namespace DocumentService.Application.Commands.Document;
 /// Deletes a temporary zip file made by <see cref="GenerateZipWithDocumentsCommand"/>.
 /// datum_child_api: POST /v1/zip-file-removed
 /// </summary>
-public class RemoveZipFileCommand : IRequest<Result<bool>>
+public class RemoveZipFileCommand
 {
     public string BlobPath { get; set; } = string.Empty;
 }
 
-public class RemoveZipFileCommandHandler : IRequestHandler<RemoveZipFileCommand, Result<bool>>
+public class RemoveZipFileCommandHandler
 {
     private const string TemporaryZipFolder = "temp-zips/";
 
@@ -27,7 +26,7 @@ public class RemoveZipFileCommandHandler : IRequestHandler<RemoveZipFileCommand,
         _configuration = configuration;
     }
 
-    public async Task<Result<bool>> Handle(RemoveZipFileCommand request, CancellationToken ct)
+    public virtual async Task<Result<bool>> HandleAsync(RemoveZipFileCommand request, CancellationToken ct)
     {
         // The same container holds the real documents, so only temporary zip files may be deleted.
         var path = Uri.UnescapeDataString(request.BlobPath).TrimStart('/');

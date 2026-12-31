@@ -3,7 +3,6 @@ using DocumentService.Domain.Entities;
 using DocumentService.Domain.Interfaces;
 using DocumentService.Domain.ValueObjects;
 using FluentValidation;
-using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace DocumentService.Application.Commands.Document;
@@ -11,7 +10,7 @@ namespace DocumentService.Application.Commands.Document;
 /// <summary>
 /// Command to track document downloads.
 /// </summary>
-public class TrackDocumentDownloadCommand : IRequest<Result<bool>>
+public class TrackDocumentDownloadCommand
 {
     public int PropertyId { get; set; }
     public int UserId { get; set; }
@@ -33,21 +32,26 @@ public class TrackDocumentDownloadCommandValidator : AbstractValidator<TrackDocu
     }
 }
 
-public class TrackDocumentDownloadCommandHandler : IRequestHandler<TrackDocumentDownloadCommand, Result<bool>>
+public class TrackDocumentDownloadCommandHandler
 {
+    private readonly IValidator<TrackDocumentDownloadCommand> _validator;
     private readonly IDocumentDownloadRepository _downloadRepository;
     private readonly ILogger<TrackDocumentDownloadCommandHandler> _logger;
 
     public TrackDocumentDownloadCommandHandler(
+        IValidator<TrackDocumentDownloadCommand> validator,
         IDocumentDownloadRepository downloadRepository,
         ILogger<TrackDocumentDownloadCommandHandler> logger)
     {
+        _validator = validator;
         _downloadRepository = downloadRepository;
         _logger = logger;
     }
 
-    public async Task<Result<bool>> Handle(TrackDocumentDownloadCommand request, CancellationToken ct)
+    public virtual async Task<Result<bool>> HandleAsync(TrackDocumentDownloadCommand request, CancellationToken ct)
     {
+        await _validator.ValidateAndThrowAsync(request, ct);
+
         var deviceType = (DeviceType)request.DeviceType;
 
         if (request.FileIds != null && request.FileIds.Any())
