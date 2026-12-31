@@ -126,16 +126,16 @@ Create, update, delete property.
 
 Base route: `api/v1/properties`
 
-### 2.1 Add/Remove Favorite (Public)
+### 2.1 Add/Remove Favorite (Requires Auth)
 
-Add or remove a property from a user's favorites.
+Add or remove a property from the signed-in user's favorites.  `userId` is optional; another user's ID returns 403.  `action` is `add` or `remove`.  Adding a property that is already a favorite removes it.
 
 
 ---
 
 ### 2.2 Get Favorite Properties (Requires Auth)
 
-Get a user's favorite properties.
+Get the signed-in user's favorite properties.  `userId` is optional; another user's ID returns 403.
 
 
 ---
