@@ -7,7 +7,7 @@ using CompanyEnrichment.API.Common;
 using CompanyEnrichment.API.Controllers;
 using CompanyEnrichment.API.Models;
 using CompanyEnrichment.API.Queries;
-using Datum.Shared.Api.Authentication;
+using ZissCorp.Shared.Gateway.Authentication;
 using FluentAssertions;
 using MediatR;
 using Microsoft.AspNetCore.Builder;

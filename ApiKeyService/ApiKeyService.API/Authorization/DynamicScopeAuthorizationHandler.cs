@@ -1,4 +1,4 @@
-using Datum.Shared.Api.Authentication;
+using ZissCorp.Shared.Gateway.Authentication;
 using ApiKeyService.Application.Services;
 using ApiKeyService.Domain.ValueObjects;
 using Microsoft.AspNetCore.Authorization;

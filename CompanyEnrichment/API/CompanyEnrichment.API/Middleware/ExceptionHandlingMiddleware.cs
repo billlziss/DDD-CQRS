@@ -2,6 +2,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.Diagnostics;
 using FluentValidation;
+using ZissCorp.Shared.Gateway.CorrelationId;
 
 namespace CompanyEnrichment.API.Middleware
 {
@@ -37,7 +38,12 @@ namespace CompanyEnrichment.API.Middleware
 
             context.Response.StatusCode = statusCode;
             context.Response.ContentType = "application/json";
-            await context.Response.WriteAsJsonAsync(new { error = message, traceId = Activity.Current?.Id });
+            await context.Response.WriteAsJsonAsync(new
+            {
+                error = message,
+                traceId = Activity.Current?.Id,
+                correlationId = context.GetCorrelationId()
+            });
         }
     }
 }

@@ -1,4 +1,4 @@
-namespace Datum.Shared.Api.CorrelationId;
+namespace ZissCorp.Shared.Gateway.CorrelationId;
 
 /// <summary>
 /// Constants for correlation ID handling.
