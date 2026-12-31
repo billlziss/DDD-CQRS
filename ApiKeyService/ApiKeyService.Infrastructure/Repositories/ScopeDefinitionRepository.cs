@@ -18,7 +18,7 @@ public class ScopeDefinitionRepository : IScopeDefinitionRepository
     public async Task<ScopeDefinition?> GetByIdAsync(ScopeDefinitionId id, CancellationToken ct = default)
     {
         return await _context.ScopeDefinitions
-            .FirstOrDefaultAsync(x => x.Id.Value == id.Value, ct);
+            .FirstOrDefaultAsync(x => x.Id == id, ct);
     }
 
     public async Task<ScopeDefinition?> GetByScopeStringAsync(string scopeString, CancellationToken ct = default)

@@ -18,7 +18,7 @@ public class EndpointScopeMappingRepository : IEndpointScopeMappingRepository
     public async Task<EndpointScopeMapping?> GetByIdAsync(EndpointMappingId id, CancellationToken ct = default)
     {
         return await _context.EndpointScopeMappings
-            .FirstOrDefaultAsync(x => x.Id.Value == id.Value, ct);
+            .FirstOrDefaultAsync(x => x.Id == id, ct);
     }
 
     public async Task<EndpointScopeMapping?> GetByRouteAsync(string httpMethod, string route, CancellationToken ct = default)
