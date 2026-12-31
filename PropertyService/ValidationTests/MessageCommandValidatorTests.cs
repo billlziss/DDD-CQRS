@@ -76,6 +76,36 @@ public class MessageCommandValidatorTests
         _shareValidator.TestValidate(command).ShouldNotHaveAnyValidationErrors();
     }
 
+    [Theory]
+    [InlineData("not-an-email")]
+    [InlineData("a@example.com, not-an-email")]
+    [InlineData("a@example.com;b@example.com")]
+    public void Share_RejectsRecipientsThatAreNotAddresses(string recipients)
+    {
+        var command = Share();
+        command.ShareEmails = recipients;
+
+        _shareValidator.TestValidate(command).Errors.Should()
+            .ContainSingle(e => e.PropertyName.StartsWith("ShareEmails") && e.ErrorMessage.EndsWith("is not a valid email address"));
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData(" , \n")]
+    public void Share_WithoutRecipients_Fails(string? recipients)
+    {
+        var command = Share();
+        command.ShareEmails = recipients!;
+
+        _shareValidator.TestValidate(command)
+            .ShouldHaveValidationErrorFor(x => x.ShareEmails).WithErrorMessage("At least one email is required");
+    }
+
+    [Fact]
+    public void Share_SplitsAndDeduplicatesRecipients() =>
+        new SharePropertyCommand { ShareEmails = "a@example.com, b@example.com\r\nc@example.com/a@example.com" }
+            .Recipients.Should().Equal("a@example.com", "b@example.com", "c@example.com");
+
     [Fact]
     public void Share_EmptyCommand_ReportsEveryRequiredField()
     {

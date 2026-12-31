@@ -94,11 +94,29 @@ public class CommandValidatorTests
             .TestValidate(new TrackDocumentDownloadCommand { PropertyId = propertyId, UserId = userId, DocumentType = documentType })
             .IsValid.Should().Be(expected);
 
-    [Fact]
-    public void TrackDownload_LimitsTheDocumentTypeLength() =>
+    [Theory]
+    [InlineData("OM", true)]
+    [InlineData("DD", true)]
+    [InlineData("Public", true)]
+    [InlineData("High", true)]
+    [InlineData("public", true)]
+    [InlineData("Banana", false)]
+    [InlineData(null, false)]
+    public void TrackDownload_DocumentTypeMustBeKnown(string? documentType, bool expected) =>
         new TrackDocumentDownloadCommandValidator()
-            .TestValidate(new TrackDocumentDownloadCommand { PropertyId = 1, UserId = 1, DocumentType = new string('a', 51) })
-            .ShouldHaveValidationErrorFor(x => x.DocumentType);
+            .TestValidate(new TrackDocumentDownloadCommand { PropertyId = 1, UserId = 1, DocumentType = documentType! })
+            .IsValid.Should().Be(expected);
+
+    [Theory]
+    [InlineData(255, true)]
+    [InlineData(256, false)]
+    public void SignAgreement_LimitsTheEmailLength(int length, bool expected) =>
+        new SignAgreementCommandValidator()
+            .TestValidate(new SignAgreementCommand
+            {
+                PropertyId = 1, UserId = 1, UserName = "Ada", UserEmail = "@example.com".PadLeft(length, 'a')
+            })
+            .IsValid.Should().Be(expected);
 
     [Fact]
     public void ExtractPropertyData_WithAFile_Passes() =>
@@ -114,6 +132,12 @@ public class CommandValidatorTests
         result.ShouldHaveValidationErrorFor(x => x.PdfStream).WithErrorMessage("PDF stream is required");
         result.ShouldHaveValidationErrorFor(x => x.FileName);
     }
+
+    [Fact]
+    public void ExtractPropertyData_WithANullStream_Fails() =>
+        new ExtractPropertyDataCommandValidator()
+            .TestValidate(new ExtractPropertyDataCommand { PdfStream = null!, FileName = "listing.pdf" })
+            .ShouldHaveValidationErrorFor(x => x.PdfStream);
 
     [Theory]
     [InlineData(255, true)]
