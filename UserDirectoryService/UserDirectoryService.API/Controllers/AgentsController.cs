@@ -11,6 +11,7 @@ namespace UserDirectoryService.API.Controllers;
 /// <summary>
 /// Controller for agent directory queries.
 /// For internal microservice use: callers need an API key with read:users, or an admin sign-in.
+/// Contact details are left out unless the caller may see them (see ContactDetails).
 /// </summary>
 [ApiController]
 [Route("api/v1/agents")]
@@ -40,7 +41,7 @@ public class AgentsController : DatumControllerBase
             return BadRequest(new ErrorResponse("configurationId is required"));
 
         var result = await _repository.GetByConfigurationIdAsync(configurationId, orderByTitle, orderAZRetail, ct);
-        return Ok(result);
+        return Ok(result.Select(a => a.VisibleTo(User)));
     }
 
     /// <summary>
@@ -58,7 +59,11 @@ public class AgentsController : DatumControllerBase
             return BadRequest(new ErrorResponse("configurationId is required"));
 
         var (agents, superAdmin) = await _repository.GetByChildSiteAsync(configurationId, userTypeId, limit, rikiSuperAdmin, ct);
-        return Ok(new GetAgentsByChildSiteResponse { Agents = agents, SuperAdmin = superAdmin });
+        return Ok(new GetAgentsByChildSiteResponse
+        {
+            Agents = agents.Select(a => a.VisibleTo(User)),
+            SuperAdmin = superAdmin?.VisibleTo(User)
+        });
     }
 
     /// <summary>
@@ -77,7 +82,7 @@ public class AgentsController : DatumControllerBase
         if (result == null)
             return NotFound(new ErrorResponse("Agent not found"));
 
-        return Ok(result);
+        return Ok(result.VisibleTo(User));
     }
 
     /// <summary>
@@ -92,7 +97,7 @@ public class AgentsController : DatumControllerBase
             return Ok(Enumerable.Empty<object>());
 
         var result = await _repository.GetByIdsAsync(request.UserIds, ct);
-        return Ok(result);
+        return Ok(result.Select(a => a.VisibleTo(User)));
     }
 
     /// <summary>

@@ -28,6 +28,12 @@ Every request needs one of these headers.  Without one the service answers 401, 
 - `X-API-Key: <key>`, where the key holds the `read:users` scope.  Services use this.
 - `Authorization: Bearer <token>`, where the token belongs to a user in the `Admin` role.
 
+Email, phone numbers, street address and email-style usernames come back as `null` unless the caller may see them:
+
+- An API key also needs the `read:contacts` scope.  PropertyService needs it, because it emails agents and shows their details.
+- An admin sees contact details for agents in their own tenant.  A super authorized admin sees everyone's.
+- `by-ids` doesn't return a tenant, so only super authorized admins and keys with `read:contacts` get contact details there.
+
 ### 1. Get agents by configuration ID
 
 - **Method:** `GET`
