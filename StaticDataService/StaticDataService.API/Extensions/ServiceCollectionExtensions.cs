@@ -1,4 +1,5 @@
 using Datum.Shared.Api.CorrelationId;
+using Datum.Shared.Api.Errors;
 using Datum.Shared.Api.Filters;
 using Microsoft.OpenApi.Models;
 using StaticDataService.Application.Services;
@@ -15,6 +16,7 @@ public static class ServiceCollectionExtensions
     {
         services.AddMemoryCache();
         services.AddCorrelationIdTracking();
+        services.AddDatumErrorHandling();
         services.AddStaticDataDbContext(configuration);
         services.AddStaticDataRepositories();
 

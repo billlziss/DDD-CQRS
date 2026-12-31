@@ -1,4 +1,5 @@
 using ApiKeyService.API.Services;
+using Datum.Shared.Api.CorrelationId;
 
 namespace ApiKeyService.API.Middleware;
 
@@ -57,7 +58,7 @@ public sealed class ExceptionHandlingMiddleware
         context.Response.StatusCode = (int)statusCode;
         context.Response.ContentType = "application/json";
 
-        return context.Response.WriteAsJsonAsync(errorResponse);
+        return context.Response.WriteAsJsonAsync(errorResponse with { CorrelationId = context.GetCorrelationId() });
     }
 }
 

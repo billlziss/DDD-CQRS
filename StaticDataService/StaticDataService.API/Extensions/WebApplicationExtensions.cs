@@ -1,4 +1,5 @@
 using Datum.Shared.Api.CorrelationId;
+using Datum.Shared.Api.Errors;
 using StaticDataService.Infrastructure.Context;
 
 namespace StaticDataService.API.Extensions;
@@ -25,6 +26,7 @@ public static class WebApplicationExtensions
     public static WebApplication ConfigureStaticDataPipeline(this WebApplication app)
     {
         app.UseCorrelationId();
+        app.UseDatumErrorHandling();
 
         if (app.Environment.IsDevelopment())
         {

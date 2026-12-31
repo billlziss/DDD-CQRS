@@ -92,14 +92,14 @@ Content-Type: application/json
 
 ## Response Format
 
-All services use a standard response format:
+Most services use this response format:
 
 ```json
 {
-  "success": true,
-  "data": { ... },
+  "status": "success",
   "message": "Operation successful",
-  "errors": []
+  "data": { },
+  "errors": null
 }
 ```
 
@@ -107,18 +107,39 @@ Error responses:
 
 ```json
 {
-  "success": false,
+  "status": "error",
+  "message": "Validation failed",
   "data": null,
-  "message": "Error description",
   "errors": [
     {
-      "field": "fieldName",
-      "code": "ErrorCode",
-      "message": "Error message"
+      "field": "email",
+      "code": "VALIDATION_ERROR",
+      "description": "Email is required"
     }
-  ]
+  ],
+  "correlationId": "7f1c0b9e-3a54-4a55-9d0e-0c4f6c1f7f0a"
 }
 ```
+
+Some older endpoints return a different error shape, such as `{ "error": "..." }`.  They also include `correlationId`.
+
+### Correlation ID
+
+Every response has an `X-Correlation-ID` header, and every 4xx and 5xx body repeats it as `correlationId`.  The same ID is on the service's log entries for that request.
+
+Send your own `X-Correlation-ID` to follow one request across services.  It can have up to 128 printable characters with no spaces.  Anything else is replaced with a new ID.
+
+### Status Codes
+
+| Status | Meaning |
+|---|---|
+| 400 | The request is malformed, or a required value is missing or invalid |
+| 401 | Credentials are missing or not valid |
+| 403 | The caller is known but not allowed |
+| 404 | The resource or route does not exist |
+| 409 | The request conflicts with existing data |
+| 413 | The request body is too large |
+| 500 | Unexpected failure.  Details are only in the logs, under the correlation ID |
 
 ## Testing with Postman
 

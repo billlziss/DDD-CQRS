@@ -1,4 +1,5 @@
 using Datum.Shared.Api.CorrelationId;
+using Datum.Shared.Api.Errors;
 using Microsoft.EntityFrameworkCore;
 using UserDirectoryService.Infrastructure.Context;
 
@@ -34,6 +35,7 @@ public static class WebApplicationExtensions
     public static WebApplication ConfigureUserDirectoryPipeline(this WebApplication app)
     {
         app.UseCorrelationId();
+        app.UseDatumErrorHandling();
 
         if (app.Environment.IsDevelopment())
         {

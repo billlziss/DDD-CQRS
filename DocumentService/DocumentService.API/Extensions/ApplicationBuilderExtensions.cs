@@ -1,3 +1,7 @@
+using Datum.Shared.Api.CorrelationId;
+using Datum.Shared.Api.Errors;
+using DocumentService.API.Middleware;
+using DocumentService.Domain.Exceptions;
 using DocumentService.Infrastructure.Context;
 
 namespace DocumentService.API.Extensions;
@@ -12,6 +16,10 @@ public static class ApplicationBuilderExtensions
     /// </summary>
     public static WebApplication ConfigureDocumentPipeline(this WebApplication app)
     {
+        // Correlation ID and error handling come first so that they cover everything after them
+        app.UseCorrelationId();
+        app.UseDatumErrorHandling(typeof(DocumentDomainException));
+
         // Development configuration
         if (app.Environment.IsDevelopment())
         {
@@ -22,14 +30,10 @@ public static class ApplicationBuilderExtensions
             });
         }
 
-        // Exception handling
-        app.UseExceptionHandler("/error");
-
         // Enable CORS
         app.UseCors("AllowDatumApis");
 
-        // Correlation ID middleware
-        app.UseCorrelationId();
+        app.UseValidationExceptionHandler();
 
         // Authentication & Authorization
         app.UseAuthentication();
@@ -68,24 +72,5 @@ public static class ApplicationBuilderExtensions
             // Don't throw - allow application to start
             // Health check will catch database connectivity issues
         }
-    }
-
-    /// <summary>
-    /// Configures correlation ID middleware.
-    /// </summary>
-    private static IApplicationBuilder UseCorrelationId(this IApplicationBuilder app)
-    {
-        return app.Use(async (context, next) =>
-        {
-            const string correlationIdHeader = "X-Correlation-ID";
-
-            if (!context.Request.Headers.TryGetValue(correlationIdHeader, out var correlationId))
-            {
-                correlationId = Guid.NewGuid().ToString();
-            }
-
-            context.Response.Headers[correlationIdHeader] = correlationId;
-            await next();
-        });
     }
 }

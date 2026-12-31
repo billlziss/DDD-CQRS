@@ -11,6 +11,8 @@ namespace Datum.Shared.Api.CorrelationId;
 /// </summary>
 public class CorrelationIdMiddleware
 {
+    private const int MaxLength = 128;
+
     private readonly RequestDelegate _next;
     private readonly ILogger<CorrelationIdMiddleware> _logger;
 
@@ -53,7 +55,7 @@ public class CorrelationIdMiddleware
         context.Items[CorrelationIdConstants.CorrelationIdKey] = correlationId;
 
         // Add to logger scope for all logs in this request
-        using (_logger.BeginScope(new { CorrelationId = correlationId }))
+        using (_logger.BeginScope(new Dictionary<string, object> { ["CorrelationId"] = correlationId }))
         {
             try
             {
@@ -77,7 +79,7 @@ public class CorrelationIdMiddleware
         foreach (var headerName in CorrelationIdConstants.CorrelationIdHeaders)
         {
             if (context.Request.Headers.TryGetValue(headerName, out var correlationId) &&
-                !string.IsNullOrWhiteSpace(correlationId))
+                IsUsable(correlationId.ToString()))
             {
                 var id = correlationId.ToString();
                 _logger.LogDebug("CorrelationId extracted from header {HeaderName}: {CorrelationId}",
@@ -91,6 +93,10 @@ public class CorrelationIdMiddleware
         _logger.LogDebug("No CorrelationId in request headers, generated new: {CorrelationId}", newCorrelationId);
         return newCorrelationId;
     }
+
+    // The ID is written to logs and responses, so an oversized or unprintable one is replaced
+    private static bool IsUsable(string id) =>
+        id.Length is > 0 and <= MaxLength && id.All(c => c is > ' ' and <= '~');
 }
 
 /// <summary>
