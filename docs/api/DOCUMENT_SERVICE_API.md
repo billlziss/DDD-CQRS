@@ -305,6 +305,8 @@ Authorization: Bearer {{jwtToken}}
 
 Generate a zip file containing multiple documents.
 
+Every file must be in the document vault and open to the signed-in user, otherwise the response is 403.  `propertyUrlSlug` may contain only letters, digits, `-` and `_`.
+
 **Postman Example**:
 ```
 POST {{baseUrl}}/api/v1/documents/generate-zip

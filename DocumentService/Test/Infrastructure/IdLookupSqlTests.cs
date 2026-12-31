@@ -54,6 +54,14 @@ public class IdLookupSqlTests
         _recorder.Commands.Should().ContainSingle().Which.Should().Equal("[3,4]");
     }
 
+    [Fact]
+    public async Task GetByBlobPaths_ShouldSendThePathsInOneQuery()
+    {
+        await new DirectoryFileRepository(_context).GetByBlobPathsAsync(new[] { "a.pdf", "b.pdf" });
+
+        _recorder.Commands.Should().ContainSingle().Which.Should().Equal("[\"a.pdf\",\"b.pdf\"]");
+    }
+
     private class NoConnectionInterceptor : DbConnectionInterceptor
     {
         public override ValueTask<InterceptionResult> ConnectionOpeningAsync(
