@@ -214,7 +214,9 @@ All endpoints in `AgentController` are `[AllowAnonymous]`.
 
 Base route: `api/v1/index`
 
-These endpoints are currently `[AllowAnonymous]` but are typically **admin/maintenance** operations. In production, consider protecting them with JWT or API key.
+These endpoints need an admin sign-in (`Authorization: Bearer <jwt-token>`) or an API key (`X-API-Key`) that holds the `write:searchindex` scope.  No sign-in returns 401;  a sign-in or key without access returns 403.
+
+API keys are only accepted when `Microservices:ApiKeyService:BaseUrl` is set.
 
 ### 6.1 Upload Properties to Index
 
