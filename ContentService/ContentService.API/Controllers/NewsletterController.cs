@@ -1,5 +1,5 @@
 using ContentService.Application.Commands.Newsletter;
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -11,7 +11,7 @@ namespace ContentService.API.Controllers;
 /// </summary>
 [ApiController]
 [Route("api/v1/newsletter")]
-public class NewsletterController : DatumControllerBase
+public class NewsletterController : ZissCorpControllerBase
 {
     private readonly SubscribeNewsletterCommandHandler _subscribeNewsletter;
     private readonly ILogger<NewsletterController> _logger;

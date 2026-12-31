@@ -1,9 +1,9 @@
-using Datum.Shared.KeyVault;
+using ZissCorp.Shared.KeyVault;
 using UserDirectoryService.API.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Configuration.AddDatumKeyVault();
+builder.Configuration.AddZissCorpKeyVault();
 builder.Services.AddUserDirectoryApiLayer(builder.Configuration);
 
 var app = builder.Build();

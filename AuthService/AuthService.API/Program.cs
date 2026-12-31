@@ -1,5 +1,5 @@
 using AuthService.API.Extensions;
-using Datum.Shared.KeyVault;
+using ZissCorp.Shared.KeyVault;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,7 +14,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Key Vault secrets are mapped to configuration:
 // - "Authentication--JwtKey" -> "Authentication:JwtKey"
 // - "ConnectionStrings--DefaultConnection" -> "ConnectionStrings:DefaultConnection"
-builder.Configuration.AddDatumKeyVault();
+builder.Configuration.AddZissCorpKeyVault();
 
 // Add all API layer services
 builder.Services.AddAuthApiLayer(builder.Configuration);

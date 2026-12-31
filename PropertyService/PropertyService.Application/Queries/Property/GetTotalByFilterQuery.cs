@@ -1,5 +1,5 @@
-using Datum.Shared.Api;
-using Datum.Shared.Application;
+using ZissCorp.Shared.Api;
+using ZissCorp.Shared.Application;
 
 namespace PropertyService.Application.Queries.Property;
 

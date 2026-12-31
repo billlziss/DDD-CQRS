@@ -6,8 +6,8 @@ using ApiKeyService.Infrastructure;
 using ZissCorp.Shared.Gateway.Authentication;
 using ZissCorp.Shared.Gateway.Configuration;
 using ZissCorp.Shared.Gateway.CorrelationId;
-using Datum.Shared.Api.Errors;
-using Datum.Shared.Api.Filters;
+using ZissCorp.Shared.Api.Errors;
+using ZissCorp.Shared.Api.Filters;
 using FluentValidation;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.Configuration;
@@ -116,7 +116,7 @@ public static class ServiceCollectionExtensions
                 .RequireRole("Admin"));
 
             // A new key can hold any scope, so an ordinary signed-in user must not issue one
-            var issueKeys = new DatumAccessPolicy(ApiKeyPolicies.IssueKeys, "write:apikeys", "Admin");
+            var issueKeys = new ZissCorpAccessPolicy(ApiKeyPolicies.IssueKeys, "write:apikeys", "Admin");
             options.AddPolicy(issueKeys.Name, policy => policy
                 .AddAuthenticationSchemes(schemes.ToArray())
                 .RequireAuthenticatedUser()
@@ -144,7 +144,7 @@ public static class ServiceCollectionExtensions
     public static IServiceCollection AddApiLayer(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddCorrelationIdTracking();
-        services.AddDatumErrorHandling();
+        services.AddZissCorpErrorHandling();
         services.AddValidatorsFromAssembly(typeof(ApplicationAssemblyMarker).Assembly);
         services.AddInfrastructure(configuration);
         services.AddApplication();

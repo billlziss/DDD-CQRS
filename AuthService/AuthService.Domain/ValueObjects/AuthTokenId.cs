@@ -1,5 +1,5 @@
 using AuthService.Domain.Exceptions;
-using Datum.Shared.Domain.Abstractions;
+using ZissCorp.Shared.Domain.Abstractions;
 
 namespace AuthService.Domain.ValueObjects;
 

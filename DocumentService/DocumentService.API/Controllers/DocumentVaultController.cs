@@ -1,4 +1,4 @@
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using DocumentService.Application.Commands.Document;
 using DocumentService.Application.Queries.Document;
 using Microsoft.AspNetCore.Authorization;
@@ -12,7 +12,7 @@ namespace DocumentService.API.Controllers;
 /// </summary>
 [ApiController]
 [Route("api/v1/documents")]
-public class DocumentVaultController : DatumControllerBase
+public class DocumentVaultController : ZissCorpControllerBase
 {
     private readonly GetDocumentVaultStructureQueryHandler _getDocumentVaultStructure;
     private readonly GetUserAccessStatusQueryHandler _getUserAccessStatus;

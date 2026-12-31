@@ -36,7 +36,7 @@ public class NotificationSender : INotificationSender
         }
 
         var fromEmail = _config.SendGrid.FromEmail ?? "no-reply@datum.local";
-        var fromName = _config.SendGrid.FromName ?? "Datum";
+        var fromName = _config.SendGrid.FromName ?? "ZissCorp";
 
         using var request = new HttpRequestMessage(HttpMethod.Post, "https://api.sendgrid.com/v3/mail/send");
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _config.SendGrid.ApiKey);

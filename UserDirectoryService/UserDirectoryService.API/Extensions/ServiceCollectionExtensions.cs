@@ -1,7 +1,7 @@
 using ZissCorp.Shared.Gateway.Authentication;
 using ZissCorp.Shared.Gateway.CorrelationId;
 using ZissCorp.Shared.Gateway.Cors;
-using Datum.Shared.Api.Errors;
+using ZissCorp.Shared.Api.Errors;
 using Microsoft.OpenApi.Models;
 using UserDirectoryService.API.Authorization;
 using UserDirectoryService.Infrastructure.Context;
@@ -18,14 +18,14 @@ public static class ServiceCollectionExtensions
         // Core infrastructure
         services.AddMemoryCache();
         services.AddCorrelationIdTracking();
-        services.AddDatumErrorHandling();
+        services.AddZissCorpErrorHandling();
         services.AddUserDirectoryDbContext(configuration);
 
         services.AddHealthChecks()
             .AddDbContextCheck<UserDirectoryDbContext>("database");
 
         // Access control
-        services.AddDatumAccessPolicies(configuration, DirectoryPolicies.All);
+        services.AddZissCorpAccessPolicies(configuration, DirectoryPolicies.All);
 
         // Controllers
         services.AddControllers()
@@ -40,7 +40,7 @@ public static class ServiceCollectionExtensions
         {
             options.SwaggerDoc("v1", new OpenApiInfo
             {
-                Title = "Datum User Directory Service API",
+                Title = "ZissCorp User Directory Service API",
                 Version = "v1",
                 Description = "Read-only agent directory queries for internal microservice use"
             });

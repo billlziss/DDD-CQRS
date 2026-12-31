@@ -1,6 +1,6 @@
 using ContentService.Application.Queries.Configuration;
-using Datum.Shared.Api;
-using Datum.Shared.Api.TenantResolution;
+using ZissCorp.Shared.Api;
+using ZissCorp.Shared.Api.TenantResolution;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -13,7 +13,7 @@ namespace ContentService.API.Controllers;
 [ApiController]
 [Route("api/v1")]
 [RequiresTenant]
-public class ConfigurationController : DatumControllerBase
+public class ConfigurationController : ZissCorpControllerBase
 {
     private readonly GetConfigurationQueryHandler _getConfiguration;
     private readonly ILogger<ConfigurationController> _logger;

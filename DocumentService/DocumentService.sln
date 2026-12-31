@@ -11,19 +11,19 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DocumentService.Domain", "D
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DocumentService.Infrastructure", "DocumentService.Infrastructure\DocumentService.Infrastructure.csproj", "{D2C1B777-44D4-4FDE-BCB8-3C6F85B7DAC6}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.Domain", "..\Shared\Datum.Shared.Domain\Datum.Shared.Domain.csproj", "{1FD17A1F-1EFD-4178-9330-C01C991A2E00}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZissCorp.Shared.Domain", "..\Shared\ZissCorp.Shared.Domain\ZissCorp.Shared.Domain.csproj", "{1FD17A1F-1EFD-4178-9330-C01C991A2E00}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.Application", "..\Shared\Datum.Shared.Application\Datum.Shared.Application.csproj", "{38ED0443-5A4C-4B41-9E51-9F24C0EC8B8A}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZissCorp.Shared.Application", "..\Shared\ZissCorp.Shared.Application\ZissCorp.Shared.Application.csproj", "{38ED0443-5A4C-4B41-9E51-9F24C0EC8B8A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.Api", "..\Shared\Datum.Shared.Api\Datum.Shared.Api.csproj", "{B2CE4AA2-F780-46BF-9330-04D94530EAAC}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZissCorp.Shared.Api", "..\Shared\ZissCorp.Shared.Api\ZissCorp.Shared.Api.csproj", "{B2CE4AA2-F780-46BF-9330-04D94530EAAC}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZissCorp.Shared.Gateway", "..\Shared\ZissCorp.Shared.Gateway\ZissCorp.Shared.Gateway.csproj", "{EFD68168-CF86-5247-A0A5-52CB974E7067}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.Infrastructure", "..\Shared\Datum.Shared.Infrastructure\Datum.Shared.Infrastructure.csproj", "{BD59183B-7CC6-4610-B597-708C040DEE8A}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZissCorp.Shared.Infrastructure", "..\Shared\ZissCorp.Shared.Infrastructure\ZissCorp.Shared.Infrastructure.csproj", "{BD59183B-7CC6-4610-B597-708C040DEE8A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.Caching", "..\Shared\Datum.Shared.Caching\Datum.Shared.Caching.csproj", "{4411ED83-3C94-4160-9030-740846067C8C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZissCorp.Shared.Caching", "..\Shared\ZissCorp.Shared.Caching\ZissCorp.Shared.Caching.csproj", "{4411ED83-3C94-4160-9030-740846067C8C}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.KeyVault", "..\Shared\Datum.Shared.KeyVault\Datum.Shared.KeyVault.csproj", "{98467EA1-467D-4707-B263-0F33CCC29C91}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZissCorp.Shared.KeyVault", "..\Shared\ZissCorp.Shared.KeyVault\ZissCorp.Shared.KeyVault.csproj", "{98467EA1-467D-4707-B263-0F33CCC29C91}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DocumentService.Validation.Tests", "ValidationTests\DocumentService.Validation.Tests.csproj", "{78A04C88-F0A5-41E5-83B4-32446077ED5E}"
 EndProject

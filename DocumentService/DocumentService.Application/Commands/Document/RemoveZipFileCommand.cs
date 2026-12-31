@@ -1,4 +1,4 @@
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using DocumentService.Domain.Services;
 using Microsoft.Extensions.Configuration;
 

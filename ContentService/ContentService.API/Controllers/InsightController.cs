@@ -1,8 +1,8 @@
 using ContentService.Application.Commands.Insights;
 using ContentService.Application.Models;
 using ContentService.Application.Queries.Insights;
-using Datum.Shared.Api;
-using Datum.Shared.Api.TenantResolution;
+using ZissCorp.Shared.Api;
+using ZissCorp.Shared.Api.TenantResolution;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -15,7 +15,7 @@ namespace ContentService.API.Controllers;
 [ApiController]
 [Route("api/v1")]
 [RequiresTenant]
-public class InsightController : DatumControllerBase
+public class InsightController : ZissCorpControllerBase
 {
     private readonly GetInsightListingQueryHandler _getInsightListing;
     private readonly GetInsightCategoriesQueryHandler _getInsightCategories;

@@ -1,5 +1,5 @@
 using ContentService.API.Extensions;
-using Datum.Shared.KeyVault;
+using ZissCorp.Shared.KeyVault;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,7 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 // AZURE KEY VAULT CONFIGURATION
 // ============================================================================
 // Configure Azure Key Vault if enabled
-builder.Configuration.AddDatumKeyVault();
+builder.Configuration.AddZissCorpKeyVault();
 
 // Add all API layer services
 builder.Services.AddContentApiLayer(builder.Configuration);

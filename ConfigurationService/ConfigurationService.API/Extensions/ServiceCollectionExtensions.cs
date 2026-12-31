@@ -4,7 +4,7 @@ using ConfigurationService.Infrastructure.Extensions;
 using ConfigurationService.Infrastructure.Repositories;
 using ZissCorp.Shared.Gateway.CorrelationId;
 using ZissCorp.Shared.Gateway.Cors;
-using Datum.Shared.Api.Errors;
+using ZissCorp.Shared.Api.Errors;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.OpenApi.Models;
@@ -43,9 +43,9 @@ public static class ServiceCollectionExtensions
         {
             options.SwaggerDoc("v1", new OpenApiInfo
             {
-                Title = "Datum Configuration Service API",
+                Title = "ZissCorp Configuration Service API",
                 Version = "v1",
-                Description = "Tenant configuration and resolution service for Datum APIs"
+                Description = "Tenant configuration and resolution service for ZissCorp APIs"
             });
         });
 
@@ -62,7 +62,7 @@ public static class ServiceCollectionExtensions
         // Core infrastructure
         services.AddMemoryCache();
         services.AddCorrelationIdTracking();
-        services.AddDatumErrorHandling();
+        services.AddZissCorpErrorHandling();
         services.AddConfigurationDbContext(configuration);
 
         // Application services

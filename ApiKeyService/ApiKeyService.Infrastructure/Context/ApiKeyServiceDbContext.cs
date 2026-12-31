@@ -1,6 +1,6 @@
 using ApiKeyService.Domain.Entities;
 using ApiKeyService.Domain.Interfaces;
-using Datum.Shared.Domain;
+using ZissCorp.Shared.Domain;
 using Microsoft.EntityFrameworkCore;
 
 namespace ApiKeyService.Infrastructure.Context;

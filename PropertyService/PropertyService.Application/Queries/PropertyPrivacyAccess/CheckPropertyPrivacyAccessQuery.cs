@@ -1,6 +1,6 @@
 using FluentValidation;
 using PropertyService.Application.Models.PropertyPrivacyAccess;
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 
 namespace PropertyService.Application.Queries.PropertyPrivacyAccess;
 

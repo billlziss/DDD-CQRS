@@ -6,5 +6,5 @@ public static class PropertyPolicies
 {
     public const string WriteSearchIndex = "WriteSearchIndex";
 
-    public static readonly DatumAccessPolicy SearchIndexAccess = new(WriteSearchIndex, "write:searchindex", "Admin");
+    public static readonly ZissCorpAccessPolicy SearchIndexAccess = new(WriteSearchIndex, "write:searchindex", "Admin");
 }

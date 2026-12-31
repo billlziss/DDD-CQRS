@@ -1,5 +1,5 @@
 using ContentService.Application.Models;
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using FluentValidation;
 
 namespace ContentService.Application.Queries.Insights;

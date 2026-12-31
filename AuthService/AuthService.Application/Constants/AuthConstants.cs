@@ -3,7 +3,7 @@ namespace AuthService.Application.Constants;
 public static class AuthConstants
 {
     // Claim names - MUST match datum_api Constants for backward compatibility
-    // See: datum_api/Datum.Shared/Constants/Defaults.cs
+    // See: datum_api/ZissCorp.Shared/Constants/Defaults.cs
     public const string IdClaimName = "id";
     public const string UsernameClaimName = "username";
     public const string RoleClaimName = "role";

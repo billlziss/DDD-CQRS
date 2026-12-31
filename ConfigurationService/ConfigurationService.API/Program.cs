@@ -1,5 +1,5 @@
 using ConfigurationService.API.Extensions;
-using Datum.Shared.KeyVault;
+using ZissCorp.Shared.KeyVault;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,7 +9,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Configure Azure Key Vault if enabled
 // Key Vault secrets are mapped to configuration:
 // - "ConnectionStrings--DefaultConnection" -> "ConnectionStrings:DefaultConnection"
-builder.Configuration.AddDatumKeyVault();
+builder.Configuration.AddZissCorpKeyVault();
 
 // Add all API layer services
 builder.Services.AddConfigurationApiLayer(builder.Configuration);

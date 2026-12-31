@@ -1,5 +1,5 @@
 using ContentService.Application.Commands.ContactForm;
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -11,7 +11,7 @@ namespace ContentService.API.Controllers;
 /// </summary>
 [ApiController]
 [Route("api/v1/contact-form")]
-public class ContactFormController : DatumControllerBase
+public class ContactFormController : ZissCorpControllerBase
 {
     private readonly SubmitContactFormCommandHandler _submitContactForm;
     private readonly ILogger<ContactFormController> _logger;

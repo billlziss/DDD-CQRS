@@ -12,14 +12,14 @@ namespace ZissCorp.Shared.Gateway.Authentication;
 public static class AuthenticationServiceCollectionExtensions
 {
     /// <summary>
-    /// Adds Datum shared authentication with both API Key and JWT Bearer support.
+    /// Adds ZissCorp shared authentication with both API Key and JWT Bearer support.
     /// API keys are validated via ApiKeyService, JWT tokens via AuthService.
     /// </summary>
     /// <param name="services">The service collection.</param>
     /// <param name="configuration">Configuration containing Microservices:AuthService:BaseUrl and Microservices:ApiKeyService:BaseUrl.</param>
     /// <param name="defaultScheme">Default authentication scheme. Defaults to JWT Bearer.</param>
     /// <returns>The service collection for chaining.</returns>
-    public static IServiceCollection AddDatumAuthentication(
+    public static IServiceCollection AddZissCorpAuthentication(
         this IServiceCollection services,
         IConfiguration configuration,
         string defaultScheme = JwtBearerAuthenticationOptions.DefaultScheme)
@@ -86,14 +86,14 @@ public static class AuthenticationServiceCollectionExtensions
     }
 
     /// <summary>
-    /// Adds Datum shared authorization with support for multiple authentication schemes.
+    /// Adds ZissCorp shared authorization with support for multiple authentication schemes.
     /// Configures default policy to accept both API Key and JWT Bearer authentication.
     /// </summary>
     /// <param name="services">The service collection.</param>
     /// <param name="configuration">Configuration containing Microservices:AuthService:BaseUrl and Microservices:ApiKeyService:BaseUrl.</param>
     /// <param name="configurePolicy">Optional action to further configure the default policy builder.</param>
     /// <returns>The service collection for chaining.</returns>
-    public static IServiceCollection AddDatumAuthorization(
+    public static IServiceCollection AddZissCorpAuthorization(
         this IServiceCollection services,
         IConfiguration configuration,
         Action<AuthorizationPolicyBuilder>? configurePolicy = null)
@@ -138,20 +138,20 @@ public static class AuthenticationServiceCollectionExtensions
     }
 
     /// <summary>
-    /// Adds both Datum authentication and authorization in one call.
+    /// Adds both ZissCorp authentication and authorization in one call.
     /// This is the recommended method for most microservices.
     /// </summary>
     /// <param name="services">The service collection.</param>
     /// <param name="configuration">Configuration containing Microservices section with AuthService and ApiKeyService BaseUrl.</param>
     /// <param name="defaultScheme">Default authentication scheme. Defaults to JWT Bearer.</param>
     /// <returns>The service collection for chaining.</returns>
-    public static IServiceCollection AddDatumAuthenticationAndAuthorization(
+    public static IServiceCollection AddZissCorpAuthenticationAndAuthorization(
         this IServiceCollection services,
         IConfiguration configuration,
         string defaultScheme = JwtBearerAuthenticationOptions.DefaultScheme)
     {
-        services.AddDatumAuthentication(configuration, defaultScheme);
-        services.AddDatumAuthorization(configuration);
+        services.AddZissCorpAuthentication(configuration, defaultScheme);
+        services.AddZissCorpAuthorization(configuration);
         return services;
     }
 
@@ -159,10 +159,10 @@ public static class AuthenticationServiceCollectionExtensions
     /// Adds sign-in and API key authentication plus the given named policies, for use with
     /// <c>[Authorize(Policy = "...")]</c>. Fails at startup when no service that can check callers is configured.
     /// </summary>
-    public static IServiceCollection AddDatumAccessPolicies(
+    public static IServiceCollection AddZissCorpAccessPolicies(
         this IServiceCollection services,
         IConfiguration configuration,
-        params DatumAccessPolicy[] policies)
+        params ZissCorpAccessPolicy[] policies)
     {
         var schemes = new List<string>();
         if (!string.IsNullOrEmpty(configuration["Microservices:ApiKeyService:BaseUrl"] ?? configuration["ApiKeyService:BaseUrl"]))
@@ -175,7 +175,7 @@ public static class AuthenticationServiceCollectionExtensions
                 "No service is configured to check callers. " +
                 "Set 'Microservices:AuthService:BaseUrl', 'Microservices:ApiKeyService:BaseUrl' or both.");
 
-        services.AddDatumAuthenticationAndAuthorization(configuration);
+        services.AddZissCorpAuthenticationAndAuthorization(configuration);
         services.AddAuthorization(options =>
         {
             foreach (var policy in policies)

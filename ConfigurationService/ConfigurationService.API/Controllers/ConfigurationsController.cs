@@ -1,7 +1,7 @@
 using ConfigurationService.API.Models;
 using ConfigurationService.Application.Models;
 using ConfigurationService.Application.Services;
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 
@@ -12,7 +12,7 @@ namespace ConfigurationService.API.Controllers;
 /// because these endpoints run before a user signs in.
 /// </summary>
 [Route("api/v1/configurations")]
-public class ConfigurationsController : DatumControllerBase
+public class ConfigurationsController : ZissCorpControllerBase
 {
     private const string MissingCredentials = "Activation key and site URL are required, in the body or headers";
     private const string InvalidCredentials = "Invalid activation key or site URL, or the configuration is inactive or expired";

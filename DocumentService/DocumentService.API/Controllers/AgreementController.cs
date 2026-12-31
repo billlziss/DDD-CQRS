@@ -1,4 +1,4 @@
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using DocumentService.Application.Commands.Agreement;
 using DocumentService.Application.Queries.Agreement;
 using DocumentService.Application.Queries.Blob;
@@ -13,7 +13,7 @@ namespace DocumentService.API.Controllers;
 /// </summary>
 [ApiController]
 [Route("api/v1/agreements")]
-public class AgreementController : DatumControllerBase
+public class AgreementController : ZissCorpControllerBase
 {
     private readonly SignAgreementCommandHandler _signAgreement;
     private readonly GetAgreementQueryHandler _getAgreement;

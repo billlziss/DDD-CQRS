@@ -6,12 +6,12 @@ using ContentService.Application.Queries.Configuration;
 using ContentService.Application.Queries.Insights;
 using ContentService.Infrastructure.Context;
 using ContentService.Infrastructure.Extensions;
-using Datum.Shared.Api;
-using Datum.Shared.Api.Errors;
-using Datum.Shared.Api.Filters;
-using Datum.Shared.Api.TenantResolution;
-using Datum.Shared.Domain;
-using Datum.Shared.Infrastructure;
+using ZissCorp.Shared.Api;
+using ZissCorp.Shared.Api.Errors;
+using ZissCorp.Shared.Api.Filters;
+using ZissCorp.Shared.Api.TenantResolution;
+using ZissCorp.Shared.Domain;
+using ZissCorp.Shared.Infrastructure;
 using FluentValidation;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
@@ -39,7 +39,7 @@ public static class ServiceCollectionExtensions
         // Core infrastructure
         services.AddMemoryCache();
         services.AddCorrelationIdTracking();
-        services.AddDatumErrorHandling();
+        services.AddZissCorpErrorHandling();
         services.AddContentServiceDbContext(configuration);
         services.AddContentRepositories();
 
@@ -47,7 +47,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IDomainEventDispatcher, DomainEventDispatcher>();
 
         // Authentication and Authorization
-        services.AddDatumAuthentication(configuration);
+        services.AddZissCorpAuthentication(configuration);
         services.AddAuthorization(options =>
         {
             options.AddPolicy("AdminOnly", policy =>
@@ -59,14 +59,14 @@ public static class ServiceCollectionExtensions
         services.AddHttpContextAccessor();
 
         // Tenant resolution service (calls AuthService to resolve ConfigurationId from headers)
-        // Uses shared implementation from Datum.Shared.Api with caching enabled
+        // Uses shared implementation from ZissCorp.Shared.Api with caching enabled
         services.AddTenantResolution(configuration, useCaching: true);
 
         // API infrastructure
-        services.AddTransient<Datum.Shared.Api.Health.AuthServiceHealthCheck>();
+        services.AddTransient<ZissCorp.Shared.Api.Health.AuthServiceHealthCheck>();
         services.AddHealthChecks()
             .AddDbContextCheck<ContentServiceDbContext>("database")
-            .AddCheck<Datum.Shared.Api.Health.AuthServiceHealthCheck>(
+            .AddCheck<ZissCorp.Shared.Api.Health.AuthServiceHealthCheck>(
                 "authservice-dependency",
                 failureStatus: Microsoft.Extensions.Diagnostics.HealthChecks.HealthStatus.Degraded,
                 tags: new[] { "dependencies" });
@@ -132,9 +132,9 @@ public static class ServiceCollectionExtensions
         {
             options.SwaggerDoc("v1", new OpenApiInfo
             {
-                Title = "Datum Content Service API",
+                Title = "ZissCorp Content Service API",
                 Version = "v1",
-                Description = "Content and insights management service for Datum APIs"
+                Description = "Content and insights management service for ZissCorp APIs"
             });
 
             options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme

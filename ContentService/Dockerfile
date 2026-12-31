@@ -21,12 +21,12 @@ WORKDIR /src
 
 # Copy shared projects first for better layer caching
 COPY ["Shared/ZissCorp.Shared.Gateway/ZissCorp.Shared.Gateway.csproj", "Shared/ZissCorp.Shared.Gateway/"]
-COPY ["Shared/Datum.Shared.Api/Datum.Shared.Api.csproj", "Shared/Datum.Shared.Api/"]
-COPY ["Shared/Datum.Shared.KeyVault/Datum.Shared.KeyVault.csproj", "Shared/Datum.Shared.KeyVault/"]
-COPY ["Shared/Datum.Shared.Domain/Datum.Shared.Domain.csproj", "Shared/Datum.Shared.Domain/"]
-COPY ["Shared/Datum.Shared.Infrastructure/Datum.Shared.Infrastructure.csproj", "Shared/Datum.Shared.Infrastructure/"]
-COPY ["Shared/Datum.Shared.Application/Datum.Shared.Application.csproj", "Shared/Datum.Shared.Application/"]
-COPY ["Shared/Datum.Shared.Caching/Datum.Shared.Caching.csproj", "Shared/Datum.Shared.Caching/"]
+COPY ["Shared/ZissCorp.Shared.Api/ZissCorp.Shared.Api.csproj", "Shared/ZissCorp.Shared.Api/"]
+COPY ["Shared/ZissCorp.Shared.KeyVault/ZissCorp.Shared.KeyVault.csproj", "Shared/ZissCorp.Shared.KeyVault/"]
+COPY ["Shared/ZissCorp.Shared.Domain/ZissCorp.Shared.Domain.csproj", "Shared/ZissCorp.Shared.Domain/"]
+COPY ["Shared/ZissCorp.Shared.Infrastructure/ZissCorp.Shared.Infrastructure.csproj", "Shared/ZissCorp.Shared.Infrastructure/"]
+COPY ["Shared/ZissCorp.Shared.Application/ZissCorp.Shared.Application.csproj", "Shared/ZissCorp.Shared.Application/"]
+COPY ["Shared/ZissCorp.Shared.Caching/ZissCorp.Shared.Caching.csproj", "Shared/ZissCorp.Shared.Caching/"]
 
 # Copy ContentService projects
 COPY ["ContentService/ContentService.Domain/ContentService.Domain.csproj", "ContentService/ContentService.Domain/"]

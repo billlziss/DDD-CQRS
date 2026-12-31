@@ -1,7 +1,7 @@
 using ApiKeyService.Domain.Entities;
 using ApiKeyService.Domain.Interfaces;
 using ApiKeyService.Domain.ValueObjects;
-using Datum.Shared.Domain;
+using ZissCorp.Shared.Domain;
 using Microsoft.Extensions.Logging;
 
 namespace ApiKeyService.Application.Commands.Handlers;

@@ -1,7 +1,7 @@
 using ConfigurationService.Domain.Exceptions;
 using ZissCorp.Shared.Gateway.CorrelationId;
 using ZissCorp.Shared.Gateway.Cors;
-using Datum.Shared.Api.Errors;
+using ZissCorp.Shared.Api.Errors;
 using Microsoft.EntityFrameworkCore;
 using ConfigurationService.Infrastructure.Context;
 
@@ -37,7 +37,7 @@ public static class WebApplicationExtensions
     public static WebApplication ConfigureConfigurationPipeline(this WebApplication app)
     {
         app.UseCorrelationId();
-        app.UseDatumErrorHandling(typeof(ConfigurationDomainException));
+        app.UseZissCorpErrorHandling(typeof(ConfigurationDomainException));
 
         if (app.Environment.IsDevelopment())
         {

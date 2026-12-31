@@ -3,7 +3,7 @@ using PropertyService.Infrastructure.Context;
 using PropertyService.Infrastructure.Repositories;
 using PropertyService.Infrastructure.Seeding;
 using PropertyService.Infrastructure.Services;
-using Datum.Shared.Infrastructure;
+using ZissCorp.Shared.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;

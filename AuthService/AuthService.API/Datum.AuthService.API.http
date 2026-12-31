@@ -1,6 +1,0 @@
-@Datum.AuthService.API_HostAddress = http://localhost:5058
-
-GET {{Datum.AuthService.API_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

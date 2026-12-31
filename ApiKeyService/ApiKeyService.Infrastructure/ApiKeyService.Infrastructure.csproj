@@ -21,10 +21,10 @@
   <ItemGroup>
     <ProjectReference Include="..\ApiKeyService.Application\ApiKeyService.Application.csproj" />
     <ProjectReference Include="..\ApiKeyService.Domain\ApiKeyService.Domain.csproj" />
-    <ProjectReference Include="..\..\Shared\Datum.Shared.Application\Datum.Shared.Application.csproj" />
-    <ProjectReference Include="..\..\Shared\Datum.Shared.Caching\Datum.Shared.Caching.csproj" />
-    <ProjectReference Include="..\..\Shared\Datum.Shared.Domain\Datum.Shared.Domain.csproj" />
-    <ProjectReference Include="..\..\Shared\Datum.Shared.Infrastructure\Datum.Shared.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Shared\ZissCorp.Shared.Application\ZissCorp.Shared.Application.csproj" />
+    <ProjectReference Include="..\..\Shared\ZissCorp.Shared.Caching\ZissCorp.Shared.Caching.csproj" />
+    <ProjectReference Include="..\..\Shared\ZissCorp.Shared.Domain\ZissCorp.Shared.Domain.csproj" />
+    <ProjectReference Include="..\..\Shared\ZissCorp.Shared.Infrastructure\ZissCorp.Shared.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

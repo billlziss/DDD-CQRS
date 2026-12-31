@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PackageId>ZissCorp.Shared.Application</PackageId>
+    <Description>Shared application layer components for ZissCorp microservices including pagination</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ZissCorp.Shared.Domain\ZissCorp.Shared.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,6 +1,6 @@
 using ApiKeyService.Application.Services;
 using ApiKeyService.Domain.Interfaces;
-using Datum.Shared.Domain;
+using ZissCorp.Shared.Domain;
 using Microsoft.Extensions.Logging;
 
 namespace ApiKeyService.Application.Commands.Handlers;

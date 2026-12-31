@@ -1,6 +1,6 @@
 using PropertyService.API.Authorization;
 using PropertyService.Application.Commands.Index;
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,7 +14,7 @@ namespace PropertyService.API.Controllers;
 [ApiController]
 [Authorize(Policy = PropertyPolicies.WriteSearchIndex)]
 [Route("api/v1/index")]
-public class IndexController : DatumControllerBase
+public class IndexController : ZissCorpControllerBase
 {
     private readonly UploadPropertiesIndexCommandHandler _uploadPropertiesIndex;
     private readonly UploadUsersIndexCommandHandler _uploadUsersIndex;

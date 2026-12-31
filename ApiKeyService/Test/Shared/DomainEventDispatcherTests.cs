@@ -1,5 +1,5 @@
-using Datum.Shared.Domain;
-using Datum.Shared.Infrastructure;
+using ZissCorp.Shared.Domain;
+using ZissCorp.Shared.Infrastructure;
 using FluentAssertions;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;

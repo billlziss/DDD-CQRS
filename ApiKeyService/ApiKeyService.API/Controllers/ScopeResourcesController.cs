@@ -1,7 +1,7 @@
 using ApiKeyService.Application.Commands.ScopeResource;
 using ApiKeyService.Application.Models.Scope;
 using ApiKeyService.Application.Queries.ScopeResource;
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using ApiKeyService.Application.Commands.Handlers;
 using ApiKeyService.Application.Queries.Handlers;
 using Microsoft.AspNetCore.Authorization;
@@ -11,7 +11,7 @@ namespace ApiKeyService.API.Controllers;
 
 [Route("api/v1/scope-resources")]
 [Authorize(Policy = "AdminOnly")]
-public class ScopeResourcesController : DatumControllerBase
+public class ScopeResourcesController : ZissCorpControllerBase
 {
     private readonly CreateScopeResourceCommandHandler _createScopeResource;
     private readonly GetScopeResourcesQueryHandler _getScopeResources;

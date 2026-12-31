@@ -1,5 +1,5 @@
 using ContentService.Application.Models;
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 
 namespace ContentService.Application.Queries.Common;
 

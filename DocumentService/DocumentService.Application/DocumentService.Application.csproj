@@ -17,8 +17,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\DocumentService.Domain\DocumentService.Domain.csproj" />
-    <ProjectReference Include="..\..\Shared\Datum.Shared.Api\Datum.Shared.Api.csproj" />
-    <ProjectReference Include="..\..\Shared\Datum.Shared.Application\Datum.Shared.Application.csproj" />
+    <ProjectReference Include="..\..\Shared\ZissCorp.Shared.Api\ZissCorp.Shared.Api.csproj" />
+    <ProjectReference Include="..\..\Shared\ZissCorp.Shared.Application\ZissCorp.Shared.Application.csproj" />
   </ItemGroup>
 
 </Project>

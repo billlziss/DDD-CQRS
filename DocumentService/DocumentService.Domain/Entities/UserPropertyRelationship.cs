@@ -1,5 +1,5 @@
-using Datum.Shared.Domain.Abstractions;
-using Datum.Shared.Domain.Auditing;
+using ZissCorp.Shared.Domain.Abstractions;
+using ZissCorp.Shared.Domain.Auditing;
 using DocumentService.Domain.ValueObjects;
 
 namespace DocumentService.Domain.Entities;

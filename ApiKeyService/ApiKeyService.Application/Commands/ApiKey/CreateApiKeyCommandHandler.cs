@@ -3,7 +3,7 @@ using ApiKeyService.Application.Services;
 using ApiKeyService.Domain.Entities;
 using ApiKeyService.Domain.Interfaces;
 using ApiKeyService.Domain.ValueObjects;
-using Datum.Shared.Domain;
+using ZissCorp.Shared.Domain;
 using FluentValidation;
 using Microsoft.Extensions.Logging;
 

@@ -1,6 +1,6 @@
 using ContentService.Application.Models;
 using ContentService.Domain.Interfaces;
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging;
 

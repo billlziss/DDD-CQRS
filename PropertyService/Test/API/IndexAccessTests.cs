@@ -1,6 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using ZissCorp.Shared.Gateway.Authentication;
 using FluentAssertions;
 using Microsoft.AspNetCore.Builder;

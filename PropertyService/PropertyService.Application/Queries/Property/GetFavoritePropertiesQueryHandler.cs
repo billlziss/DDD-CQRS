@@ -1,5 +1,5 @@
-using Datum.Shared.Api;
-using Datum.Shared.Application;
+using ZissCorp.Shared.Api;
+using ZissCorp.Shared.Application;
 using PropertyService.Application.Models;
 using PropertyService.Domain.Interfaces;
 using PropertyService.Domain.ValueObjects;

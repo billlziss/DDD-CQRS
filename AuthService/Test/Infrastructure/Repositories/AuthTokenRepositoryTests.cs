@@ -2,7 +2,7 @@ using AuthService.Domain.Entities;
 using AuthService.Domain.ValueObjects;
 using AuthService.Infrastructure.Context;
 using AuthService.Infrastructure.Repositories;
-using Datum.Shared.Domain;
+using ZissCorp.Shared.Domain;
 using Microsoft.EntityFrameworkCore;
 using Moq;
 using Xunit;

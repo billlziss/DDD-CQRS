@@ -1,4 +1,4 @@
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using DocumentService.Domain.Interfaces;
 
 namespace DocumentService.Application.Queries.Document;

@@ -26,7 +26,7 @@ public class AccessPolicyTests
 
     [Fact]
     public void A_role_claim_on_an_api_key_does_not_count_as_a_signed_in_admin() =>
-        new DatumAccessPolicy("Write", "write:companies", "Admin")
+        new ZissCorpAccessPolicy("Write", "write:companies", "Admin")
             .IsSatisfiedBy(User(ApiKeyAuthenticationOptions.DefaultScheme, new Claim(ClaimTypes.Role, "Admin")))
             .Should().BeFalse();
 

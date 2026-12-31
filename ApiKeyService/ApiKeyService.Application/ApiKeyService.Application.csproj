@@ -13,9 +13,9 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ApiKeyService.Domain\ApiKeyService.Domain.csproj" />
-    <ProjectReference Include="..\..\Shared\Datum.Shared.Api\Datum.Shared.Api.csproj" />
-    <ProjectReference Include="..\..\Shared\Datum.Shared.Application\Datum.Shared.Application.csproj" />
-    <ProjectReference Include="..\..\Shared\Datum.Shared.Domain\Datum.Shared.Domain.csproj" />
+    <ProjectReference Include="..\..\Shared\ZissCorp.Shared.Api\ZissCorp.Shared.Api.csproj" />
+    <ProjectReference Include="..\..\Shared\ZissCorp.Shared.Application\ZissCorp.Shared.Application.csproj" />
+    <ProjectReference Include="..\..\Shared\ZissCorp.Shared.Domain\ZissCorp.Shared.Domain.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,6 +1,6 @@
 using ContentService.Application.Models;
 using ContentService.Domain.Interfaces;
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using System.Web;
 
 namespace ContentService.Application.Queries.Configuration;

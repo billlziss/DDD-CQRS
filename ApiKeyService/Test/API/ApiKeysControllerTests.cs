@@ -5,7 +5,7 @@ using ApiKeyService.Application.Models.ApiKey;
 using ApiKeyService.Application.Queries;
 using ApiKeyService.Application.Queries.Handlers;
 using ApiKeyService.Application.Services;
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using FluentAssertions;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;

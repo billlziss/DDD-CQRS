@@ -147,7 +147,7 @@ public class EmailNotificationService : IEmailNotificationService
             body.AppendLine($"<p><a href=\"{insightUrl}\" style=\"background-color: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block;\">View Insight</a></p>");
         }
         
-        body.AppendLine($"<p>Best regards,<br/>Datum Team</p>");
+        body.AppendLine($"<p>Best regards,<br/>ZissCorp Team</p>");
         
         return body.ToString();
     }

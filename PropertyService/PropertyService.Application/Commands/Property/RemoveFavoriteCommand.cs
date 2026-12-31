@@ -1,4 +1,4 @@
-using Datum.Shared.Api;
+using ZissCorp.Shared.Api;
 using FluentValidation;
 
 namespace PropertyService.Application.Commands.Property;

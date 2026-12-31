@@ -71,7 +71,7 @@ var url = config?.GetBaseUrl("AuthService");
 
 ### Registration
 
-The configuration is automatically registered when using `AddDatumAuthentication()` or `AddDatumAuthorization()` extension methods. For manual registration:
+The configuration is automatically registered when using `AddZissCorpAuthentication()` or `AddZissCorpAuthorization()` extension methods. For manual registration:
 
 ```csharp
 services.Configure<MicroservicesConfig>(

@@ -6,5 +6,5 @@ public static class DirectoryPolicies
 {
     public const string Read = "ReadDirectory";
 
-    public static readonly DatumAccessPolicy[] All = [new(Read, "read:users", "Admin")];
+    public static readonly ZissCorpAccessPolicy[] All = [new(Read, "read:users", "Admin")];
 }

@@ -16,7 +16,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Domain\CompanyEnrichment.Domain\CompanyEnrichment.Domain.csproj" />
     <ProjectReference Include="..\..\Infrastructure\CompanyEnrichment.DataAccess\CompanyEnrichment.DataAccess.csproj" />
-    <ProjectReference Include="..\..\..\Shared\Datum.Shared.Api\Datum.Shared.Api.csproj" />
+    <ProjectReference Include="..\..\..\Shared\ZissCorp.Shared.Api\ZissCorp.Shared.Api.csproj" />
   </ItemGroup>
 
 </Project>
