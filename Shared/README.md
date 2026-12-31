@@ -7,11 +7,10 @@ Shared libraries for Datum microservices, published as NuGet packages to Azure A
 | Package | Description |
 |---------|-------------|
 | **Datum.Shared.Domain** | DDD building blocks (domain events, aggregate roots, unit of work) |
-| **Datum.Shared.Application** | Application layer (pagination, domain event notifications). Depends on Domain. |
+| **Datum.Shared.Application** | Application layer (pagination). Depends on Domain. |
 | **Datum.Shared.Infrastructure** | Infrastructure (e.g. domain event dispatcher). Depends on Application, Domain. |
 | **ZissCorp.Shared.Gateway** | CORS, correlation IDs, and sign-in and API key checks |
-| **Datum.Shared.Api** | API infrastructure (Result pattern, base controller). Depends on ZissCorp.Shared.Gateway. |
-| **Datum.Shared.Behaviors** | MediatR pipeline behaviors (validation, logging) |
+| **Datum.Shared.Api** | API infrastructure (Result pattern, base controller, request logging). Depends on ZissCorp.Shared.Gateway. |
 | **Datum.Shared.KeyVault** | Azure Key Vault configuration extensions |
 | **Datum.Shared.Caching** | Caching abstraction and IMemoryCache |
 
@@ -71,7 +70,7 @@ Organization-scoped:
 3. Optionally set **`PACKAGE_VERSION`** (default is `1.0.0`).
 4. Run the pipeline (manually or on push to `Microservices/Shared/**`).
 
-The pipeline will pack and push in order: Domain → Application → Infrastructure → Api, Behaviors, KeyVault, Caching.
+The pipeline will pack and push in order: Domain → Application → Infrastructure → Api, KeyVault, Caching.
 
 **Option B – CLI (manual)**
 
@@ -101,7 +100,6 @@ dotnet nuget push nupkgs/Datum.Shared.Infrastructure.*.nupkg --source DatumFeed 
 
 dotnet pack ZissCorp.Shared.Gateway/ZissCorp.Shared.Gateway.csproj -c Release -p:PackageVersion=$V -o nupkgs
 dotnet pack Datum.Shared.Api/Datum.Shared.Api.csproj -c Release -p:PackageVersion=$V -o nupkgs
-dotnet pack Datum.Shared.Behaviors/Datum.Shared.Behaviors.csproj -c Release -p:PackageVersion=$V -o nupkgs
 dotnet pack Datum.Shared.KeyVault/Datum.Shared.KeyVault.csproj -c Release -p:PackageVersion=$V -o nupkgs
 dotnet pack Datum.Shared.Caching/Datum.Shared.Caching.csproj -c Release -p:PackageVersion=$V -o nupkgs
 dotnet nuget push nupkgs/*.nupkg --source DatumFeed --api-key az --skip-duplicate
@@ -125,14 +123,13 @@ dotnet nuget add source "https://pkgs.dev.azure.com/<Org>/<Project>/_packaging/<
 dotnet add package Datum.Shared.Domain --version 1.0.0
 dotnet add package Datum.Shared.Application --version 1.0.0
 dotnet add package Datum.Shared.Api --version 1.0.0
-# add others as needed: Datum.Shared.Behaviors, Datum.Shared.KeyVault, Datum.Shared.Caching, Datum.Shared.Infrastructure
+# add others as needed: Datum.Shared.KeyVault, Datum.Shared.Caching, Datum.Shared.Infrastructure
 ```
 
 Or in the `.csproj`:
 
 ```xml
 <PackageReference Include="Datum.Shared.Api" Version="1.0.0" />
-<PackageReference Include="Datum.Shared.Behaviors" Version="1.0.0" />
 <PackageReference Include="Datum.Shared.KeyVault" Version="1.0.0" />
 <PackageReference Include="Datum.Shared.Application" Version="1.0.0" />
 <PackageReference Include="Datum.Shared.Domain" Version="1.0.0" />

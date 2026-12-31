@@ -1,4 +1,4 @@
-
+﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
@@ -14,8 +14,6 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZissCorp.Shared.Gateway.Tests", "Test\ZissCorp.Shared.Gateway.Tests\ZissCorp.Shared.Gateway.Tests.csproj", "{62E2035B-E3B2-5170-B87F-855FC0D95E2E}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZissCorp.Shared.Gateway", "ZissCorp.Shared.Gateway\ZissCorp.Shared.Gateway.csproj", "{EFD68168-CF86-5247-A0A5-52CB974E7067}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.Behaviors", "Datum.Shared.Behaviors\Datum.Shared.Behaviors.csproj", "{5CD58A89-E85C-47C3-B727-6FD646EC2425}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datum.Shared.KeyVault", "Datum.Shared.KeyVault\Datum.Shared.KeyVault.csproj", "{6F9F63E0-3728-4AA1-B402-0B6C25B53644}"
 EndProject
@@ -51,10 +49,6 @@ Global
 		{EFD68168-CF86-5247-A0A5-52CB974E7067}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{EFD68168-CF86-5247-A0A5-52CB974E7067}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{EFD68168-CF86-5247-A0A5-52CB974E7067}.Release|Any CPU.Build.0 = Release|Any CPU
-		{5CD58A89-E85C-47C3-B727-6FD646EC2425}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{5CD58A89-E85C-47C3-B727-6FD646EC2425}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{5CD58A89-E85C-47C3-B727-6FD646EC2425}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{5CD58A89-E85C-47C3-B727-6FD646EC2425}.Release|Any CPU.Build.0 = Release|Any CPU
 		{6F9F63E0-3728-4AA1-B402-0B6C25B53644}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{6F9F63E0-3728-4AA1-B402-0B6C25B53644}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6F9F63E0-3728-4AA1-B402-0B6C25B53644}.Release|Any CPU.ActiveCfg = Release|Any CPU
